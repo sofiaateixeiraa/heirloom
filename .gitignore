@@ -1,0 +1,37 @@
+# --- Godot ---
+.godot/
+/android/
+
+# --- Builds / exports ---
+builds/
+export/
+*.pck
+
+# --- .NET / C# ---
+.mono/
+bin/
+obj/
+data_*/
+mono_crash.*.json
+*.user
+*.suo
+
+# --- API (ASP.NET Core): secrets and local databases ---
+**/appsettings.Development.json
+**/appsettings.Local.json
+.env
+*.env
+secrets.json
+*.db
+*.sqlite
+*.sqlite3
+
+# --- IDEs ---
+.vs/
+.idea/
+.vscode/settings.json
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+desktop.ini
