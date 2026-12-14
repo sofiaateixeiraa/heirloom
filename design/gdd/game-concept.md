@@ -1,6 +1,7 @@
 # Game Concept: Heirloom
 
 *Criado: 2026-12-08*
+*Atualizado: 2026-12-14, com os resultados do protótipo*
 *Estado: Rascunho*
 
 Sobre o título: um *heirloom* é um objeto de família que passa de geração em
@@ -23,7 +24,7 @@ Ainda falta confirmar se o nome está livre no Steam e no itch.io.
 
 | Aspect | Detail |
 | ---- | ---- |
-| **Genre** | Aventura narrativa com puzzles de investigação leves. A personagem anda com o teclado (WASD) e o rato serve para interagir com os objetos, como em *The Walking Dead* da Telltale Games |
+| **Genre** | Aventura narrativa com puzzles de investigação leves, em vista de cima. A personagem anda com o teclado (WASD) e o rato serve para interagir com os objetos, como em *The Walking Dead* da Telltale Games |
 | **Platform** | PC |
 | **Target Audience** | Jogadores que gostam de explorar e de boas histórias (ver Target Player Profile) |
 | **Player Count** | Single-player |
@@ -75,9 +76,9 @@ passado. As mudanças veem-se no cenário, não são explicadas por texto.
 
 ### Core Mechanics (Systems we build)
 
-1. **Exploração e interação**: a protagonista anda pelas divisões com WASD e o rato serve para examinar, apanhar e usar objetos. É o mesmo esquema de *The Walking Dead* da Telltale Games, com movimento pelo teclado e point-and-click para os objetos.
+1. **Exploração e interação**: a protagonista anda pelas divisões com WASD e o rato serve para examinar, apanhar e usar objetos. É o mesmo esquema de *The Walking Dead* da Telltale Games, com movimento pelo teclado e point-and-click para os objetos. Quando o jogador examina um objeto que mudou, a protagonista reage com uma frase curta, com dúvida, por exemplo "Tinha a certeza de que esta jarra estava partida". A frase confirma que algo mudou sem dizer o quê nem porquê.
 2. **Viagem no tempo através de fotografias**: cada fotografia leva a uma divisão numa época.
-3. **Estado do mundo**: 3 ou 4 mudanças principais ficam guardadas como flags, e cada cena escolhe a versão a mostrar a partir delas.
+3. **Estado do mundo**: 3 ou 4 mudanças principais ficam guardadas como flags, e cada cena escolhe a versão a mostrar a partir delas. As consequências principais são objetos que mudam de estado ou que aparecem, porque se notam muito mais do que objetos que desaparecem.
 4. **Caderno de pistas**: regista o que o jogador descobre e mostra a ligação entre pistas de épocas diferentes.
 5. **Diálogos com escolhas**, que dependem das flags. O final depende das mudanças feitas e de uma última escolha.
 6. **Estatísticas de escolhas**: as mudanças principais e a escolha final são enviadas para uma API (ASP.NET Core Web API), que as guarda numa base de dados central em SQL Server. No fim de cada capítulo aparece a percentagem de jogadores que escolheu cada opção, como em *Life is Strange*. Se não houver ligação ao servidor, as escolhas dessa partida não ficam registadas, o ecrã mostra "estatísticas indisponíveis" e o jogo continua. Se sobrar tempo, acrescenta-se uma cache local em SQLite que envia as escolhas pendentes mais tarde.
@@ -107,9 +108,9 @@ gosta de *Life is Strange*, *The Walking Dead* da Telltale Games, *Gone Home*,
 
 ### Flow State Design
 
-- **Onboarding curve**: os primeiros 10 minutos passam-se só no presente, numa divisão. A primeira divisão ensina a andar com WASD e a interagir com o rato, a primeira fotografia ensina a viajar e a primeira mudança é guiada.
+- **Onboarding curve**: os primeiros 10 minutos passam-se só no presente, numa divisão. A primeira divisão ensina a andar com WASD e a interagir com o rato, a primeira fotografia ensina a viajar e a primeira mudança é guiada. O teste do protótipo mostrou que esta parte é essencial: 3 das 5 pessoas ainda estavam a habituar-se aos comandos e à viagem quando voltaram ao presente, e só perceberam a consequência com uma dica.
 - **Difficulty scaling**: no início as pistas estão numa só época, depois ligam duas épocas e no fim as três.
-- **Feedback clarity**: o caderno marca as pistas que já foram ligadas, e o presente muda de forma visível depois de cada mudança.
+- **Feedback clarity**: o caderno marca as pistas que já foram ligadas, e o presente muda de forma visível depois de cada mudança. Na primeira volta ao presente, a protagonista para um momento a olhar para a sala, sem dizer o que mudou. Ao examinar um objeto que mudou, reage com uma frase curta e com dúvida.
 - **Recovery from failure**: não há game over. Uma dedução errada simplesmente não leva a lado nenhum, e o caderno dá uma dica de onde procurar.
 
 ---
@@ -154,7 +155,10 @@ família. As 3 ou 4 mudanças principais juntam-se num presente final, e uma
 ### Pillar 1: Cada mudança deixa marca
 
 Tudo o que se altera no passado tem de se ver no presente, seja num objeto,
-numa divisão ou numa pessoa.
+numa divisão ou numa pessoa. No protótipo, a jarra que passou de colada a
+inteira foi notada por toda a gente, e a mancha que desapareceu passou
+despercebida. Por isso as consequências principais mudam o estado de um objeto
+ou fazem aparecer algo novo.
 
 *Design test*: se for preciso escolher entre acrescentar conteúdo novo ou
 mostrar melhor uma consequência que já existe, ganha a consequência.
@@ -204,7 +208,7 @@ são as cores e os objetos.
 **Princípios**
 
 1. **A paleta marca o tempo.** *Design test*: se não for possível adivinhar a época só pelas cores, a paleta não está a funcionar.
-2. **As consequências são objetos.** *Design test*: uma mudança mostra-se por algo que aparece ou desaparece do cenário, e não por texto.
+2. **As consequências são objetos.** *Design test*: uma mudança mostra-se por um objeto que muda de estado ou que aparece no cenário, e não por texto. Uma coisa que só desaparece não chega.
 3. **A geometria não muda.** *Design test*: uma divisão numa época nova aproveita a mesma planta e só muda a decoração.
 
 **Cores por época**
@@ -271,6 +275,7 @@ que foi ela a causa. A história completa fica para o GDD de narrativa.
 
 - Os puzzles podem ficar demasiado óbvios ou impossíveis. Pistas entre épocas têm de ser testadas com pessoas.
 - Algumas combinações de mudanças podem dar presentes que não fazem sentido. É preciso uma tabela fechada de consequências.
+- Quem não está habituado aos comandos ou à viagem no tempo pode não reparar na consequência, ou não a ligar ao que fez. Aconteceu a 3 das 5 pessoas no teste do protótipo. A introdução aos comandos e o sinal na primeira volta ao presente servem para isto, e são testados outra vez na primeira versão jogável.
 
 ### Technical Risks
 
@@ -293,11 +298,13 @@ que foi ela a causa. A história completa fica para o GDD de narrativa.
 
 ### Open Questions
 
-- Se dá para usar um addon de diálogo com C#. Fica respondido no protótipo.
+- Se dá para usar um addon de diálogo com C#. O protótipo não tinha diálogos, por isso fica decidido quando se fizer o sistema de diálogos.
 - Quem é a avó e qual é o segredo da família. Fica para o GDD de narrativa.
-- Quantas fotografias há por divisão. Fica decidido no protótipo.
-- Que pack usar como base da casa e com que resolução de sprites. Fica decidido no protótipo.
-- Que perspetiva usar para a casa, vista lateral ou vista de cima. Afeta o movimento com WASD e a escolha do pack de arte. Fica decidido no protótipo.
+- Quantas fotografias há por divisão. O protótipo só tinha uma divisão com uma fotografia, por isso continua em aberto até ao vertical slice.
+- Que pack usar como base da casa e com que resolução de sprites. Fica decidido na identidade visual, agora que a perspetiva é a vista de cima.
+
+A perspetiva ficou decidida no protótipo: vista de cima, que funciona bem com o
+movimento por WASD.
 
 ---
 
@@ -306,10 +313,16 @@ que foi ela a causa. A história completa fica para o GDD de narrativa.
 **Core hypothesis**: encontrar uma pista no passado, mudar alguma coisa e ver o
 presente transformado é satisfatório.
 
+O protótipo de dezembro testou esta hipótese com 5 pessoas. Todas repararam na
+mudança em menos de 2 minutos, mas só 2 perceberam sozinhas que vinha do que
+tinham feito no passado. As outras ainda estavam a aprender os comandos. Os
+resultados completos estão em `prototypes/heirloom-concept/REPORT.md`.
+
 **Required for MVP**:
 1. Uma divisão em duas épocas (o presente e uma do passado), onde se anda com WASD e se interage com o rato.
 2. Viajar no tempo através de uma fotografia.
 3. Uma mudança principal que altera o presente de forma visível.
+4. Uma introdução curta aos comandos e à viagem no tempo, para repetir o teste do protótipo com a mesma pergunta.
 
 **Explicitly NOT in MVP** (defer to later):
 - Caderno de pistas, diálogos com escolhas e finais.
@@ -335,8 +348,8 @@ online.
 ## Next Steps
 
 - [x] Configurar o motor (Godot 4.7.2, C#)
-- [ ] Fazer um protótipo da ideia central: viajar, mudar algo e ver o presente transformado
-- [ ] Testar o protótipo com 3 a 5 pessoas e registar os resultados
+- [x] Fazer um protótipo da ideia central: viajar, mudar algo e ver o presente transformado
+- [x] Testar o protótipo com 3 a 5 pessoas e registar os resultados
 - [ ] Definir a identidade visual (art bible)
 - [ ] Identificar os sistemas do jogo e as dependências entre eles
 - [ ] Escrever um GDD para cada sistema
