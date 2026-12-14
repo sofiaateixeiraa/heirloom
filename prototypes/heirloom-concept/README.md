@@ -42,20 +42,18 @@ Cada sessão escreve um registo das ações e dos tempos em
 3. Quando a pessoa voltar ao presente pela primeira vez depois de mexer em algo,
    começar a contar 2 minutos.
 4. No fim, perguntar: "O que mudou na sala? Porquê?" e depois "O que foi confuso?"
-5. Guardar o ficheiro de registo de cada pessoa.
 
 ## Estado
 
-Concluído com o veredicto avançar, a confirmar com testes a 3 a 5 pessoas
-que não conheçam o jogo. O relatório completo está em [REPORT.md](REPORT.md).
+Concluído. Testei com 5 pessoas e decidi avançar com algumas mudanças. O
+relatório completo está em [REPORT.md](REPORT.md).
 
 ## Resultados
 
-- A hipótese confirmou-se no meu teste: reparei na jarra 4,4 segundos depois
-  de voltar ao presente.
-- Uma coisa que desaparece (a mancha) nota-se menos do que uma coisa que muda de
-  estado (a jarra). Na primeira volta, a mancha passou despercebida.
-- Faltava uma reação da personagem. Foi acrescentada uma frase na primeira
-  pessoa, com dúvida, que só aparece depois de o jogador examinar um objeto que
-  mudou.
-- A vista de cima funciona com WASD e fica como a perspetiva do jogo.
+- Toda a gente reparou na jarra em menos de 2 minutos, mas só 2 das 5 pessoas
+  perceberam sozinhas que a mudança vinha do que tinham feito em 1962.
+- Quem precisou de ajuda ainda estava a habituar-se aos comandos e à viagem no
+  tempo. O jogo vai ter uma introdução para isso.
+- A jarra, que muda de estado, nota-se muito mais do que a mancha, que
+  desaparece.
+- A vista de cima com WASD fica.

@@ -1,6 +1,7 @@
 # Relatório do protótipo: Heirloom
 
 - **Data:** 10 de dezembro de 2026
+- **Testes com outras pessoas:** dezembro de 2026
 - **Ferramenta:** Godot 4.7.2 com C#
 - **Documento de conceito:** `design/gdd/game-concept.md`
 
@@ -21,7 +22,7 @@ Ver a consequência. Todo o jogo assenta na ideia de que mudar algo no passado e
 encontrar o resultado no cenário do presente é satisfatório. Se esta parte não
 resultar, o caderno de pistas, os finais e as estatísticas também não salvam o
 jogo. Por isso foi a primeira coisa a testar, antes das pistas entre épocas e
-antes dos controlos.
+antes dos comandos.
 
 ---
 
@@ -58,9 +59,9 @@ Simplificações feitas de propósito:
 
 ## Resultados
 
-Por agora só eu joguei, e já sabia o que ia mudar.
+### O meu teste
 
-O registo da partida mostra:
+Primeiro joguei eu, já a saber o que ia mudar. O registo da partida mostra:
 
 - As duas mudanças foram feitas.
 - Na primeira volta ao presente, só com a janela fechada, regressei a 1962 ao
@@ -70,71 +71,83 @@ O registo da partida mostra:
 - A jarra foi o primeiro objeto em que reparei.
 - Houve muitos cliques seguidos no mesmo objeto (sofá, caixas, rádio).
 
-Depois do teste, acrescentei uma reação da personagem ao examinar um objeto que
-mudou, na primeira pessoa, com dúvida e a amarelo: "Tinha a certeza de que esta
-jarra estava partida." e, na parede onde estava a mancha, "Não havia aqui uma
-mancha?". A frase só aparece depois do clique, por isso a descoberta continua a
-ser do jogador.  
+Depois deste teste, acrescentei uma reação da personagem ao examinar um objeto
+que mudou, na primeira pessoa, com dúvida e a amarelo: "Tinha a certeza de que
+esta jarra estava partida." e, na parede onde estava a mancha, "Não havia aqui
+uma mancha?". A frase só aparece depois do clique, por isso a descoberta
+continua a ser do jogador.
 
-| Medida | Valor |
-| ---- | ---- |
-| Pessoas que jogaram | 1 (eu) |
-| Tempo até notar a jarra | 4,4 segundos |
-| Tempo até ir à janela | 10,9 segundos |
-| Mancha notada na primeira volta | Não |
-| Hipótese | Confirmada, só com o meu teste |
+### Testes com outras pessoas
+
+Depois testei o protótipo com 5 pessoas da família e amigos que nunca o tinham
+visto, com o guião do README.
+
+| Pessoa | Idade | Comandos e viagem no tempo | Reparou na mudança | Percebeu a causa sozinha |
+| ---- | ---- | ---- | ---- | ---- |
+| 1 | 21 | Percebeu logo | Sim, sem demora | Sim |
+| 2 | 20 | Percebeu logo | Sim, sem demora | Sim |
+| 3 | 54 | Demorou a habituar-se | Sim, em menos de 2 minutos | Não, precisou de uma dica |
+| 4 | 30 | Demorou a habituar-se | Sim, em menos de 2 minutos | Não, precisou de uma dica |
+| 5 | 29 | Demorou a habituar-se | Sim, em menos de 2 minutos | Não, precisou de uma dica |
+
+As duas pessoas mais novas perceberam logo como se jogava, viram o que tinha
+mudado e perceberam que era por causa do que tinham feito em 1962. As outras
+três demoraram a habituar-se aos comandos e à viagem no tempo. Também repararam
+na jarra antes dos 2 minutos, mas só ligaram a mudança ao que tinham feito
+depois de eu lhes dar uma dica. A jarra foi sempre a primeira coisa em que
+repararam.
+
+Não guardei os registos destas partidas (o protótipo escreve sempre por cima do
+anterior) nem apontei as dicas que dei, por isso estes resultados vêm do que fui
+vendo enquanto jogavam.
 
 ---
 
-## Veredicto: avançar
+## Veredicto: avançar com mudanças
 
-O momento que a hipótese previa aconteceu e foi o melhor do teste: voltar ao
-presente, ver a jarra inteira e perceber que vinha do que tinha feito em 1962. A
-mudança foi notada em menos de 5 segundos, muito abaixo do limite de 2 minutos.
-Como só eu joguei, o veredicto fica dependente de um teste com 3 a 5 pessoas que
-não conheçam o jogo. Se menos de 3 em cada 4 repararem na mudança sem ajuda, o
-veredicto tem de ser revisto.
+Pelo critério que defini, a hipótese não se confirmou. Só 2 das 5 pessoas
+fizeram a ligação sozinhas, e eu queria pelo menos 3 em cada 4.
+
+Mesmo assim vou avançar com a ideia. Toda a gente reparou na jarra, e quem
+precisou de ajuda ainda estava a perceber os comandos. Antes de mexer no
+conceito quero ver se uma introdução mais calma resolve isto, e vou voltar a
+testar na primeira versão jogável do jogo.
 
 ---
 
 ## O que isto muda no design
 
-- **Confirmado:** uma mudança de estado visível (jarra colada para jarra inteira)
-  chega para dar a sensação de "fui eu".
-- **Confirmado:** a vista de cima funciona bem com WASD. Fica como a perspetiva
-  do jogo.
-- **Não confirmado:** nem todas as consequências visíveis se notam da mesma
-  forma. Uma coisa que desaparece (a mancha) nota-se muito menos do que uma coisa
-  que muda de estado. As consequências principais devem ser mudanças de estado ou
-  objetos que aparecem.
-- **Ideia nova:** a reação da personagem com dúvida confirma a ligação sem tirar
-  a descoberta. Pode crescer para o pilar "curiosidade que vira culpa", por
-  exemplo com a personagem a lembrar-se das duas versões.
-- **Valores de partida:** alcance de interação de 110 px numa sala de 1000 x 520
-  px, velocidade de 240 px/s (cerca de 4 segundos para atravessar a sala) e 0,4
-  segundos de fade na viagem. Ninguém se queixou, mas ainda não foram afinados.
+- A jarra resultou muito melhor do que a mancha. Uma coisa que muda de estado
+  nota-se mais do que uma coisa que desaparece, por isso as consequências
+  principais do jogo vão ser deste tipo.
+- A vista de cima com WASD fica.
+- O jogo vai ter uma introdução curta para aprender a andar, a examinar objetos e
+  a viajar no tempo antes da primeira mudança importante.
+- Na primeira vez que se volta ao presente, a personagem pode parar um momento a
+  olhar para a sala, sem dizer o que mudou.
+- A frase da personagem quando examina um objeto que mudou fica. Pode crescer
+  para o pilar "curiosidade que vira culpa", com a personagem a lembrar-se das
+  duas versões.
+- Os valores do protótipo (alcance de 110 px, velocidade de 240 px/s e fade de
+  0,4 segundos) servem de ponto de partida, mas ainda não foram afinados.
 
 ---
 
 ## O que aprendi
 
-- Achava que qualquer mudança visível no cenário se notava. Só se notou logo a
-  que mudou de estado. A que desapareceu precisou de outra volta.
-- No conceito, a ideia era não explicar nada por texto, mas sem nenhuma reação o
-  momento ficava mais fraco. Uma reação curta da personagem resolve isto sem
-  explicar a mudança.
-- Da próxima vez testo logo com alguém que não conheça o jogo, porque eu já sei
-  onde olhar.
+- Achava que qualquer mudança no cenário se notava, mas a mancha passou
+  despercebida e a jarra não.
+- No conceito a ideia era não explicar nada por texto, mas sem uma reação da
+  personagem o momento ficava fraco.
+- O meu teste não conta muito, porque eu já sabia onde olhar. O problema dos
+  comandos só apareceu quando testei com outras pessoas, sobretudo as mais
+  velhas.
+- Da próxima vez guardo os registos e aponto as dicas que dou.
 
 ---
 
 ## Próximos passos
 
-1. Testar com 3 a 5 pessoas que não conheçam o jogo, com o guião do README.
-2. Atualizar o documento de conceito com estes resultados.
-3. Definir a identidade visual e dividir o jogo em sistemas.
-4. Escrever o design de cada sistema, a começar pelo estado do mundo e pela
-   viagem no tempo.
-
-O código deste protótipo serve só para testar a ideia. O jogo final é escrito
-de raiz.
+A seguir vou atualizar o documento de conceito com estas conclusões e continuar
+a pré-produção. O código deste protótipo serve só para testar a ideia. O jogo
+final é escrito de raiz.
