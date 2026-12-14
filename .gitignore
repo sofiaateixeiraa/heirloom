@@ -1,13 +1,13 @@
-# --- Godot ---
+# Godot
 .godot/
 /android/
 
-# --- Builds / exports ---
+# Builds / exports
 builds/
 export/
 *.pck
 
-# --- .NET / C# ---
+# .NET / C#
 .mono/
 bin/
 obj/
@@ -16,7 +16,7 @@ mono_crash.*.json
 *.user
 *.suo
 
-# --- API (ASP.NET Core): secrets and local databases ---
+# API (ASP.NET Core): secrets and local databases
 **/appsettings.Development.json
 **/appsettings.Local.json
 .env
@@ -26,12 +26,15 @@ secrets.json
 *.sqlite
 *.sqlite3
 
-# --- IDEs ---
+# IDEs
 .vs/
 .idea/
 .vscode/settings.json
 
-# --- OS ---
+# OS
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Arte de terceiros que a licença não deixa redistribuir (ver CREDITS.md)
+assets/art/packs/graduation-cat/original

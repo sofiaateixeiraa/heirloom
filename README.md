@@ -23,6 +23,7 @@ Em desenvolvimento, na fase de conceito e protótipo.
 | Pasta | Conteúdo |
 | ---- | ---- |
 | `design/gdd/` | Conceito do jogo e documentos de design (GDD) |
+| `assets/art/` | Arte do jogo, incluindo os packs de terceiros (ver `CREDITS.md`) |
 | `src/` | Código do jogo |
 | `prototypes/` | Protótipos descartáveis usados para validar ideias |
 | `tests/` | Testes automáticos |
@@ -32,8 +33,9 @@ Em desenvolvimento, na fase de conceito e protótipo.
 ## Como correr
 
 1. Instalar o [Godot 4.7.2 .NET](https://godotengine.org/download) e o [.NET SDK 8+](https://dotnet.microsoft.com/download).
-2. Abrir `project.godot` no Godot.
-3. Executar o projeto (F5).
+2. Fazer o download do ficheiro `InteriorTilesLITE.png` do [House Interior Tileset 32x32](https://graduation-cat.itch.io/house-interior-tileset-32x32) (versão gratuita) e guardá-lo em `assets/art/packs/graduation-cat/original/`. Este pack não está no repositório porque a licença não deixa redistribuí-lo.
+3. Abrir `project.godot` no Godot.
+4. Executar o projeto (F5).
 
 ## Controlos
 

@@ -260,7 +260,7 @@ que foi ela a causa. A história completa fica para o GDD de narrativa.
 | ---- | ---- |
 | **Recommended Engine** | Godot 4.7.2 com C#. É um jogo 2D para PC e já tenho experiência em C# |
 | **Key Technical Challenges** | O movimento da personagem com o teclado combinado com a interação pelo rato, o estado do mundo (as flags decidem que versão de cada cena aparece em cada época), diálogos com condições, guardar e carregar o jogo, e a comunicação com a API, incluindo o que acontece sem ligação |
-| **Art Style** | Pixel art 2D |
+| **Art Style** | Pixel art 2D em tiles de 32x32. A base da casa é o pack da Graduation Cat e o complemento é o MetroCity (ver `CREDITS.md`) |
 | **Art Pipeline Complexity** | Baixa a média. A base vem de assets gratuitos com licença compatível (de preferência CC0 ou CC-BY), recoloridos com a paleta de cada época. Os objetos da história, como as fotografias e o que muda com as consequências, são feitos à mão ou adaptados. Todos os assets usados ficam registados num ficheiro de créditos com autor, link e licença |
 | **Audio Needs** | Moderadas: um tema musical por época, som ambiente e efeitos de interação |
 | **Networking** | Cliente-servidor opcional, só para as estatísticas de escolhas. O jogo comunica com uma API em ASP.NET Core (C#), e a API com a base de dados central em SQL Server. O servidor corre no meu PC (localhost ou rede local) para os testes e para a defesa. Fica uma arquitetura de 3 camadas: o jogo é a apresentação, a API é a lógica de negócio e a base de dados são os dados. As credenciais da base de dados nunca ficam no jogo |
