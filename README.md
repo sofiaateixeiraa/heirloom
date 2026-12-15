@@ -37,7 +37,7 @@ Em desenvolvimento, na fase de conceito e protótipo.
 3. Abrir `project.godot` no Godot.
 4. Executar o projeto (F5).
 
-## Controlos
+## Comandos
 
 - **WASD:** andar
 - **Rato:** examinar e usar objetos
