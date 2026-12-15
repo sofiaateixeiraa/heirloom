@@ -1,4 +1,4 @@
-# Game Concept: Heirloom
+# Conceito do jogo: Heirloom
 
 *Criado: 2026-12-08*
 *Atualizado: 2026-12-14, com os resultados do protótipo*
@@ -11,7 +11,7 @@ Ainda falta confirmar se o nome está livre no Steam e no itch.io.
 
 ---
 
-## Elevator Pitch
+## Resumo
 
 > Uma aventura narrativa 2D passada na casa da avó da protagonista, em 1962,
 > em 1994 e nos dias de hoje. Ao mudar pequenos detalhes do passado, ela
@@ -20,7 +20,7 @@ Ainda falta confirmar se o nome está livre no Steam e no itch.io.
 
 ---
 
-## Core Identity
+## Identidade
 
 | Aspect | Detail |
 | ---- | ---- |
@@ -35,7 +35,7 @@ Ainda falta confirmar se o nome está livre no Steam e no itch.io.
 
 ---
 
-## Core Fantasy
+## Fantasia principal
 
 Investigar a história da própria família e poder reescrevê-la. Mexer no
 passado começa por ser curiosidade, mas transforma-se em culpa quando a
@@ -43,7 +43,7 @@ protagonista percebe o que cada mudança custou a quem lá vivia.
 
 ---
 
-## Unique Hook
+## O que o torna diferente
 
 Parte da ideia de *Gone Home*, mas aqui a casa funciona como máquina do tempo.
 Cada divisão existe em três épocas e guarda as marcas das escolhas feitas no
@@ -51,9 +51,9 @@ passado. As mudanças veem-se no cenário, não são explicadas por texto.
 
 ---
 
-## Player Experience Analysis (MDA Framework)
+## Experiência do jogador (modelo MDA)
 
-### Target Aesthetics (What the player FEELS)
+### O que o jogador sente
 
 | Aesthetic | Priority | How We Deliver It |
 | ---- | ---- | ---- |
@@ -66,7 +66,7 @@ passado. As mudanças veem-se no cenário, não são explicadas por texto.
 | **Expression** (self-expression, creativity) | N/A | Não se aplica |
 | **Submission** (relaxation, comfort zone) | 5 | Sem limites de tempo nem game over, com um ritmo calmo |
 
-### Key Dynamics (Emergent player behaviors)
+### O que o jogador faz
 
 - Depois de cada mudança, o jogador volta ao presente para ver o que ficou diferente.
 - Compara a mesma divisão em épocas diferentes à procura de diferenças.
@@ -74,7 +74,7 @@ passado. As mudanças veem-se no cenário, não são explicadas por texto.
 - Volta a jogar para ver outro final ou outra combinação de mudanças.
 - Compara as suas escolhas com as de outras pessoas e questiona a decisão que tomou.
 
-### Core Mechanics (Systems we build)
+### Mecânicas principais
 
 1. **Exploração e interação**: a protagonista anda pelas divisões com WASD e o rato serve para examinar, apanhar e usar objetos. É o mesmo esquema de *The Walking Dead* da Telltale Games, com movimento pelo teclado e point-and-click para os objetos. Quando o jogador examina um objeto que mudou, a protagonista reage com uma frase curta, com dúvida, por exemplo "Tinha a certeza de que esta jarra estava partida". A frase confirma que algo mudou sem dizer o quê nem porquê.
 2. **Viagem no tempo através de fotografias**: cada fotografia leva a uma divisão numa época.
@@ -85,9 +85,9 @@ passado. As mudanças veem-se no cenário, não são explicadas por texto.
 
 ---
 
-## Player Motivation Profile
+## Motivação do jogador
 
-### Primary Psychological Needs Served
+### Necessidades que o jogo satisfaz
 
 | Need | How This Game Satisfies It | Strength |
 | ---- | ---- | ---- |
@@ -95,7 +95,7 @@ passado. As mudanças veem-se no cenário, não são explicadas por texto.
 | **Competence** (mastery, skill growth) | Deduz a mudança certa a partir de pistas de várias épocas | Supporting |
 | **Relatedness** (connection, belonging) | Acompanha as mesmas pessoas em 1962, em 1994 e hoje | Core |
 
-### Player Type Appeal (Bartle Taxonomy)
+### Tipos de jogador (Bartle)
 
 - [x] **Achievers**: ver todos os finais e encontrar todas as pistas (público secundário)
 - [x] **Explorers**: perceber como as épocas se ligam e o que cada mudança provoca (público principal)
@@ -106,7 +106,7 @@ Não é um jogo para quem procura desafio mecânico, combate ou competição. Qu
 gosta de *Life is Strange*, *The Walking Dead* da Telltale Games, *Gone Home*,
 *What Remains of Edith Finch* ou *Unpacking* é o público certo.
 
-### Flow State Design
+### Flow
 
 - **Onboarding curve**: os primeiros 10 minutos passam-se só no presente, numa divisão. A primeira divisão ensina a andar com WASD e a interagir com o rato, a primeira fotografia ensina a viajar e a primeira mudança é guiada. O teste do protótipo mostrou que esta parte é essencial: 3 das 5 pessoas ainda estavam a habituar-se aos comandos e à viagem quando voltaram ao presente, e só perceberam a consequência com uma dica.
 - **Difficulty scaling**: no início as pistas estão numa só época, depois ligam duas épocas e no fim as três.
@@ -115,33 +115,33 @@ gosta de *Life is Strange*, *The Walking Dead* da Telltale Games, *Gone Home*,
 
 ---
 
-## Core Loop
+## Ciclo de jogo
 
-### Moment-to-Moment (30 seconds)
+### Momento a momento (30 segundos)
 
 O jogador anda pela divisão, aproxima-se de um objeto e examina-o com o rato,
 ou lê uma nota, e encontra uma pista que aponta para outra época. O que dá gosto é fazer a ligação: o caderno guarda a pista e
 liga-a a outra.
 
-### Short-Term (5-15 minutes)
+### Curto prazo (5 a 15 minutos)
 
 Investigar uma divisão numa época, perceber o que lá aconteceu, viajar através
 de uma fotografia, fazer a mudança e voltar ao presente para ver o que mudou. A
 vontade de continuar vem desse regresso, porque é aí que está a descoberta.
 
-### Session-Level (30-120 minutes)
+### Uma sessão (30 a 120 minutos)
 
 Uma sessão de 20 a 40 minutos acompanha uma mudança principal, desde o mistério
 até à consequência. O sítio natural para parar é depois de ver o novo presente,
 e a razão para voltar é a mudança ter tido um custo que ninguém esperava.
 
-### Long-Term Progression
+### Progressão
 
 Não há níveis nem números a subir. O que avança é a compreensão da história da
 família. As 3 ou 4 mudanças principais juntam-se num presente final, e uma
 última escolha leva a um de 2 ou 3 finais. O jogo acaba aí, ao fim de 1h30 a 2h.
 
-### Retention Hooks
+### O que faz o jogador voltar
 
 - **Curiosity**: o que mudou no presente, porque é que a família se separou, como são os outros finais.
 - **Investment**: as personagens que se acompanham ao longo das três épocas.
@@ -150,9 +150,9 @@ família. As 3 ou 4 mudanças principais juntam-se num presente final, e uma
 
 ---
 
-## Game Pillars
+## Pilares
 
-### Pillar 1: Cada mudança deixa marca
+### Pilar 1: Cada mudança deixa marca
 
 Tudo o que se altera no passado tem de se ver no presente, seja num objeto,
 numa divisão ou numa pessoa. No protótipo, a jarra que passou de colada a
@@ -163,14 +163,14 @@ ou fazem aparecer algo novo.
 *Design test*: se for preciso escolher entre acrescentar conteúdo novo ou
 mostrar melhor uma consequência que já existe, ganha a consequência.
 
-### Pillar 2: A casa conta a história
+### Pilar 2: A casa conta a história
 
 A história conta-se através dos objetos e do espaço, não de explicações longas.
 
 *Design test*: se uma informação pode ser dada por diálogo ou por um objeto no
 cenário, usa-se o objeto.
 
-### Pillar 3: Curiosidade que vira culpa
+### Pilar 3: Curiosidade que vira culpa
 
 Nenhuma mudança importante é só boa. Tudo o que se ganha tem um preço, e esse
 preço só aparece mais tarde.
@@ -178,7 +178,7 @@ preço só aparece mais tarde.
 *Design test*: entre uma mudança com resultado limpo e uma com resultado misto,
 fica a mista.
 
-### Pillar 4: Pequeno e completo
+### Pilar 4: Pequeno e completo
 
 4 ou 5 divisões em 3 épocas, acabadas e polidas, em vez de muita coisa a meio.
 
@@ -189,7 +189,7 @@ Há tensões de propósito entre os pilares. O 1 puxa contra o 4, porque cada
 consequência visível custa arte. O 2 puxa contra o 3, porque a culpa precisa de
 alguns momentos ditos às claras.
 
-### Anti-Pillars (What This Game Is NOT)
+### O que o jogo não é
 
 - **Sem combate, sem morte e sem game over.** Quebrava o ritmo da investigação (pilar 2).
 - **Sem dezenas de pequenas escolhas com ramificações.** O número de estados tornava-se impossível de gerir (pilar 4).
@@ -198,7 +198,7 @@ alguns momentos ditos às claras.
 
 ---
 
-## Visual Identity Anchor
+## Identidade visual
 
 **Direção: "Uma casa, três luzes"**, em pixel art.
 
@@ -220,7 +220,7 @@ são as cores e os objetos.
 
 ---
 
-## Inspiration and References
+## Inspiração e referências
 
 | Reference | What We Take From It | What We Do Differently | Why It Matters |
 | ---- | ---- | ---- | ---- |
@@ -240,7 +240,7 @@ que foi ela a causa. A história completa fica para o GDD de narrativa.
 
 ---
 
-## Target Player Profile
+## Público-alvo
 
 | Attribute | Detail |
 | ---- | ---- |
@@ -254,7 +254,7 @@ que foi ela a causa. A história completa fica para o GDD de narrativa.
 
 ---
 
-## Technical Considerations
+## Questões técnicas
 
 | Consideration | Assessment |
 | ---- | ---- |
@@ -269,26 +269,26 @@ que foi ela a causa. A história completa fica para o GDD de narrativa.
 
 ---
 
-## Risks and Open Questions
+## Riscos e questões em aberto
 
-### Design Risks
+### Riscos de design
 
 - Os puzzles podem ficar demasiado óbvios ou impossíveis. Pistas entre épocas têm de ser testadas com pessoas.
 - Algumas combinações de mudanças podem dar presentes que não fazem sentido. É preciso uma tabela fechada de consequências.
 - Quem não está habituado aos comandos ou à viagem no tempo pode não reparar na consequência, ou não a ligar ao que fez. Aconteceu a 3 das 5 pessoas no teste do protótipo. A introdução aos comandos e o sinal na primeira volta ao presente servem para isto, e são testados outra vez na primeira versão jogável.
 
-### Technical Risks
+### Riscos técnicos
 
 - É o meu primeiro projeto em Godot, e o estado do mundo tem de controlar as várias versões de cada cena.
 - Os addons de diálogo mais usados em Godot são feitos em GDScript e ainda não sei se funcionam bem com C#. Se não funcionarem, faço um sistema de diálogo simples.
 - O servidor das estatísticas só funciona enquanto está ligado. Sem ligação, as escolhas dessa partida perdem-se. A cache local em SQLite resolvia isto, se houver tempo.
 - Privacidade: o jogo só guarda um ID anónimo, sem dados pessoais (RGPD).
 
-### Market Risks
+### Riscos de mercado
 
 - Não se aplica, é um projeto de curso.
 
-### Scope Risks
+### Riscos de âmbito
 
 - Arte: cada divisão aparece em três versões. Recolorir o mesmo pack para cada época reduz muito este trabalho.
 - Mistura de estilos: packs de autores diferentes podem ter tamanhos de pixel, contornos e perspetivas que não combinam. A ideia é usar um pack principal para a casa e só juntar outros com a mesma resolução e perspetiva.
@@ -296,7 +296,7 @@ que foi ela a causa. A história completa fica para o GDD de narrativa.
 - Texto: ter diálogos diferentes para cada estado do mundo multiplica a escrita.
 - A API e a base de dados central acrescentam 1 a 2 semanas. A cache local em SQLite acrescenta 3 a 4 dias e só entra se sobrar tempo.
 
-### Open Questions
+### Questões em aberto
 
 - Se dá para usar um addon de diálogo com C#. O protótipo não tinha diálogos, por isso fica decidido quando se fizer o sistema de diálogos.
 - Quem é a avó e qual é o segredo da família. Fica para o GDD de narrativa.
@@ -308,7 +308,7 @@ movimento por WASD.
 
 ---
 
-## MVP Definition
+## MVP
 
 **Core hypothesis**: encontrar uma pista no passado, mudar alguma coisa e ver o
 presente transformado é satisfatório.
@@ -329,7 +329,7 @@ resultados completos estão em `prototypes/heirloom-concept/REPORT.md`.
 - API e estatísticas de escolhas.
 - Arte final e som.
 
-### Scope Tiers (if budget/time shrinks)
+### Níveis de âmbito (se faltar tempo)
 
 | Tier | Content | Features | Timeline |
 | ---- | ---- | ---- | ---- |
@@ -345,7 +345,7 @@ online.
 
 ---
 
-## Next Steps
+## Próximos passos
 
 - [x] Configurar o motor (Godot 4.7.2, C#)
 - [x] Fazer um protótipo da ideia central: viajar, mudar algo e ver o presente transformado
