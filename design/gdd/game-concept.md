@@ -1,15 +1,13 @@
 # Conceito do jogo: Heirloom
 
-*Criado: 2026-12-08*
-*Atualizado: 2026-12-14, com os resultados do protótipo*
-*Estado: Rascunho*
+> **Estado**: Rascunho\
+> **Criado**: 2026-12-08\
+> **Atualizado**: 2026-12-20
 
 Sobre o título: um *heirloom* é um objeto de família que passa de geração em
 geração. Aqui são as fotografias da avó, e com elas passa também a culpa.
 Nome de trabalho anterior: "A Casa dos Ecos". Nome de reserva: "Revelada".
 Ainda falta confirmar se o nome está livre no Steam e no itch.io.
-
----
 
 ## Resumo
 
@@ -18,22 +16,18 @@ Ainda falta confirmar se o nome está livre no Steam e no itch.io.
 > tenta perceber porque é que a família se desfez, e acaba por descobrir que a
 > culpa foi dela.
 
----
-
 ## Identidade
 
-| Aspect | Detail |
+| Aspeto | Descrição |
 | ---- | ---- |
-| **Genre** | Aventura narrativa com puzzles de investigação leves, em vista de cima. A personagem anda com o teclado (WASD) e o rato serve para interagir com os objetos, como em *The Walking Dead* da Telltale Games |
-| **Platform** | PC |
-| **Target Audience** | Jogadores que gostam de explorar e de boas histórias (ver Target Player Profile) |
-| **Player Count** | Single-player |
-| **Session Length** | 20 a 40 minutos por sessão. O jogo completo dura entre 1h30 e 2h |
-| **Monetization** | Nenhuma, é um projeto final de curso |
-| **Estimated Scope** | Pequeno (cerca de 3 meses, uma pessoa) |
-| **Comparable Titles** | *Gone Home*, *Life is Strange*, *The Walking Dead* (Telltale Games), *What Remains of Edith Finch* |
-
----
+| Género | Aventura narrativa com puzzles de investigação leves, em vista de cima. A personagem anda com o teclado (WASD) e o rato serve para interagir com os objetos, como em *The Walking Dead* da Telltale Games |
+| Plataforma | PC |
+| Público-alvo | Jogadores que gostam de explorar e de boas histórias (ver a secção Público-alvo) |
+| Número de jogadores | Um |
+| Duração das sessões | 20 a 40 minutos por sessão. O jogo completo dura entre 1h30 e 2h |
+| Monetização | Nenhuma, é um projeto final de curso |
+| Âmbito estimado | Pequeno (cerca de 3 meses, uma pessoa) |
+| Jogos parecidos | *Gone Home*, *Life is Strange*, *The Walking Dead* (Telltale Games), *What Remains of Edith Finch* |
 
 ## Fantasia principal
 
@@ -41,30 +35,26 @@ Investigar a história da própria família e poder reescrevê-la. Mexer no
 passado começa por ser curiosidade, mas transforma-se em culpa quando a
 protagonista percebe o que cada mudança custou a quem lá vivia.
 
----
-
 ## O que o torna diferente
 
 Parte da ideia de *Gone Home*, mas aqui a casa funciona como máquina do tempo.
 Cada divisão existe em três épocas e guarda as marcas das escolhas feitas no
 passado. As mudanças veem-se no cenário, não são explicadas por texto.
 
----
-
 ## Experiência do jogador (modelo MDA)
 
 ### O que o jogador sente
 
-| Aesthetic | Priority | How We Deliver It |
+| Sensação | Prioridade | Como o jogo a transmite |
 | ---- | ---- | ---- |
-| **Sensation** (sensory pleasure) | 4 | Cada época tem a sua paleta e a sua música, e há um flash de cor quando aparece uma consequência |
-| **Fantasy** (make-believe, role-playing) | 3 | Ser a neta que reescreve a história da família |
-| **Narrative** (drama, story arc) | 1 | Um mistério familiar com uma revelação a meio (a protagonista é a causa) e 2 ou 3 finais |
-| **Challenge** (obstacle course, mastery) | 6 | Puzzles de dedução leves, que ligam pistas de épocas diferentes |
-| **Fellowship** (social connection) | N/A | Jogo para uma pessoa |
-| **Discovery** (exploration, secrets) | 2 | Explorar a mesma casa em três épocas e reparar no que mudou |
-| **Expression** (self-expression, creativity) | N/A | Não se aplica |
-| **Submission** (relaxation, comfort zone) | 5 | Sem limites de tempo nem game over, com um ritmo calmo |
+| Prazer sensorial | 4 | Cada época tem a sua paleta e a sua música, e há um flash de cor quando aparece uma consequência |
+| Fantasia (assumir um papel) | 3 | Ser a neta que reescreve a história da família |
+| Narrativa (drama, história) | 1 | Um mistério familiar com uma revelação a meio (a protagonista é a causa) e 2 ou 3 finais |
+| Desafio (obstáculos, mestria) | 6 | Puzzles de dedução leves, que ligam pistas de épocas diferentes |
+| Companhia (ligação a outros jogadores) | - | Jogo para uma pessoa |
+| Descoberta (exploração, segredos) | 2 | Explorar a mesma casa em três épocas e reparar no que mudou |
+| Expressão (criatividade) | - | Não se aplica |
+| Descontração (relaxar, sentir conforto) | 5 | Sem limites de tempo nem game over, com um ritmo calmo |
 
 ### O que o jogador faz
 
@@ -76,31 +66,29 @@ passado. As mudanças veem-se no cenário, não são explicadas por texto.
 
 ### Mecânicas principais
 
-1. **Exploração e interação**: a protagonista anda pelas divisões com WASD e o rato serve para examinar, apanhar e usar objetos. É o mesmo esquema de *The Walking Dead* da Telltale Games, com movimento pelo teclado e point-and-click para os objetos. Quando o jogador examina um objeto que mudou, a protagonista reage com uma frase curta, com dúvida, por exemplo "Tinha a certeza de que esta jarra estava partida". A frase confirma que algo mudou sem dizer o quê nem porquê.
-2. **Viagem no tempo através de fotografias**: cada fotografia leva a uma divisão numa época.
-3. **Estado do mundo**: 3 ou 4 mudanças principais ficam guardadas como flags, e cada cena escolhe a versão a mostrar a partir delas. As consequências principais são objetos que mudam de estado ou que aparecem, porque se notam muito mais do que objetos que desaparecem.
-4. **Caderno de pistas**: regista o que o jogador descobre e mostra a ligação entre pistas de épocas diferentes.
-5. **Diálogos com escolhas**, que dependem das flags. O final depende das mudanças feitas e de uma última escolha.
-6. **Estatísticas de escolhas**: as mudanças principais e a escolha final são enviadas para uma API (ASP.NET Core Web API), que as guarda numa base de dados central em SQL Server. No fim de cada capítulo aparece a percentagem de jogadores que escolheu cada opção, como em *Life is Strange*. Se não houver ligação ao servidor, as escolhas dessa partida não ficam registadas, o ecrã mostra "estatísticas indisponíveis" e o jogo continua. Se sobrar tempo, acrescenta-se uma cache local em SQLite que envia as escolhas pendentes mais tarde.
-
----
+1. Exploração e interação: a protagonista anda pelas divisões com WASD e o rato serve para examinar, apanhar e usar objetos. É o mesmo esquema de *The Walking Dead* da Telltale Games, com movimento pelo teclado e point-and-click para os objetos. Quando o jogador examina um objeto que mudou, a protagonista reage com uma frase curta, com dúvida, por exemplo "Tinha a certeza de que esta jarra estava partida". A frase confirma que algo mudou sem dizer o quê nem porquê.
+2. Viagem no tempo através de fotografias: cada fotografia leva a uma divisão numa época.
+3. Estado do mundo: 3 ou 4 mudanças principais ficam guardadas como flags, e cada cena escolhe a versão a mostrar a partir delas. As consequências principais são objetos que mudam de estado ou que aparecem, porque se notam muito mais do que objetos que desaparecem.
+4. Caderno de pistas: regista o que o jogador descobre e mostra a ligação entre pistas de épocas diferentes.
+5. Diálogos com escolhas, que dependem das flags. O final depende das mudanças feitas e de uma última escolha.
+6. Estatísticas de escolhas: as mudanças principais e a escolha final são enviadas para uma API (ASP.NET Core Web API), que as guarda numa base de dados central em SQL Server. No fim de cada capítulo aparece a percentagem de jogadores que escolheu cada opção, como em *Life is Strange*. Se não houver ligação ao servidor, as escolhas dessa partida não ficam registadas, o ecrã mostra "estatísticas indisponíveis" e o jogo continua. Se sobrar tempo, acrescenta-se uma cache local em SQLite que envia as escolhas pendentes mais tarde.
 
 ## Motivação do jogador
 
 ### Necessidades que o jogo satisfaz
 
-| Need | How This Game Satisfies It | Strength |
+| Necessidade | Como o jogo a satisfaz | Peso |
 | ---- | ---- | ---- |
-| **Autonomy** (freedom, meaningful choice) | Escolhe que mudanças faz, por que ordem, e qual o final | Core |
-| **Competence** (mastery, skill growth) | Deduz a mudança certa a partir de pistas de várias épocas | Supporting |
-| **Relatedness** (connection, belonging) | Acompanha as mesmas pessoas em 1962, em 1994 e hoje | Core |
+| Autonomia (liberdade, escolhas com significado) | Escolhe que mudanças faz, por que ordem, e qual o final | Principal |
+| Competência (mestria, evolução) | Deduz a mudança certa a partir de pistas de várias épocas | Secundário |
+| Relação (ligação, pertença) | Acompanha as mesmas pessoas em 1962, em 1994 e hoje | Principal |
 
 ### Tipos de jogador (Bartle)
 
-- [x] **Achievers**: ver todos os finais e encontrar todas as pistas (público secundário)
-- [x] **Explorers**: perceber como as épocas se ligam e o que cada mudança provoca (público principal)
-- [ ] **Socializers**: não é o foco, porque o jogo é para uma pessoa. A ligação é com as personagens
-- [ ] **Killers/Competitors**: não se aplica
+- [x] Colecionadores (*achievers*): ver todos os finais e encontrar todas as pistas (público secundário)
+- [x] Exploradores (*explorers*): perceber como as épocas se ligam e o que cada mudança provoca (público principal)
+- [ ] Sociais (*socializers*): não é o foco, porque o jogo é para uma pessoa. A ligação é com as personagens
+- [ ] Competidores (*killers*): não se aplica
 
 Não é um jogo para quem procura desafio mecânico, combate ou competição. Quem
 gosta de *Life is Strange*, *The Walking Dead* da Telltale Games, *Gone Home*,
@@ -108,12 +96,10 @@ gosta de *Life is Strange*, *The Walking Dead* da Telltale Games, *Gone Home*,
 
 ### Flow
 
-- **Onboarding curve**: os primeiros 10 minutos passam-se só no presente, numa divisão. A primeira divisão ensina a andar com WASD e a interagir com o rato, a primeira fotografia ensina a viajar e a primeira mudança é guiada. O teste do protótipo mostrou que esta parte é essencial: 3 das 5 pessoas ainda estavam a habituar-se aos comandos e à viagem quando voltaram ao presente, e só perceberam a consequência com uma dica.
-- **Difficulty scaling**: no início as pistas estão numa só época, depois ligam duas épocas e no fim as três.
-- **Feedback clarity**: o caderno marca as pistas que já foram ligadas, e o presente muda de forma visível depois de cada mudança. Na primeira volta ao presente, a protagonista para um momento a olhar para a sala, sem dizer o que mudou. Ao examinar um objeto que mudou, reage com uma frase curta e com dúvida.
-- **Recovery from failure**: não há game over. Uma dedução errada simplesmente não leva a lado nenhum, e o caderno dá uma dica de onde procurar.
-
----
+- Aprendizagem inicial: os primeiros 10 minutos passam-se só no presente, numa divisão. A primeira divisão ensina a andar com WASD e a interagir com o rato, a primeira fotografia ensina a viajar e a primeira mudança é guiada. O teste do protótipo mostrou que esta parte é essencial: 3 das 5 pessoas ainda estavam a habituar-se aos comandos e à viagem quando voltaram ao presente, e só perceberam a consequência com uma dica.
+- Aumento da dificuldade: no início as pistas estão numa só época, depois ligam duas épocas e no fim as três.
+- Clareza do feedback: o caderno marca as pistas que já foram ligadas, e o presente muda de forma visível depois de cada mudança. Na primeira volta ao presente, a protagonista para um momento a olhar para a sala, sem dizer o que mudou. Ao examinar um objeto que mudou, reage com uma frase curta e com dúvida.
+- Recuperar de um erro: não há game over. Uma dedução errada simplesmente não leva a lado nenhum, e o caderno dá uma dica de onde procurar.
 
 ## Ciclo de jogo
 
@@ -143,12 +129,10 @@ família. As 3 ou 4 mudanças principais juntam-se num presente final, e uma
 
 ### O que faz o jogador voltar
 
-- **Curiosity**: o que mudou no presente, porque é que a família se separou, como são os outros finais.
-- **Investment**: as personagens que se acompanham ao longo das três épocas.
-- **Social**: não se aplica.
-- **Mastery**: encontrar todas as pistas e experimentar todas as combinações de mudanças.
-
----
+- Curiosidade: o que mudou no presente, porque é que a família se separou, como são os outros finais.
+- Ligação às personagens: acompanham-se as mesmas pessoas ao longo das três épocas.
+- Ligação a outros jogadores: não se aplica.
+- Mestria: encontrar todas as pistas e experimentar todas as combinações de mudanças.
 
 ## Pilares
 
@@ -160,14 +144,14 @@ inteira foi notada por toda a gente, e a mancha que desapareceu passou
 despercebida. Por isso as consequências principais mudam o estado de um objeto
 ou fazem aparecer algo novo.
 
-*Design test*: se for preciso escolher entre acrescentar conteúdo novo ou
+*Teste*: se for preciso escolher entre acrescentar conteúdo novo ou
 mostrar melhor uma consequência que já existe, ganha a consequência.
 
 ### Pilar 2: A casa conta a história
 
 A história conta-se através dos objetos e do espaço, não de explicações longas.
 
-*Design test*: se uma informação pode ser dada por diálogo ou por um objeto no
+*Teste*: se uma informação pode ser dada por diálogo ou por um objeto no
 cenário, usa-se o objeto.
 
 ### Pilar 3: Curiosidade que vira culpa
@@ -175,14 +159,14 @@ cenário, usa-se o objeto.
 Nenhuma mudança importante é só boa. Tudo o que se ganha tem um preço, e esse
 preço só aparece mais tarde.
 
-*Design test*: entre uma mudança com resultado limpo e uma com resultado misto,
+*Teste*: entre uma mudança com resultado limpo e uma com resultado misto,
 fica a mista.
 
 ### Pilar 4: Pequeno e completo
 
 4 ou 5 divisões em 3 épocas, acabadas e polidas, em vez de muita coisa a meio.
 
-*Design test*: entre criar uma localização nova e aprofundar uma que já existe,
+*Teste*: entre criar uma localização nova e aprofundar uma que já existe,
 aprofunda-se a que existe.
 
 Há tensões de propósito entre os pilares. O 1 puxa contra o 4, porque cada
@@ -191,83 +175,73 @@ alguns momentos ditos às claras.
 
 ### O que o jogo não é
 
-- **Sem combate, sem morte e sem game over.** Quebrava o ritmo da investigação (pilar 2).
-- **Sem dezenas de pequenas escolhas com ramificações.** O número de estados tornava-se impossível de gerir (pilar 4).
-- **Sem limites de tempo.** A curiosidade precisa de calma para se tornar culpa (pilar 3).
-- **Nada fora da casa nesta versão** (rua, vila, mapa aberto). Pelo pilar 4, fica para depois do curso.
-
----
+- Sem combate, sem morte e sem game over. Quebrava o ritmo da investigação (pilar 2).
+- Sem dezenas de pequenas escolhas com ramificações. O número de estados tornava-se impossível de gerir (pilar 4).
+- Sem limites de tempo. A curiosidade precisa de calma para se tornar culpa (pilar 3).
+- Nada fora da casa nesta versão (rua, vila, mapa aberto). Pelo pilar 4, fica para depois do curso.
 
 ## Identidade visual
 
-**Direção: "Uma casa, três luzes"**, em pixel art.
+Direção: "Uma casa, três luzes", em pixel art.
 
-**Regra visual**: a planta da casa é sempre a mesma e o que distingue as épocas
+Regra visual: a planta da casa é sempre a mesma e o que distingue as épocas
 são as cores e os objetos.
 
-**Princípios**
+### Princípios
 
-1. **A paleta marca o tempo.** *Design test*: se não for possível adivinhar a época só pelas cores, a paleta não está a funcionar.
-2. **As consequências são objetos.** *Design test*: uma mudança mostra-se por um objeto que muda de estado ou que aparece no cenário, e não por texto. Uma coisa que só desaparece não chega.
-3. **A geometria não muda.** *Design test*: uma divisão numa época nova aproveita a mesma planta e só muda a decoração.
+1. A paleta marca o tempo. *Teste*: se não for possível adivinhar a época só pelas cores, a paleta não está a funcionar.
+2. As consequências são objetos. *Teste*: uma mudança mostra-se por um objeto que muda de estado ou que aparece no cenário, e não por texto. Uma coisa que só desaparece não chega.
+3. A geometria não muda. *Teste*: uma divisão numa época nova aproveita a mesma planta e só muda a decoração.
 
-**Cores por época**
+### Cores por época
 
-- **1962**: tons quentes, sépia e âmbar.
-- **1994**: cores saturadas, verdes e laranjas.
-- **Presente**: tons frios, azul acinzentado, uma casa quase vazia.
+- 1962: tons quentes, sépia e âmbar.
+- 1994: cores saturadas, verdes e laranjas.
+- Presente: tons frios, azul acinzentado, uma casa quase vazia.
 - Quando uma consequência aparece no presente, há um flash rápido com a cor da época que a causou.
-
----
 
 ## Inspiração e referências
 
-| Reference | What We Take From It | What We Do Differently | Why It Matters |
+| Referência | O que aproveito | O que faço de diferente | Porque é importante |
 | ---- | ---- | ---- | ---- |
 | *Life is Strange* | Escolhas com peso e uma escolha final que custa | Tudo se passa numa só casa e as consequências veem-se no espaço | Mostra que reescrever o tempo pode ter peso emocional |
 | *In Stars and Time* | A revelação do motivo do loop (não querer perder os amigos) | Aqui a revelação é que a protagonista causou a separação da família | Mostra que uma revelação a meio pode carregar a história |
 | *Gone Home* | Contar a história através de uma casa | A casa existe em três épocas e reage às mudanças | Mostra que uma casa chega como mundo de jogo |
 | *The Walking Dead* (Telltale Games) | Andar com o teclado e interagir com os objetos através do cursor, e escolhas de que as personagens se lembram | Sem ação, sem escolhas com tempo limite, e as escolhas mudam o passado da casa | Mostra que controlar a personagem diretamente torna a exploração mais imersiva do que só clicar no cenário |
 
-**Fora dos jogos**: o filme *O Efeito Borboleta* (2004), sobretudo o
+Fora dos jogos: o filme *O Efeito Borboleta* (2004), sobretudo o
 sacrifício de Evan para que as pessoas de quem gosta tenham uma vida melhor, e
 a ideia de que pequenas mudanças trazem consequências inesperadas.
 
-**Ponto de partida da história (provisório)**: depois da morte da avó, a
+Ponto de partida da história (provisório): depois da morte da avó, a
 protagonista volta à casa dela para a esvaziar. As fotografias levam-na ao
 passado. Quer perceber porque é que a família se separou e acaba por descobrir
 que foi ela a causa. A história completa fica para o GDD de narrativa.
 
----
-
 ## Público-alvo
 
-| Attribute | Detail |
+| Característica | Descrição |
 | ---- | ---- |
-| **Age range** | 16 a 35 anos |
-| **Gaming experience** | Casual a mid-core |
-| **Time availability** | Sessões de 20 a 40 minutos, e uma ou duas noites para acabar o jogo |
-| **Platform preference** | PC |
-| **Current games they play** | *Life is Strange*, *The Walking Dead* (Telltale Games), *Gone Home*, *What Remains of Edith Finch* |
-| **What they're looking for** | Uma história curta e intensa em que as escolhas mudam o mundo de forma visível |
-| **What would turn them away** | Combate, morte, puzzles sem pistas, demasiado texto |
-
----
+| Idade | 16 a 35 anos |
+| Experiência com jogos | De casual a intermédia |
+| Tempo disponível | Sessões de 20 a 40 minutos, e uma ou duas noites para acabar o jogo |
+| Plataforma preferida | PC |
+| Jogos que costuma jogar | *Life is Strange*, *The Walking Dead* (Telltale Games), *Gone Home*, *What Remains of Edith Finch* |
+| O que procura | Uma história curta e intensa em que as escolhas mudam o mundo de forma visível |
+| O que afasta este público | Combate, morte, puzzles sem pistas, demasiado texto |
 
 ## Questões técnicas
 
-| Consideration | Assessment |
+| Questão | Avaliação |
 | ---- | ---- |
-| **Recommended Engine** | Godot 4.7.2 com C#. É um jogo 2D para PC e já tenho experiência em C# |
-| **Key Technical Challenges** | O movimento da personagem com o teclado combinado com a interação pelo rato, o estado do mundo (as flags decidem que versão de cada cena aparece em cada época), diálogos com condições, guardar e carregar o jogo, e a comunicação com a API, incluindo o que acontece sem ligação |
-| **Art Style** | Pixel art 2D em tiles de 32x32. A base da casa é o pack da Graduation Cat e o complemento é o MetroCity (ver `CREDITS.md`) |
-| **Art Pipeline Complexity** | Baixa a média. A base vem de assets gratuitos com licença compatível (de preferência CC0 ou CC-BY), recoloridos com a paleta de cada época. Os objetos da história, como as fotografias e o que muda com as consequências, são feitos à mão ou adaptados. Todos os assets usados ficam registados num ficheiro de créditos com autor, link e licença |
-| **Audio Needs** | Moderadas: um tema musical por época, som ambiente e efeitos de interação |
-| **Networking** | Cliente-servidor opcional, só para as estatísticas de escolhas. O jogo comunica com uma API em ASP.NET Core (C#), e a API com a base de dados central em SQL Server. O servidor corre no meu PC (localhost ou rede local) para os testes e para a defesa. Fica uma arquitetura de 3 camadas: o jogo é a apresentação, a API é a lógica de negócio e a base de dados são os dados. As credenciais da base de dados nunca ficam no jogo |
-| **Content Volume** | 4 ou 5 divisões em 3 épocas, 3 ou 4 mudanças principais, 2 ou 3 finais, cerca de 6 personagens, 1h30 a 2h de jogo |
-| **Procedural Systems** | Nenhum |
-
----
+| Motor | Godot 4.7.2 com C#. É um jogo 2D para PC e já tenho experiência em C# |
+| Principais desafios técnicos | O movimento da personagem com o teclado combinado com a interação pelo rato, o estado do mundo (as flags decidem que versão de cada cena aparece em cada época), diálogos com condições, guardar e carregar o jogo, e a comunicação com a API, incluindo o que acontece sem ligação |
+| Estilo de arte | Pixel art 2D em tiles de 32x32. A base da casa é o pack da Graduation Cat e o complemento é o MetroCity (ver `CREDITS.md`) |
+| Complexidade da produção de arte | Baixa a média. A base vem de assets gratuitos com licença compatível (de preferência CC0 ou CC-BY), recoloridos com a paleta de cada época. Os objetos da história, como as fotografias e o que muda com as consequências, são feitos à mão ou adaptados. Todos os assets usados ficam registados num ficheiro de créditos com autor, link e licença |
+| Áudio | Necessidades moderadas: um tema musical por época, som ambiente e efeitos de interação |
+| Rede | Cliente-servidor opcional, só para as estatísticas de escolhas. O jogo comunica com uma API em ASP.NET Core (C#), e a API com a base de dados central em SQL Server. O servidor corre no meu PC (localhost ou rede local) para os testes e para a defesa. Fica uma arquitetura de 3 camadas: o jogo é a apresentação, a API é a lógica de negócio e a base de dados são os dados. As credenciais da base de dados nunca ficam no jogo |
+| Quantidade de conteúdo | 4 ou 5 divisões em 3 épocas, 3 ou 4 mudanças principais, 2 ou 3 finais, cerca de 6 personagens, 1h30 a 2h de jogo |
+| Sistemas procedimentais | Nenhum |
 
 ## Riscos e questões em aberto
 
@@ -306,11 +280,9 @@ que foi ela a causa. A história completa fica para o GDD de narrativa.
 A perspetiva ficou decidida no protótipo: vista de cima, que funciona bem com o
 movimento por WASD.
 
----
-
 ## MVP
 
-**Core hypothesis**: encontrar uma pista no passado, mudar alguma coisa e ver o
+Hipótese central: encontrar uma pista no passado, mudar alguma coisa e ver o
 presente transformado é satisfatório.
 
 O protótipo de dezembro testou esta hipótese com 5 pessoas. Todas repararam na
@@ -318,40 +290,38 @@ mudança em menos de 2 minutos, mas só 2 perceberam sozinhas que vinha do que
 tinham feito no passado. As outras ainda estavam a aprender os comandos. Os
 resultados completos estão em `prototypes/heirloom-concept/REPORT.md`.
 
-**Required for MVP**:
+O que o MVP tem de ter:
 1. Uma divisão em duas épocas (o presente e uma do passado), onde se anda com WASD e se interage com o rato.
 2. Viajar no tempo através de uma fotografia.
 3. Uma mudança principal que altera o presente de forma visível.
 4. Uma introdução curta aos comandos e à viagem no tempo, para repetir o teste do protótipo com a mesma pergunta.
 
-**Explicitly NOT in MVP** (defer to later):
+O que fica para depois do MVP:
 - Caderno de pistas, diálogos com escolhas e finais.
 - API e estatísticas de escolhas.
 - Arte final e som.
 
 ### Níveis de âmbito (se faltar tempo)
 
-| Tier | Content | Features | Timeline |
+| Nível | Conteúdo | Funcionalidades | Prazo |
 | ---- | ---- | ---- | ---- |
-| **MVP** | 1 divisão em 2 épocas | Viagem e 1 mudança | Semana 3 (fim de dezembro) |
-| **Vertical Slice** | 2 divisões em 3 épocas | 2 mudanças e o caderno de pistas | Semana 6 (meados de janeiro) |
-| **Alpha** | 4 divisões em 3 épocas, arte provisória | 3 ou 4 mudanças, 2 ou 3 finais, ecrã de percentagens (a API é feita em paralelo durante janeiro) | Semana 9 (início de fevereiro) |
-| **Full Vision** | Arte final, som e polimento | Tudo acabado e polido | Semana 12 (fim de fevereiro) |
+| MVP | 1 divisão em 2 épocas | Viagem e 1 mudança | Semana 3 (fim de dezembro) |
+| Vertical Slice | 2 divisões em 3 épocas | 2 mudanças, o caderno de pistas e os primeiros diálogos | Semana 6 (meados de janeiro) |
+| Alpha | 4 divisões em 3 épocas, arte provisória | 3 ou 4 mudanças, 2 ou 3 finais, ecrã de percentagens (a API é feita em paralelo durante janeiro) | Semana 9 (início de fevereiro) |
+| Full Vision | Arte final, som e polimento | Tudo acabado e polido | Semana 12 (fim de fevereiro) |
 
 Se o tempo apertar, entrego o Alpha com 3 divisões e 2 finais, que continua a
 ser um jogo completo. Se sobrar tempo, acrescento a cache local em SQLite.
 Depois do curso ficam mais divisões, o jardim e a rua, mais finais e pôr a API
 online.
 
----
-
 ## Próximos passos
 
 - [x] Configurar o motor (Godot 4.7.2, C#)
 - [x] Fazer um protótipo da ideia central: viajar, mudar algo e ver o presente transformado
 - [x] Testar o protótipo com 3 a 5 pessoas e registar os resultados
-- [ ] Definir a identidade visual (art bible)
-- [ ] Identificar os sistemas do jogo e as dependências entre eles
+- [x] Definir a identidade visual (art bible)
+- [x] Identificar os sistemas do jogo e as dependências entre eles
 - [ ] Escrever um GDD para cada sistema
 - [ ] Definir a arquitetura e registar as decisões mais importantes em ADR, a começar pela base de dados em SQL Server e pela arquitetura em três camadas
 - [ ] Vertical slice

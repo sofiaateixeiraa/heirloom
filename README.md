@@ -10,13 +10,13 @@ Projeto final de curso, desenvolvido individualmente.
 
 ## Estado
 
-Em desenvolvimento, na fase de conceito e protótipo.
+Em desenvolvimento, na fase de pré-produção.
 
 ## Tecnologia
 
-- **Motor:** Godot 4.7.2 (versão .NET)
-- **Linguagem:** C#
-- **Estatísticas de escolhas:** ASP.NET Core Web API e base de dados SQL Server (em desenvolvimento)
+- Motor: Godot 4.7.2 (versão .NET)
+- Linguagem: C#
+- Estatísticas de escolhas: ASP.NET Core Web API e base de dados SQL Server (em desenvolvimento)
 
 ## Estrutura
 
@@ -39,5 +39,5 @@ Em desenvolvimento, na fase de conceito e protótipo.
 
 ## Comandos
 
-- **WASD:** andar
-- **Rato:** examinar e usar objetos
+- WASD: andar
+- Rato: examinar e usar objetos
