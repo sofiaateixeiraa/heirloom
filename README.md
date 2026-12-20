@@ -25,9 +25,10 @@ Em desenvolvimento, na fase de pré-produção.
 | `design/gdd/` | Conceito do jogo e documentos de design (GDD) |
 | `assets/art/` | Arte do jogo, incluindo os packs de terceiros (ver `CREDITS.md`) |
 | `src/` | Código do jogo |
+| `database/` | Scripts SQL da base de dados das estatísticas |
 | `prototypes/` | Protótipos descartáveis usados para validar ideias |
 | `tests/` | Testes automáticos |
-| `docs/architecture/` | Decisões de arquitetura (ADR) |
+| `docs/architecture/` | Decisões de arquitetura (ADR) e modelo de dados |
 | `production/` | Planeamento, sprints e evidências de testes |
 
 ## Como correr
