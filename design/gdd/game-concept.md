@@ -213,10 +213,11 @@ Fora dos jogos: o filme *O Efeito Borboleta* (2004), sobretudo o
 sacrifício de Evan para que as pessoas de quem gosta tenham uma vida melhor, e
 a ideia de que pequenas mudanças trazem consequências inesperadas.
 
-Ponto de partida da história (provisório): depois da morte da avó, a
+Ponto de partida da história: depois da morte da avó, a
 protagonista volta à casa dela para a esvaziar. As fotografias levam-na ao
 passado. Quer perceber porque é que a família se separou e acaba por descobrir
-que foi ela a causa. A história completa fica para o GDD de narrativa.
+que foi ela a causa. A história completa está em
+`design/narrative/historia.md`.
 
 ## Público-alvo
 
@@ -273,7 +274,6 @@ que foi ela a causa. A história completa fica para o GDD de narrativa.
 ### Questões em aberto
 
 - Se dá para usar um addon de diálogo com C#. O protótipo não tinha diálogos, por isso fica decidido quando se fizer o sistema de diálogos.
-- Quem é a avó e qual é o segredo da família. Fica para o GDD de narrativa.
 - Quantas fotografias há por divisão. O protótipo só tinha uma divisão com uma fotografia, por isso continua em aberto até ao vertical slice.
 - Que pack usar como base da casa e com que resolução de sprites. Fica decidido na identidade visual, agora que a perspetiva é a vista de cima.
 
