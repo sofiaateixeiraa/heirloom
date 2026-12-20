@@ -1,11 +1,9 @@
 # Relatório do protótipo: Heirloom
 
-- **Data:** 10 de dezembro de 2026
-- **Testes com outras pessoas:** dezembro de 2026
-- **Ferramenta:** Godot 4.7.2 com C#
-- **Documento de conceito:** `design/gdd/game-concept.md`
-
----
+> **Criado**: 2026-12-10\
+> **Testes com outras pessoas**: dezembro de 2026\
+> **Ferramenta**: Godot 4.7.2 com C#\
+> **Conceito**: `design/gdd/game-concept.md`
 
 ## Hipótese
 
@@ -14,8 +12,6 @@ mudou e sente que foi ele que causou a diferença. Conta como confirmado se pelo
 menos 3 em cada 4 pessoas apontarem a mudança nos 2 minutos depois de voltarem
 e a ligarem ao que fizeram no passado, sem ajuda.
 
----
-
 ## O que estava a ser testado
 
 Ver a consequência. Todo o jogo assenta na ideia de que mudar algo no passado e
@@ -23,8 +19,6 @@ encontrar o resultado no cenário do presente é satisfatório. Se esta parte n�
 resultar, o caderno de pistas, os finais e as estatísticas também não salvam o
 jogo. Por isso foi a primeira coisa a testar, antes das pistas entre épocas e
 antes dos comandos.
-
----
 
 ## O que foi construído
 
@@ -54,8 +48,6 @@ Simplificações feitas de propósito:
 - Tudo num único script, com valores fixos no código.
 - Sem 1994, caderno de pistas, diálogos, menus, som, API, gravação do jogo ou
   outras divisões.
-
----
 
 ## Resultados
 
@@ -101,8 +93,6 @@ Não guardei os registos destas partidas (o protótipo escreve sempre por cima d
 anterior) nem apontei as dicas que dei, por isso estes resultados vêm do que fui
 vendo enquanto jogavam.
 
----
-
 ## Veredicto: avançar com mudanças
 
 Pelo critério que defini, a hipótese não se confirmou. Só 2 das 5 pessoas
@@ -112,8 +102,6 @@ Mesmo assim vou avançar com a ideia. Toda a gente reparou na jarra, e quem
 precisou de ajuda ainda estava a perceber os comandos. Antes de mexer no
 conceito quero ver se uma introdução mais calma resolve isto, e vou voltar a
 testar na primeira versão jogável do jogo.
-
----
 
 ## O que isto muda no design
 
@@ -131,8 +119,6 @@ testar na primeira versão jogável do jogo.
 - Os valores do protótipo (alcance de 110 px, velocidade de 240 px/s e fade de
   0,4 segundos) servem de ponto de partida, mas ainda não foram afinados.
 
----
-
 ## O que aprendi
 
 - Achava que qualquer mudança no cenário se notava, mas a mancha passou
@@ -143,8 +129,6 @@ testar na primeira versão jogável do jogo.
   comandos só apareceu quando testei com outras pessoas, sobretudo as mais
   velhas.
 - Da próxima vez guardo os registos e aponto as dicas que dou.
-
----
 
 ## Próximos passos
 

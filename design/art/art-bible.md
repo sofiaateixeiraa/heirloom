@@ -1,7 +1,9 @@
 # Guia de arte: Heirloom
 
-> **Estado**: Rascunho
-> **Atualizado**: 2026-12-14
+> **Estado**: Rascunho\
+> **Criado**: 2026-12-14\
+> **Atualizado**: 2026-12-14\
+> **Conceito**: `design/gdd/game-concept.md`
 
 ## 1. Identidade visual
 
