@@ -83,6 +83,9 @@ mostra as percentagens no fim de cada capítulo. Sem ligação aparece
 som ambiente e efeitos de interação. A cache local em SQLite guarda as escolhas
 por enviar até haver ligação, e só a faço se sobrar tempo.
 
+Um capítulo segue uma mudança principal, do mistério até à consequência. São 4
+capítulos e um final, descritos em `design/narrative/historia.md`.
+
 ## Prioridades
 
 | Nível | O que inclui | Prazo |
@@ -166,12 +169,6 @@ com o que o MVP usa, e cada um é completado quando o sistema for implementado.
 | Diálogo | Os addons mais usados são em GDScript e podem não funcionar bem com C#. Cada flag também acrescenta texto para escrever. | Testar um addon e, se falhar, fazer um sistema simples. Limitar as falas que mudam com as flags |
 | Caderno de pistas | As deduções podem ser óbvias ou impossíveis | Testar com pessoas e dar dicas no caderno |
 | API, base de dados e estatísticas | São mais 1 a 2 semanas de trabalho, o servidor tem de estar ligado e há o RGPD | Definir primeiro o formato dos dados, guardar só um ID anónimo e deixar o jogo funcionar sem ligação |
-
-## Questões em aberto
-
-- O que é um capítulo. As estatísticas mostram as percentagens no fim de cada
-  capítulo, mas ainda não está decidido se um capítulo é uma divisão ou uma época
-  visitada. Decide-se no GDD das estatísticas, o sistema 17.
 
 ## Progresso
 
