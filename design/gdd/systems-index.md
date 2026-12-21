@@ -2,7 +2,7 @@
 
 > **Estado**: Rascunho\
 > **Criado**: 2026-12-19\
-> **Atualizado**: 2026-12-20\
+> **Atualizado**: 2026-12-21\
 > **Conceito**: `design/gdd/game-concept.md`
 
 ## Resumo
@@ -79,9 +79,10 @@ de dados é em SQL Server e guarda a escolha, a opção e o ID anónimo. A API �
 ASP.NET Core Web API que recebe as escolhas do jogo e as guarda na base de
 dados. As estatísticas de escolhas são a parte do jogo que envia as escolhas e
 mostra as percentagens no fim de cada capítulo. Sem ligação aparece
-"estatísticas indisponíveis" e o jogo continua. O áudio tem um tema por época,
-som ambiente e efeitos de interação. A cache local em SQLite guarda as escolhas
-por enviar até haver ligação, e só a faço se sobrar tempo.
+"estatísticas indisponíveis" e o jogo continua, e as escolhas ficam num ficheiro
+local até poderem ser enviadas. O áudio tem um tema por época, som ambiente e
+efeitos de interação. A cache local em SQLite troca esse ficheiro por uma base de
+dados, e só a faço se sobrar tempo.
 
 Um capítulo segue uma mudança principal, do mistério até à consequência. São 4
 capítulos e um final, descritos em `design/narrative/historia.md`.
@@ -168,7 +169,7 @@ com o que o MVP usa, e cada um é completado quando o sistema for implementado.
 | Divisões e variantes por época | Cada divisão tem três versões para desenhar | Manter a planta e recolorir os mesmos packs, como está no guia de arte |
 | Diálogo | Os addons mais usados são em GDScript e podem não funcionar bem com C#. Cada flag também acrescenta texto para escrever. | Testar um addon e, se falhar, fazer um sistema simples. Limitar as falas que mudam com as flags |
 | Caderno de pistas | As deduções podem ser óbvias ou impossíveis | Testar com pessoas e dar dicas no caderno |
-| API, base de dados e estatísticas | São mais 1 a 2 semanas de trabalho, o servidor tem de estar ligado e há o RGPD | Definir primeiro o formato dos dados, guardar só um ID anónimo e deixar o jogo funcionar sem ligação |
+| API, base de dados e estatísticas | São mais 1 a 2 semanas de trabalho, o servidor tem de estar ligado e há o RGPD | Definir primeiro o formato dos dados, guardar só um ID anónimo, deixar o jogo funcionar sem ligação e enviar mais tarde as escolhas em falta |
 
 ## Progresso
 

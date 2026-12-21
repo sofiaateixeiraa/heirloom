@@ -2,7 +2,7 @@
 
 > **Estado**: Rascunho\
 > **Criado**: 2026-12-08\
-> **Atualizado**: 2026-12-20
+> **Atualizado**: 2026-12-21
 
 Sobre o título: um *heirloom* é um objeto de família que passa de geração em
 geração. Aqui são as fotografias da avó, e com elas passa também a culpa.
@@ -71,7 +71,7 @@ passado. As mudanças veem-se no cenário, não são explicadas por texto.
 3. Estado do mundo: 3 ou 4 mudanças principais ficam guardadas como flags, e cada cena escolhe a versão a mostrar a partir delas. As consequências principais são objetos que mudam de estado ou que aparecem, porque se notam muito mais do que objetos que desaparecem.
 4. Caderno de pistas: regista o que o jogador descobre e mostra a ligação entre pistas de épocas diferentes.
 5. Diálogos com escolhas, que dependem das flags. O final depende das mudanças feitas e de uma última escolha.
-6. Estatísticas de escolhas: as mudanças principais e a escolha final são enviadas para uma API (ASP.NET Core Web API), que as guarda numa base de dados central em SQL Server. No fim de cada capítulo aparece a percentagem de jogadores que escolheu cada opção, como em *Life is Strange*. Se não houver ligação ao servidor, as escolhas dessa partida não ficam registadas, o ecrã mostra "estatísticas indisponíveis" e o jogo continua. Se sobrar tempo, acrescenta-se uma cache local em SQLite que envia as escolhas pendentes mais tarde.
+6. Estatísticas de escolhas: as mudanças principais e a escolha final são enviadas para uma API (ASP.NET Core Web API), que as guarda numa base de dados central em SQL Server. No fim de cada capítulo aparece a percentagem de jogadores que escolheu cada opção, como em *Life is Strange*. Se não houver ligação ao servidor, o ecrã mostra "estatísticas indisponíveis" e o jogo continua. As escolhas feitas nesse momento ficam num ficheiro local e são enviadas quando voltar a haver ligação.
 
 ## Motivação do jogador
 
@@ -240,7 +240,7 @@ que foi ela a causa. A história completa está em
 | Estilo de arte | Pixel art 2D em tiles de 32x32. A base da casa é o pack da Graduation Cat e o complemento é o MetroCity (ver `CREDITS.md`) |
 | Complexidade da produção de arte | Baixa a média. A base vem de assets gratuitos com licença compatível (de preferência CC0 ou CC-BY), recoloridos com a paleta de cada época. Os objetos da história, como as fotografias e o que muda com as consequências, são feitos à mão ou adaptados. Todos os assets usados ficam registados num ficheiro de créditos com autor, link e licença |
 | Áudio | Necessidades moderadas: um tema musical por época, som ambiente e efeitos de interação |
-| Rede | Cliente-servidor opcional, só para as estatísticas de escolhas. O jogo comunica com uma API em ASP.NET Core (C#), e a API com a base de dados central em SQL Server. O servidor corre no meu PC (localhost ou rede local) para os testes e para a defesa. Fica uma arquitetura de 3 camadas: o jogo é a apresentação, a API é a lógica de negócio e a base de dados são os dados. As credenciais da base de dados nunca ficam no jogo |
+| Rede | Cliente-servidor opcional, só para as estatísticas de escolhas. O jogo comunica com uma API em ASP.NET Core (C#), e a API com a base de dados central em SQL Server. O servidor corre no meu PC (localhost ou rede local) para os testes e para a defesa. Se sobrar tempo, a API e a base de dados passam para a internet, no plano gratuito do MonsterASP.NET. Fica uma arquitetura de 3 camadas: o jogo é a apresentação, a API é a lógica de negócio e a base de dados são os dados. As credenciais da base de dados nunca ficam no jogo |
 | Quantidade de conteúdo | 4 ou 5 divisões em 3 épocas, 3 ou 4 mudanças principais, 2 ou 3 finais, cerca de 6 personagens, 1h30 a 2h de jogo |
 | Sistemas procedimentais | Nenhum |
 
@@ -256,7 +256,7 @@ que foi ela a causa. A história completa está em
 
 - É o meu primeiro projeto em Godot, e o estado do mundo tem de controlar as várias versões de cada cena.
 - Os addons de diálogo mais usados em Godot são feitos em GDScript e ainda não sei se funcionam bem com C#. Se não funcionarem, faço um sistema de diálogo simples.
-- O servidor das estatísticas só funciona enquanto está ligado. Sem ligação, as escolhas dessa partida perdem-se. A cache local em SQLite resolvia isto, se houver tempo.
+- O servidor das estatísticas só funciona enquanto está ligado. As escolhas feitas sem ligação ficam num ficheiro local e seguem mais tarde, mas perdem-se se a pessoa nunca mais abrir o jogo com ligação.
 - Privacidade: o jogo só guarda um ID anónimo, sem dados pessoais (RGPD).
 
 ### Riscos de mercado
@@ -269,7 +269,7 @@ que foi ela a causa. A história completa está em
 - Mistura de estilos: packs de autores diferentes podem ter tamanhos de pixel, contornos e perspetivas que não combinam. A ideia é usar um pack principal para a casa e só juntar outros com a mesma resolução e perspetiva.
 - Licenças: um asset com licença não comercial impede vender o jogo mais tarde, e um asset CC-BY sem crédito não cumpre a licença. Cada asset é verificado antes de entrar no projeto.
 - Texto: ter diálogos diferentes para cada estado do mundo multiplica a escrita.
-- A API e a base de dados central acrescentam 1 a 2 semanas. A cache local em SQLite acrescenta 3 a 4 dias e só entra se sobrar tempo.
+- A API e a base de dados central acrescentam 1 a 2 semanas. Trocar o ficheiro das escolhas por enviar por uma cache em SQLite acrescenta 3 a 4 dias e só entra se sobrar tempo.
 
 ### Questões em aberto
 
@@ -311,9 +311,9 @@ O que fica para depois do MVP:
 | Full Vision | Arte final, som e polimento | Tudo acabado e polido | Semana 12 (fim de fevereiro) |
 
 Se o tempo apertar, entrego o Alpha com 3 divisões e 2 finais, que continua a
-ser um jogo completo. Se sobrar tempo, acrescento a cache local em SQLite.
-Depois do curso ficam mais divisões, o jardim e a rua, mais finais e pôr a API
-online.
+ser um jogo completo. Se sobrar tempo, ponho a API e a base de dados online e,
+depois disso, acrescento a cache local em SQLite. Depois do curso ficam mais
+divisões, o jardim e a rua, e mais finais.
 
 ## Próximos passos
 
@@ -323,6 +323,5 @@ online.
 - [x] Definir a identidade visual (art bible)
 - [x] Identificar os sistemas do jogo e as dependências entre eles
 - [ ] Escrever um GDD para cada sistema
-- [ ] Definir a arquitetura e registar as decisões mais importantes em ADR, a começar pela base de dados em SQL Server e pela arquitetura em três camadas
+- [x] Definir a arquitetura e registar as decisões mais importantes em ADR, a começar pela base de dados em SQL Server e pela arquitetura em três camadas
 - [ ] Vertical slice
-- [ ] Planear o primeiro sprint
