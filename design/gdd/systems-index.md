@@ -23,7 +23,7 @@ A numeração segue a ordem em que vou escrever os GDD.
 
 | # | System Name | Category | Priority | Status | Design Doc | Depends On |
 | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
-| 1 | Estado do mundo | Core | MVP | Not Started | - | - |
+| 1 | Estado do mundo | Core | MVP | Designed | `design/gdd/estado-do-mundo.md` | - |
 | 2 | Viagem no tempo | Gameplay | MVP | Not Started | - | Estado do mundo, Divisões e variantes por época, Inventário, Interação |
 | 3 | Divisões e variantes por época | Core | MVP | Not Started | - | Estado do mundo |
 | 4 | Inventário | Gameplay | MVP | Not Started | - | Estado do mundo |
@@ -176,15 +176,15 @@ com o que o MVP usa, e cada um é completado quando o sistema for implementado.
 | | Total |
 | ---- | ---- |
 | Sistemas identificados | 19 |
-| GDD começados | 0 |
+| GDD começados | 1 |
 | GDD revistos | 0 |
 | GDD aprovados | 0 |
-| GDD do MVP | 0/9 |
+| GDD do MVP | 1/9 |
 | GDD do vertical slice | 0/3 |
 
 ## Próximos passos
 
-- [ ] Escrever o GDD do estado do mundo
+- [x] Escrever o GDD do estado do mundo
 - [ ] Escrever o GDD da viagem no tempo
 - [ ] Escrever e rever os restantes GDD do MVP
 - [ ] Definir a arquitetura quando os GDD do MVP estiverem prontos
