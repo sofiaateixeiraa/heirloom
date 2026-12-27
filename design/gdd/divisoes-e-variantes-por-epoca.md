@@ -47,7 +47,7 @@ As divisões e variantes por época são o sistema que põe no ecrã a divisão 
 | ---- | ---- | ---- |
 | Estado do mundo | Época, versão de cada objeto e avisos de mudança | Nada |
 | Viagem no tempo | Divisão e época a carregar | Se pode carregar, aviso de divisão pronta e posição dos pontos de chegada |
-| Movimento | Pergunta se o destino de uma porta existe e pedido de carregamento quando a Inês a passa | Colisões, posições, o destino de cada porta e se ele existe |
+| Movimento | Pergunta se o destino de uma porta existe e pedido de carregamento quando a Inês a passa | Colisões, posições, o destino de cada porta, se ele existe e aviso de divisão pronta |
 | Interação (provisório) | Nada | Objetos que se podem examinar e onde estão |
 | Inventário | Que objetos já foram apanhados e aviso quando um é apanhado | Nada |
 | Gravação (Alpha) | Divisão a carregar | Divisão atual |
@@ -77,7 +77,7 @@ As divisões e variantes por época são o sistema que põe no ecrã a divisão 
 | Dependem delas | Tipo | O que usam | GDD |
 | ---- | ---- | ---- | ---- |
 | Viagem no tempo | Dura | Carregar uma divisão numa época, aviso de divisão pronta e ponto de chegada | `viagem-no-tempo.md` |
-| Movimento | Dura | Colisões, posições, destino das portas e pedido de carregamento ao passar uma porta | `movimento.md` |
+| Movimento | Dura | Colisões, posições, destino das portas, pedido de carregamento ao passar uma porta e aviso de divisão pronta | `movimento.md` |
 | Interação | Dura | Objetos que se podem examinar e onde estão | Por escrever |
 | Gravação (Alpha) | Dura | Divisão atual | Por escrever |
 

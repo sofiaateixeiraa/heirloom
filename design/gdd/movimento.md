@@ -21,11 +21,11 @@ O movimento é o sistema que deixa o jogador andar com a Inês pela casa, com as
 
 1. A Inês anda com WASD ou com as setas. O que conta é a posição das teclas, para funcionarem em qualquer disposição de teclado. O rato não a faz andar.
 2. Anda em 8 direções, e na diagonal à mesma velocidade que a direito. Duas teclas opostas anulam-se nesse eixo. Arranca e para logo, sem aceleração nem corrida.
-3. O desenho dela olha para 4 lados. Na diagonal olha para a esquerda ou para a direita. Parada, fica a olhar para onde andou por último. Contra um obstáculo, vira-se para lá mas não faz a animação de andar.
-4. Só a área dos pés colide. Se a Inês anda na diagonal contra uma parede ou um móvel, desliza ao longo do obstáculo. O corpo pode tapar um móvel ou ficar tapado por ele: o que está mais abaixo no ecrã desenha-se à frente.
+3. O desenho dela olha para 4 lados. Na diagonal olha para a esquerda ou para a direita, mas, se estiver a deslizar ao longo de um obstáculo, olha para onde se move de facto. Parada, fica a olhar para onde andou por último. Se anda a direito contra um obstáculo, vira-se para lá, mas não faz a animação de andar.
+4. Só a área dos pés colide, e a posição da Inês é o centro dessa área. Se a Inês anda na diagonal contra uma parede ou um móvel, desliza ao longo do obstáculo. O corpo pode tapar um móvel ou ficar tapado por ele: o que está mais abaixo no ecrã desenha-se à frente.
 5. As colisões vêm da planta da divisão e são iguais nas três épocas. Todos os caminhos têm pelo menos 1 tile de largura.
-6. A Inês passa uma porta quando os pés tocam na porta e o jogador está a carregar na direção dela. O movimento pergunta às divisões se o destino existe. Se não existe, nada acontece.
-7. Se o destino existe, ela para, o movimento pede a divisão na mesma época e, quando está pronta, coloca-a no ponto de chegada da porta, virada para dentro. Se o pedido for recusado, fica onde estava.
+6. A Inês passa uma porta quando os pés tocam na porta e o jogador está a carregar na direção dela, ou seja, para a parede onde a porta está. O movimento pergunta às divisões se o destino existe. Se não existe, nada acontece.
+7. Se o destino existe, ela para, o movimento pede a divisão na mesma época e, quando está pronta, coloca-a no ponto de chegada da porta, virada para dentro, ou seja, de costas para a porta por onde entra. Se o pedido for recusado, fica onde estava.
 8. O movimento coloca a Inês num ponto quando as divisões o dão (início e partida nova) e quando a viagem o pede. No ponto de chegada fica virada para baixo. No regresso ao mesmo sítio mantém a direção que tinha. A quem pergunta, diz onde ela está e se um sítio está livre.
 9. Quem precisa de a parar pede um bloqueio com o seu nome. Cada nome conta uma só vez, só quem o pediu o liberta, e a Inês só anda quando não há nenhum. O inventário aberto conta como um bloqueio.
 10. Quando o último bloqueio sai, uma tecla que continue carregada volta a fazê-la andar logo.
@@ -40,7 +40,8 @@ O movimento é o sistema que deixa o jogador andar com a Inês pela casa, com as
 | Parada ou A andar | Bloqueada | Alguém pede um bloqueio |
 | Bloqueada | Parada | O último bloqueio sai |
 | A andar | A mudar de divisão | Passa uma porta com destino |
-| A mudar de divisão | Parada | A divisão está pronta ou o pedido é recusado |
+| A mudar de divisão | Parada | A divisão está pronta ou o pedido é recusado, sem nenhum bloqueio |
+| A mudar de divisão | Bloqueada | A divisão está pronta ou o pedido é recusado, com um bloqueio ativo |
 
 ### Interações com outros sistemas
 
@@ -82,6 +83,7 @@ A área dos pés tem 16x8 px, para caber com folga nos caminhos de 32 px.
 - Se o destino da porta não existe ou o pedido é recusado: a Inês fica onde está, e só se volta a tentar depois de o jogador soltar a tecla ou de os pés deixarem a porta.
 - Se a Inês chega a uma porta na diagonal: passa se uma das duas teclas for na direção da porta.
 - Se chega um bloqueio durante a mudança de divisão: a mudança acaba e ela fica bloqueada na divisão nova.
+- Se começa uma partida nova durante a mudança de divisão: a passagem pela porta é abandonada e, quando a sala fica pronta, a Inês vai para o ponto de chegada de início e não para o da porta.
 - Se pedem para colocar a Inês num sítio fora do chão ou em cima de um móvel: vai para o primeiro ponto de chegada livre da divisão e fica um erro registado.
 - Se a velocidade no ficheiro de dados está fora de 80 a 160 px/s: usa o limite mais próximo e fica um aviso registado.
 
@@ -123,17 +125,17 @@ A área dos pés tem 16x8 px, para caber com folga nos caminhos de 32 px.
 
 ## Critérios de aceitação
 
-1. Dado a Inês na sala, quando se carrega em cada tecla de WASD e nas setas, então ela anda nessa direção, e um clique do rato não a move. Teste: integração.
+1. Dado a Inês na sala, quando se carrega em cada tecla de WASD e nas setas, então ela anda nessa direção, e um clique do rato não a move. Num teclado AZERTY, a tecla na posição do W (com a letra Z) também a faz subir. Teste: integração.
 2. Dado a velocidade a 120 px/s e chão livre, quando a Inês anda 1 s simulado a direito ou na diagonal, então percorre 120 px, com 2 px de margem. Teste: automático.
 3. Dado a Inês parada, quando se carrega numa tecla de direção e depois se solta, então ela anda 2 px logo no primeiro passo e 0 px no passo a seguir a soltar. Teste: automático.
 4. Dado A e D carregadas com W, então a Inês só sobe. Dado D e a seta direita, então anda à velocidade normal. Teste: automático.
-5. Dado a Inês a andar na diagonal, então olha para a esquerda ou para a direita, e mantém essa direção quando para. Contra uma parede, vira-se para ela sem a animação de andar. Teste: automático.
+5. Dado a Inês a andar na diagonal, então olha para a esquerda ou para a direita, com a animação de andar, e mantém essa direção quando para, já sem a animação. Se anda a direito contra uma parede, vira-se para ela sem a animação de andar. Se anda na diagonal contra uma parede lateral, olha para cima ou para baixo, conforme o lado para onde desliza. Teste: automático.
 6. Dado uma parede, quando a Inês anda na diagonal contra ela, então desliza ao longo dela e não a atravessa. Um corredor de teste de 32 px deixa-a passar. Teste: automático.
 7. Dado um móvel, quando a Inês passa por trás e pela frente dele, então fica tapada atrás e tapa-o à frente. Teste: captura de ecrã em `production/qa/evidence/`.
-8. Dado a sala do MVP, quando a Inês anda contra a porta, então fica onde está, sem erro, e o destino é perguntado uma só vez enquanto a tecla continuar carregada. Teste: integração.
+8. Dado a sala do MVP, quando a Inês anda contra a porta, então fica onde está, sem erro, e o destino é perguntado uma só vez enquanto a tecla continuar carregada. Se o jogador soltar a tecla e voltar a carregar, é perguntado outra vez. Teste: integração.
 9. Dado o início, uma partida nova ou a chegada de uma viagem, então a Inês está no ponto de chegada, virada para baixo. Dado um regresso ao mesmo sítio, mantém a direção. Teste: integração.
 10. Dado um pedido para colocar a Inês em cima de um móvel, então vai para um ponto de chegada livre e fica um erro registado. Teste: automático.
-11. Dado um sítio livre e um ocupado, quando a viagem pergunta, então a resposta é sim para o livre e não para o ocupado, e a posição devolvida é a da Inês. Teste: automático.
+11. Dado um sítio livre e um ocupado, quando a viagem pergunta, então a resposta é sim para o livre e não para o ocupado, e a posição devolvida é o centro da área dos pés da Inês. Teste: automático.
 12. Dado dois bloqueios de nomes diferentes, então a Inês só anda depois de saírem os dois. Dado dois pedidos do mesmo nome, basta uma libertação, e a libertação de quem não bloqueou é ignorada. Teste: automático.
 13. Dado o inventário aberto ou uma viagem a decorrer, quando se carrega em WASD ou nas setas, então a Inês não se mexe. Teste: integração.
 14. Dado uma tecla mantida durante um bloqueio, quando o bloqueio sai, então a Inês anda no passo seguinte. Teste: automático.
@@ -141,8 +143,10 @@ A área dos pés tem 16x8 px, para caber com folga nos caminhos de 32 px.
 16. Dado uma velocidade de 0 ou de 999 no ficheiro de dados, então usa 80 ou 160 e fica um aviso registado. Teste: automático.
 17. Dado um bloqueio ativo, quando começa uma partida nova, então o bloqueio mantém-se e a Inês está no ponto de chegada de início. Teste: automático.
 18. Dado a Inês parada, quando começa a andar, então há um só aviso de que começou. Teste: automático.
-19. Vertical Slice. Dado duas divisões ligadas, quando a Inês passa a porta a direito ou na diagonal em 1962, então aparece no ponto de chegada da porta, virada para dentro, em 1962, sem voltar logo para trás. Teste: integração.
+19. Vertical Slice. Dado duas divisões ligadas, quando a Inês passa a porta a direito ou na diagonal em 1962, então aparece no ponto de chegada da porta, de costas para ela, em 1962, sem voltar logo para trás. Teste: integração.
 20. Vertical Slice. Dado um bloqueio que chega durante a mudança de divisão, então a mudança acaba e a Inês fica parada na divisão nova. Teste: automático.
+21. Vertical Slice. Dado um pedido de divisão recusado, quando a Inês passa a porta, então fica onde estava, pode voltar a andar e o pedido só se repete depois de o jogador soltar a tecla ou de os pés deixarem a porta. Teste: automático.
+22. Vertical Slice. Dado uma partida nova durante a mudança de divisão, quando a sala fica pronta, então a Inês está no ponto de chegada de início, virada para baixo. Teste: automático.
 
 ## Questões em aberto
 

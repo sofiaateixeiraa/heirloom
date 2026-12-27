@@ -27,7 +27,7 @@ A numeração segue a ordem em que vou escrever os GDD.
 | 2 | Viagem no tempo | Gameplay | MVP | Approved | `design/gdd/viagem-no-tempo.md` | Estado do mundo, Divisões e variantes por época, Inventário, Movimento, Interação |
 | 3 | Divisões e variantes por época | Core | MVP | Approved | `design/gdd/divisoes-e-variantes-por-epoca.md` | Estado do mundo, Inventário |
 | 4 | Inventário | Gameplay | MVP | Approved | `design/gdd/inventario.md` | Estado do mundo |
-| 5 | Movimento | Core | MVP | Designed | `design/gdd/movimento.md` | Divisões e variantes por época, Inventário |
+| 5 | Movimento | Core | MVP | Approved | `design/gdd/movimento.md` | Divisões e variantes por época, Inventário |
 | 6 | Interação | Core | MVP | Not Started | - | Movimento, Divisões e variantes por época, Inventário, Estado do mundo |
 | 7 | Feedback de consequências | Gameplay | MVP | Not Started | - | Estado do mundo, Viagem no tempo, Interação, Definições e acessibilidade |
 | 8 | Interface e menus | UI | MVP | Not Started | - | Interação, Inventário, Movimento, Diálogo, Caderno de pistas, Finais, Gravação, Estatísticas de escolhas, Definições e acessibilidade |
@@ -179,8 +179,8 @@ com o que o MVP usa, e cada um é completado quando o sistema for implementado.
 | ---- | ---- |
 | Sistemas identificados | 19 |
 | GDD começados | 5 |
-| GDD revistos | 4 |
-| GDD aprovados | 4 |
+| GDD revistos | 5 |
+| GDD aprovados | 5 |
 | GDD do MVP | 5/9 |
 | GDD do vertical slice | 0/3 |
 
