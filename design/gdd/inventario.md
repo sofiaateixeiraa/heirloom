@@ -1,0 +1,133 @@
+# Inventário
+
+> **Estado**: Desenhado\
+> **Criado**: 2026-12-27\
+> **Atualizado**: 2026-12-27\
+> **Pilares**: 4 (Pequeno e completo)
+
+## Resumo
+
+O inventário guarda o que a Inês apanha, sobretudo as fotografias da avó, e deixa-a usá-las quando quiser. No MVP tem só a fotografia da sala em 1962. Sem este sistema, ela não teria como levar a fotografia consigo para o passado e voltar.
+
+Camada: Core. Prioridade: MVP. Depende de: estado do mundo.
+
+## Visão geral
+
+O inventário é o sistema que guarda o que a Inês apanha na casa, sobretudo as fotografias que a avó lhe deixou, e que lhe permite usá-las mais tarde. O jogador apanha um objeto com o rato, abre o inventário e escolhe o que quer usar. A sensação que se procura é a de levar consigo um pedaço da família, em que cada fotografia guardada é um lugar onde ainda se pode ir. Por dentro, o sistema mantém a lista do que foi apanhado na partida, diz às divisões o que já não deve aparecer e avisa a viagem no tempo quando uma fotografia é usada. Não decide o que uma fotografia faz nem para onde leva, apenas a guarda e a entrega. Sem ele, a Inês não teria como levar uma fotografia para o passado e regressar com ela. No MVP há um só objeto, a fotografia da sala em 1962, que se apanha no presente, se usa e nunca se gasta.
+
+## Desenho detalhado
+
+### Regras principais
+
+1. O inventário guarda a lista dos objetos que a Inês apanhou na partida, pela ordem em que os apanhou. A lista é do inventário e não passa pelo estado do mundo.
+2. Os dados de cada objeto (nome, descrição curta, ícone e tipo) ficam num ficheiro de dados. No MVP há um só objeto, a fotografia da sala em 1962, do tipo fotografia de viagem.
+3. Um objeto entra quando a interação pede para o apanhar. Entra na lista uma vez, deixa de estar à vista na divisão e não volta a aparecer nessa partida.
+4. Não há limite de objetos. Os objetos não se combinam, não se gastam nem se deitam fora.
+5. A tecla I ou Tab abre o inventário, numa folha de papel por cima do jogo, e volta a fechá-lo. Esc também o fecha.
+6. Com o inventário aberto, a Inês não anda e os cliques não chegam à casa. O inventário não abre durante uma viagem, um diálogo, o menu de pausa ou uma janela de confirmação.
+7. Um objeto usa-se com um clique, ou escolhendo-o com as setas e carregando no Enter. O inventário fecha primeiro e só depois avisa qual foi o objeto usado. Quem decide o que acontece é o sistema que recebe o aviso.
+8. O inventário é o mesmo no presente e no passado. No passado, usar outra fotografia que não a da viagem segue a regra 4 do GDD da viagem no tempo.
+9. Numa partida nova, o inventário fica vazio antes de a sala voltar a carregar.
+
+### Estados e transições
+
+| Estado | Passa para | Quando |
+| ---- | ---- | ---- |
+| Fechado | Aberto | I ou Tab, sem nada da regra 6 a decorrer |
+| Aberto | Fechado | I, Tab ou Esc, uso de um objeto ou partida nova |
+
+### Interações com outros sistemas
+
+| Sistema | O inventário recebe | O inventário dá |
+| ---- | ---- | ---- |
+| Estado do mundo | Aviso de partida nova | Nada |
+| Interação (provisório) | Pedido para apanhar um objeto | Se o objeto já foi apanhado |
+| Divisões e variantes por época | Nada | Que objetos foram apanhados e aviso quando um é apanhado |
+| Viagem no tempo | Nada | Aviso do objeto usado |
+| Movimento (provisório) | Nada | Aviso de inventário aberto ou fechado |
+| Interface e menus (provisório) | Objeto escolhido | A lista a mostrar |
+| Gravação (Alpha) | Lista guardada | Cópia da lista |
+
+## Casos limite
+
+- Se chega um pedido para apanhar um objeto que já está na lista: é recusado, a lista não muda e ninguém é avisado.
+- Se chega um pedido para apanhar um objeto sem dados no ficheiro: não entra, o objeto continua à vista e fica um erro registado.
+- Se o jogador carrega em I ou Tab quando o inventário não pode abrir: é ignorado e não fica em espera.
+- Se o inventário está vazio: abre na mesma, com a frase "Ainda não tenho nada."
+- Se o jogador carrega em Esc com o inventário aberto: fecha só o inventário e não abre a pausa.
+- Se o jogador faz duplo clique ou repete o Enter: o objeto é usado uma só vez, porque o inventário fecha logo à primeira.
+- Se ninguém reage ao objeto usado: o inventário fecha e não acontece nada. Cada objeto novo com uso tem de ter um sistema que o receba.
+- Se começa uma partida nova com o inventário aberto: fecha e esvazia.
+- Se uma lista guardada (Alpha) tem um objeto que já não existe nos dados: esse objeto é ignorado, os outros voltam e fica um erro registado.
+
+## Dependências
+
+| Depende de | Tipo | O que o inventário precisa | GDD |
+| ---- | ---- | ---- | ---- |
+| Estado do mundo | Dura | O aviso de partida nova | `estado-do-mundo.md` |
+
+| Dependem dele | Tipo | O que usam | GDD |
+| ---- | ---- | ---- | ---- |
+| Viagem no tempo | Dura | O aviso do objeto usado | `viagem-no-tempo.md` |
+| Divisões e variantes por época | Suave | Os objetos apanhados e o aviso quando um é apanhado | `divisoes-e-variantes-por-epoca.md` |
+| Interação | Dura | Pedir para apanhar e saber se um objeto já foi apanhado | Por escrever |
+| Movimento | Suave | O aviso de inventário aberto ou fechado, para bloquear o andar | Por escrever |
+| Interface e menus | Dura | A lista a mostrar, abrir e fechar | Por escrever |
+| Gravação (Alpha) | Dura | Copiar e restaurar a lista | Por escrever |
+
+## Imagem e som
+
+- O inventário é uma folha de papel por cima do jogo, igual em todas as épocas, com a paleta da interface (guia de arte, secções 4 e 7).
+- Cada objeto tem um ícone de 16x16. A fotografia de 1962 usa a borda recortada.
+- O objeto escolhido tem um marcador ao lado, para não depender só da cor.
+- Um objeto apanhado desaparece da divisão sem mais efeitos.
+- O MVP não tem som. Mais tarde, um som de papel ao abrir e ao fechar.
+
+## Sensação
+
+- Calmo, como tirar uma coisa do bolso. A folha desliza ao abrir e ao fechar em 0,15 a 0,2 s, sem saltos nem ressaltos.
+- Começa a abrir até 100 ms depois da tecla.
+
+## Interface
+
+- Uma lista com o ícone e o nome de cada objeto, e a descrição do que está escolhido.
+- Funciona com o rato e com as setas e o Enter.
+- O desenho do ecrã faz-se no Figma e a interface é detalhada no GDD da interface e menus.
+
+## Referências cruzadas
+
+| Este documento refere | Documento alvo | Elemento específico | Natureza |
+| ---- | ---- | ---- | ---- |
+| Aviso de partida nova | `design/gdd/estado-do-mundo.md` | Aviso de reinício | Contrato |
+| Objetos apanhados | `design/gdd/divisoes-e-variantes-por-epoca.md` | Regras 5 e 10 | Dados |
+| Uso da fotografia | `design/gdd/viagem-no-tempo.md` | Regras 3 e 4 | Contrato |
+| Apanhar um objeto | `design/gdd/interacao.md` (por escrever) | Pedido de apanhar | Contrato |
+| Bloqueio do andar | `design/gdd/movimento.md` (por escrever) | Aviso de aberto ou fechado | Contrato |
+| Folha, ícones e animação | `design/art/art-bible.md` | Secção 7 | Dados |
+
+## Critérios de aceitação
+
+1. Dado o ficheiro de dados do MVP, quando o jogo o carrega, então há um só objeto, a fotografia da sala em 1962, com nome, descrição, ícone e tipo fotografia de viagem. Teste: automático.
+2. Dado o inventário vazio e a fotografia na sala, quando há o pedido para a apanhar, então fica na lista, deixa de estar à vista e continua assim quando a sala volta a carregar. Teste: integração.
+3. Dado dois objetos de teste, quando são apanhados um a seguir ao outro, então a lista tem-nos por essa ordem e o estado do mundo não muda. Teste: automático.
+4. Dado um objeto já na lista, quando há um segundo pedido para o apanhar, então a lista não muda e não há aviso. Teste: automático.
+5. Dado um objeto sem dados no ficheiro, quando há o pedido para o apanhar, então não entra e fica um erro registado. Teste: automático.
+6. Dado 20 objetos de teste, quando são apanhados e um deles é usado, então os 20 continuam na lista. Teste: automático.
+7. Dado o inventário fechado, quando se carrega em I ou em Tab, então abre. Com ele aberto, I, Tab ou Esc fecham-no, e o Esc não abre a pausa. Teste: integração.
+8. Dado o inventário aberto, quando se carrega em WASD ou se clica na casa, então a Inês não se mexe e nenhum objeto da divisão reage. Teste: integração.
+9. Dado uma viagem, um diálogo, o menu de pausa ou uma confirmação aberta, quando se carrega em I ou Tab, então o inventário não abre, nem depois de isso acabar. Teste: automático.
+10. Dado o inventário aberto com um objeto, quando se faz duplo clique nele, ou Enter duas vezes, então o inventário fecha e há um só aviso de uso, depois do fecho. Teste: automático.
+11. Dado a Inês no presente com a fotografia, quando a usa no inventário, então a viagem para 1962 começa. Teste: integração.
+12. Dado a Inês em 1962, quando abre o inventário, então vê a mesma lista do presente. Se usar outra fotografia (de teste), continua em 1962 e diz uma frase. Teste: integração.
+13. Dado o inventário aberto com a fotografia, quando começa uma partida nova, então fecha, fica vazio e a fotografia volta a estar na sala. Teste: integração.
+14. Dado o inventário vazio, quando abre, então mostra "Ainda não tenho nada." Teste: captura de ecrã em `production/qa/evidence/`.
+15. Dado o inventário com a fotografia, quando se escolhe com o rato e com as setas, então vê-se um marcador no objeto escolhido nos dois casos. Teste: captura de ecrã em `production/qa/evidence/`.
+
+## Questões em aberto
+
+| Questão | Onde se decide | Quando |
+| ---- | ---- | ---- |
+| Como é que o jogador fica a saber da tecla I? | GDD da introdução | Na sua escrita |
+| É preciso um aviso quando um objeto é apanhado? | Teste com jogadores | No teste do MVP |
+| Que outros objetos se apanham nos capítulos seguintes? | GDD da interação | Na sua escrita |
+| Como é o desenho da folha do inventário? | Figma | Antes de implementar a interface |

@@ -77,7 +77,7 @@ Quando a Inês volta a uma divisão do passado, cada um destes objetos aparece n
 | Divisões e variantes por época | Época e versão de cada objeto | Nada |
 | Interação | Se um objeto está alterado, de que mudança depende e o valor dela | Mudou |
 | Feedback de consequências | Marcos, época e se um objeto está alterado | Nada |
-| Inventário | A confirmar no GDD do inventário | A confirmar |
+| Inventário | O aviso de partida nova | Nada |
 | Diálogo, caderno de pistas e finais | Valor de cada mudança | Nada |
 | Gravação (Alpha) | Cópia completa do estado | Restaura a cópia |
 | API e estatísticas (Alpha) | Número e valor de cada mudança quando se fixa | Nada |
@@ -116,7 +116,7 @@ Dependem dele, os 12 sistemas do índice:
 | Divisões e variantes por época | MVP | Dura | Lê a época e a versão de cada objeto |
 | Interação | MVP | Dura | Escreve o mudou. Lê se um objeto está alterado, de que mudança depende e o valor dela |
 | Feedback de consequências | MVP | Dura | Lê os marcos, a época e se um objeto está alterado |
-| Inventário | MVP | Por definir | A confirmar no GDD do inventário |
+| Inventário | MVP | Dura | O aviso de partida nova, para ficar vazio |
 | Diálogo | Vertical Slice | Dura | Lê o valor de cada mudança para escolher as falas |
 | Caderno de pistas | Vertical Slice | Suave | Lê as mudanças para ligar as pistas. Funciona sem elas, com menos ligações |
 | Finais | Alpha | Dura | Lê todas as mudanças para escolher o final |
@@ -171,14 +171,14 @@ O sistema não tem fórmulas, por isso os critérios vêm do desenho detalhado e
 20. Dado a mudança 1 mudou, quando se pede a versão da jarra em 1994, então devolve alterada (inteira). Dado a mudança 3 mudou, quando se pede a versão do telefone em 1962, então devolve a original, sem erro. Teste: automático.
 21. Dado a mudança 1 manteve, quando a interação pergunta pela mudança da jarra, então recebe o número 1 e o valor manteve, e a jarra não está alterada. Teste: automático.
 
-Ficam sem critério aqui o inventário (até o seu GDD existir), o cancelar da janela de confirmação (da interação) e a ligação que cai (das estatísticas e do ADR-0001).
+Ficam sem critério aqui o inventário (os critérios estão no GDD do inventário), o cancelar da janela de confirmação (da interação) e a ligação que cai (das estatísticas e do ADR-0001).
 
 ## Questões em aberto
 
 | Questão | Onde se decide | Quando |
 | ---- | ---- | ---- |
 | Chegar à divisão e regressar logo conta como manteve, ou só se examinou o objeto? | Teste com jogadores | Depois do teste do MVP |
-| O inventário lê ou escreve o estado? | GDD do inventário | Na sua escrita |
+| O inventário lê ou escreve o estado? | Decidido no GDD do inventário: não, só recebe o aviso de partida nova | Decidido a 2026-12-27 |
 | Em que divisão estão a fotografia da Teresa e do Rui, as ferramentas do Artur, as marcas da porta e o caderno da Amélia? | Decidido no GDD das divisões: sala, escritório, cozinha e quarto | Decidido a 2026-12-27 |
 | A escolha final guarda-se aqui ou nos finais? | GDD dos finais | Na sua escrita |
 | A janela de confirmação aparece também no regresso sem ter feito a mudança, para evitar um manteve por engano? | Decidido no GDD da viagem no tempo: sim. O desenho da janela fica no GDD da interação | Decidido a 2026-12-27 |

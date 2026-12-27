@@ -49,7 +49,7 @@ As divisões e variantes por época são o sistema que põe no ecrã a divisão 
 | Viagem no tempo | Divisão e época a carregar | Se pode carregar, aviso de divisão pronta e posição dos pontos de chegada |
 | Movimento (provisório) | Pergunta se o destino de uma porta existe e pedido de carregamento quando a Inês a passa | Colisões, posições, o destino de cada porta e se ele existe |
 | Interação (provisório) | Nada | Objetos que se podem examinar e onde estão |
-| Inventário (provisório) | Que objetos já foram apanhados e aviso quando um é apanhado | Nada |
+| Inventário | Que objetos já foram apanhados e aviso quando um é apanhado | Nada |
 | Gravação (Alpha) | Divisão a carregar | Divisão atual |
 
 ## Casos limite
@@ -72,7 +72,7 @@ As divisões e variantes por época são o sistema que põe no ecrã a divisão 
 | Depende de | Tipo | O que as divisões precisam | GDD |
 | ---- | ---- | ---- | ---- |
 | Estado do mundo | Dura | Época, versão de cada objeto e avisos de mudança | `estado-do-mundo.md` |
-| Inventário | Suave | Saber que objetos já foram apanhados e quando um é apanhado. Sem ele, a fotografia continua à vista | Por escrever |
+| Inventário | Suave | Saber que objetos já foram apanhados e quando um é apanhado. Sem ele, a fotografia continua à vista | `inventario.md` |
 
 | Dependem delas | Tipo | O que usam | GDD |
 | ---- | ---- | ---- | ---- |
@@ -95,7 +95,7 @@ As divisões e variantes por época são o sistema que põe no ecrã a divisão 
 | Carregar a divisão, ponto de chegada e visita | `design/gdd/viagem-no-tempo.md` | Regras 5 e 6 | Contrato |
 | Colisões, portas e posições | `design/gdd/movimento.md` (por escrever) | Passagem pelas portas | Contrato |
 | Objetos que se podem examinar | `design/gdd/interacao.md` (por escrever) | Lugar de cada objeto | Dados |
-| Objetos já apanhados | `design/gdd/inventario.md` (por escrever) | A fotografia deixa de aparecer | Dados |
+| Objetos já apanhados | `design/gdd/inventario.md` | A fotografia deixa de aparecer | Dados |
 | Transformações por época | `design/art/art-bible.md` | Secção 8 | Dados |
 
 ## Critérios de aceitação

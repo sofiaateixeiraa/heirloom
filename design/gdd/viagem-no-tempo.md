@@ -45,8 +45,8 @@ A viagem no tempo é o sistema que leva a Inês, através de uma fotografia, par
 | Sistema | A viagem recebe | A viagem dá |
 | ---- | ---- | ---- |
 | Estado do mundo | Época, marcos, valor da mudança do destino e se ela está ativa | Época, visita, marcos e o pedido de regresso |
-| Divisões e variantes por época (provisório) | Aviso de divisão pronta e ponto de chegada | Divisão e época a carregar |
-| Inventário (provisório) | A fotografia usada | Nada |
+| Divisões e variantes por época | Aviso de divisão pronta e ponto de chegada | Divisão e época a carregar |
+| Inventário | A fotografia usada | Nada |
 | Interação e interface (provisório) | Resposta à confirmação | Pedido de confirmação e bloqueio de comandos |
 | Movimento (provisório) | Onde a Inês está | Pedido de bloqueio do andar e onde a colocar |
 | Feedback de consequências | Nada | Aviso de chegada, com época e divisão |
@@ -91,7 +91,7 @@ A duração do ano que aparece ao chegar fica no GDD do feedback de consequênci
 | ---- | ---- | ---- | ---- |
 | Estado do mundo | Dura | Guardar época, visitas e marcos, ler o valor da mudança, saber se está ativa e fazer o regresso ao presente | `estado-do-mundo.md` |
 | Divisões e variantes por época | Dura | Carregar uma divisão numa época, avisar quando está pronta e dar o ponto de chegada | `divisoes-e-variantes-por-epoca.md` |
-| Inventário | Dura | Guardar a fotografia e avisar quando é usada | Por escrever |
+| Inventário | Dura | Guardar a fotografia e avisar quando é usada | `inventario.md` |
 | Interação | Dura | Apanhar a fotografia, mostrar a confirmação e bloquear os cliques | Por escrever |
 | Movimento | Dura | Bloquear o andar, dizer onde a Inês está e colocá-la num ponto | Por escrever |
 
@@ -129,7 +129,7 @@ Os GDD por escrever têm de dar à viagem o que está na primeira tabela e lista
 | ---- | ---- | ---- | ---- |
 | Época, visitas, marcos e regresso ao presente | `design/gdd/estado-do-mundo.md` | Regras 2, 4 e 5 | Regra de estado |
 | Carregar a divisão e ponto de chegada | `design/gdd/divisoes-e-variantes-por-epoca.md` | Aviso de divisão pronta | Dados |
-| Apanhar e usar a fotografia | `design/gdd/inventario.md` (por escrever) | Aviso de fotografia usada | Contrato |
+| Apanhar e usar a fotografia | `design/gdd/inventario.md` | Aviso de fotografia usada | Contrato |
 | Bloqueio do andar e posição da Inês | `design/gdd/movimento.md` (por escrever) | Bloquear, ler e definir a posição | Contrato |
 | Janela de confirmação e bloqueio de cliques | `design/gdd/interacao.md` (por escrever) | Resposta à confirmação | Contrato |
 | Ano, pausa e flash à chegada | `design/gdd/feedback-de-consequencias.md` (por escrever) | Aviso de chegada | Contrato |
@@ -159,7 +159,7 @@ Os GDD por escrever têm de dar à viagem o que está na primeira tabela e lista
 | ---- | ---- | ---- |
 | No capítulo 1, a Inês pode voltar antes de acender o candeeiro? | GDD da introdução | Na sua escrita |
 | Em que divisão fica a caixa com as fotografias? | Decidido no GDD das divisões: na sala | Decidido a 2026-12-27 |
-| No passado, o inventário mostra o que ela apanhou no presente? | GDD do inventário | Na sua escrita |
+| No passado, o inventário mostra o que ela apanhou no presente? | Decidido no GDD do inventário: mostra tudo | Decidido a 2026-12-27 |
 | Os jogadores percebem sozinhos que se volta com a mesma fotografia? | Teste com jogadores | No teste do MVP |
 | Os fades de 0,4 s estão bem? | Teste com jogadores | No teste do MVP |
 | Como funciona a última fotografia, a da escolha final? | GDD dos finais | No Alpha |
