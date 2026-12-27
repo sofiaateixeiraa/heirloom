@@ -2,7 +2,7 @@
 
 > **Estado**: Rascunho\
 > **Criado**: 2026-12-19\
-> **Atualizado**: 2026-12-21\
+> **Atualizado**: 2026-12-27\
 > **Conceito**: `design/gdd/game-concept.md`
 
 ## Resumo
@@ -23,7 +23,7 @@ A numeração segue a ordem em que vou escrever os GDD.
 
 | # | System Name | Category | Priority | Status | Design Doc | Depends On |
 | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
-| 1 | Estado do mundo | Core | MVP | Designed | `design/gdd/estado-do-mundo.md` | - |
+| 1 | Estado do mundo | Core | MVP | Approved | `design/gdd/estado-do-mundo.md` | - |
 | 2 | Viagem no tempo | Gameplay | MVP | Not Started | - | Estado do mundo, Divisões e variantes por época, Inventário, Interação |
 | 3 | Divisões e variantes por época | Core | MVP | Not Started | - | Estado do mundo |
 | 4 | Inventário | Gameplay | MVP | Not Started | - | Estado do mundo |
@@ -177,8 +177,8 @@ com o que o MVP usa, e cada um é completado quando o sistema for implementado.
 | ---- | ---- |
 | Sistemas identificados | 19 |
 | GDD começados | 1 |
-| GDD revistos | 0 |
-| GDD aprovados | 0 |
+| GDD revistos | 1 |
+| GDD aprovados | 1 |
 | GDD do MVP | 1/9 |
 | GDD do vertical slice | 0/3 |
 

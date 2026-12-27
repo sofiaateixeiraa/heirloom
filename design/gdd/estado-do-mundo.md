@@ -2,7 +2,7 @@
 
 > **Estado**: Desenhado\
 > **Criado**: 2026-12-21\
-> **Atualizado**: 2026-12-21\
+> **Atualizado**: 2026-12-27\
 > **Pilares**: 1 (Cada mudança deixa marca) e 3 (Curiosidade que vira culpa)
 
 ## Resumo
@@ -13,7 +13,7 @@ Camada: Foundation. Prioridade: MVP. Depende de: nenhum sistema.
 
 ## Visão geral
 
-O estado do mundo é a camada de dados que guarda aquilo que o jogador mudou no passado e a época em que a protagonista está. Guarda três coisas: a época atual, uma flag para cada uma das quatro mudanças principais (três, se o tempo apertar), e a tabela de consequências, que diz que versão de cada objeto mostrar para cada combinação de flags. Não desenha nada e não decide nada sozinho. As divisões leem-no para saber que versão de cada objeto carregar. A viagem no tempo altera a época, e as mudanças feitas no passado ativam as flags. Mais tarde, os diálogos, os finais e as frases de dúvida da Inês leem as flags para saber o que dizer.
+O estado do mundo é a camada de dados que guarda aquilo que o jogador mudou no passado e a época em que a protagonista está. Guarda a época atual, uma flag para cada uma das quatro mudanças principais (três, se o tempo apertar), as divisões do passado já visitadas, os marcos de progresso e a tabela de consequências, que diz que versão de cada objeto mostrar em cada época para cada combinação de flags. Não desenha nada e não decide nada sozinho. As divisões leem-no para saber que versão de cada objeto carregar. A viagem no tempo altera a época, e as mudanças feitas no passado ativam as flags. Mais tarde, os diálogos, os finais e as frases de dúvida da Inês leem as flags para saber o que dizer.
 
 O jogador nunca o usa diretamente, só vê o efeito na casa. Sem ele, cada divisão teria de adivinhar o que já mudou e o Pilar 1 (Cada mudança deixa marca) não se cumpria. Como cada mudança mexe em objetos só seus, qualquer combinação de flags dá um presente possível, por isso basta guardar um valor por mudança e não o estado de cada objeto. No MVP só existe uma mudança e duas épocas.
 
@@ -21,14 +21,15 @@ O jogador nunca o usa diretamente, só vê o efeito na casa. Sem ele, cada divis
 
 ### Regras principais
 
-1. O estado do mundo guarda a época atual, o valor das quatro mudanças principais e uma lista de marcos de progresso. Cada partida nova começa no estado inicial: época presente, todas as mudanças por decidir e nenhum marco atingido.
+1. O estado do mundo guarda a época atual, o valor das quatro mudanças principais, uma marca de visita por mudança e uma lista de marcos de progresso. A marca de visita diz se a Inês já entrou na divisão do passado dessa mudança. Cada partida nova começa no estado inicial: época presente, todas as mudanças por decidir, nenhuma divisão visitada e nenhum marco atingido.
 2. A época tem três valores possíveis: presente, 1994 e 1962. Só a viagem no tempo a altera. No MVP só existem o presente e 1962.
-3. As mudanças principais são quatro e levam o número da escolha correspondente na base de dados: 1 a jarra, 2 a carta, 3 o telefone e 4 a fotografia. Cada uma tem três valores: por decidir, mudou ou manteve. Mudou corresponde à opção 1 do catálogo e manteve à opção 2. No MVP só a mudança 1 está ativa, e as outras ficam por decidir.
-4. Uma mudança fixa-se uma só vez e nunca se desfaz nessa partida. Mudou fixa-se no momento em que a Inês faz a mudança. Manteve fixa-se quando a Inês regressa ao presente depois de ter entrado na divisão dessa mudança sem a fazer. Qualquer pedido para alterar uma mudança já fixa é recusado e não altera nada.
+3. As mudanças principais são quatro e levam o número da escolha correspondente na base de dados: 1 a jarra, 2 a carta, 3 o telefone e 4 a fotografia. Cada uma tem três valores: por decidir, mudou ou manteve. Mudou corresponde à opção 1 do catálogo e manteve à opção 2. As mudanças ativas são uma lista no ficheiro de dados. No MVP a lista só tem a 1, e as outras ficam por decidir. Os testes podem ativar as quatro.
+4. Uma mudança fixa-se uma só vez e nunca se desfaz nessa partida. Mudou fixa-se no momento em que a Inês faz a mudança. Quando a Inês entra na divisão do passado de uma mudança, a viagem no tempo marca a visita. Manteve fixa-se no regresso ao presente. O estado do mundo tem uma operação de regresso ao presente, que a viagem no tempo chama sempre que a Inês volta: muda a época para presente e fixa como manteve as mudanças ativas, visitadas e ainda por decidir. Não há outra forma de fixar o manteve. Qualquer pedido para alterar uma mudança já fixa é recusado e não altera nada.
 5. Os marcos de progresso são acontecimentos que não são escolhas. Cada um tem dois valores, não atingido e atingido, e nunca volta atrás. No MVP são dois: primeira viagem e primeiro regresso. O primeiro regresso serve para o feedback fazer a pausa e mostrar o ano só na primeira vez.
-6. A tabela de consequências é um ficheiro de dados e não código. Cada linha diz que objeto muda, em que divisão, de que mudança depende e que versão mostrar. Cada objeto depende de uma só mudança, e é isto que garante que as 16 combinações dão sempre um presente possível. A versão alterada só aparece com o valor mudou. Com por decidir ou manteve mostra-se a versão original.
-7. As divisões não leem as flags para escolher versões, perguntam ao estado do mundo qual a versão de cada objeto. O estado responde também se um objeto está alterado, para a interação poder mostrar a frase de dúvida da Inês.
-8. Sempre que a época, uma mudança ou um marco muda, o estado do mundo avisa quem estiver interessado.
+6. A tabela de consequências é um ficheiro de dados e não código. Cada linha diz que objeto muda, em que época e divisão e de que mudança depende. A versão é sempre uma de duas, original ou alterada, e as tabelas abaixo descrevem o aspeto de cada uma. Um objeto pode ter linhas em várias épocas, mas todas dependem da mesma mudança. Cada objeto depende de uma só mudança, e é isto que garante que as 16 combinações dão sempre um presente possível. A versão alterada só aparece com o valor mudou. Com por decidir ou manteve a versão é a original.
+7. As divisões não leem as flags para escolher versões, perguntam ao estado do mundo qual a versão de um objeto numa época. A resposta é só original ou alterada, e é cada divisão que escolhe o desenho da sua época. O estado responde também se um objeto está alterado numa época, para a interação poder mostrar a frase de dúvida da Inês, de que mudança o objeto depende e que valor essa mudança tem. Assim a interação sabe que uma mudança está fixa, mesmo quando é manteve e o objeto continua na versão original.
+8. Sempre que a época, uma mudança, uma visita ou um marco muda, o estado do mundo avisa quem estiver interessado, com um aviso por cada valor alterado. A exceção é a partida nova, que dá um só aviso de reinício, e quem o recebe volta a ler tudo.
+9. O que foi mudado em 1962 vê-se também em 1994: para os objetos das mudanças 1 e 2, o estado do mundo responde em 1994 o mesmo que no presente, sem precisar de linhas de 1994 na tabela. O que é mudado em 1994 não se vê em 1962. Nos outros casos, se a tabela não tiver linha para o objeto nessa época, a resposta é original.
 
 #### Tabela de consequências
 
@@ -61,19 +62,20 @@ Quando a Inês volta a uma divisão do passado, cada um destes objetos aparece n
 | Mudança: de | Para | Quando | Quem escreve |
 | ---- | ---- | ---- | ---- |
 | Por decidir | Mudou | A Inês faz a mudança | Interação |
-| Por decidir | Manteve | A Inês regressa ao presente depois de ter entrado na divisão da mudança sem a fazer | Viagem no tempo |
+| Por decidir | Manteve | A Inês regressa ao presente com a visita marcada e sem ter feito a mudança | Regresso ao presente, chamado pela viagem no tempo |
 | Mudou ou manteve | Qualquer outro | Nunca | Pedido recusado |
 
 - Época: qualquer das três pode ser guardada. As viagens permitidas, por exemplo de 1962 diretamente para 1994, decide-as a viagem no tempo e não este sistema.
+- Visitas: passam de por visitar a visitada quando a Inês entra na divisão do passado da mudança, e só voltam atrás numa partida nova.
 - Marcos: passam de não atingido a atingido uma só vez. A primeira viagem e o primeiro regresso são escritos pela viagem no tempo.
 
 ### Interações com outros sistemas
 
 | Sistema | Lê | Escreve |
 | ---- | ---- | ---- |
-| Viagem no tempo | Época e marcos | Época, marcos e manteve |
+| Viagem no tempo | Época e marcos | Época, marcos e visitas. Chama o regresso ao presente |
 | Divisões e variantes por época | Época e versão de cada objeto | Nada |
-| Interação | Se um objeto está alterado | Mudou |
+| Interação | Se um objeto está alterado, de que mudança depende e o valor dela | Mudou |
 | Feedback de consequências | Marcos, época e se um objeto está alterado | Nada |
 | Inventário | A confirmar no GDD do inventário | A confirmar |
 | Diálogo, caderno de pistas e finais | Valor de cada mudança | Nada |
@@ -93,7 +95,8 @@ A escolha final (a 5 do catálogo) fica no GDD dos finais e não aqui.
 - Se a Inês faz a mudança e regressa ao presente no mesmo instante: a mudança fixa-se como mudou, e o regresso não a muda para manteve.
 - Se a Inês chega à divisão da mudança e regressa logo, sem examinar nada: conta como manteve. A regra é simples de propósito e fica como questão em aberto para o teste com jogadores.
 - Se a Inês regressa ao presente sem ter entrado na divisão da mudança: continua por decidir.
-- Se a Inês volta a uma divisão do passado depois de a mudança estar fixa: o objeto aparece como ela o deixou e já não responde à ação de mudar.
+- Se a Inês volta a uma divisão do passado depois de a mudança estar fixa, como mudou ou como manteve: o objeto aparece como ela o deixou e já não responde à ação de mudar.
+- Se alguém pede a versão de um objeto da tabela numa época sem versão definida: devolve a original, sem erro.
 - Se alguém pede a versão de um objeto que não está na tabela: devolve a versão original e regista um erro, para a falha se ver nos testes.
 - Se a tabela tem um objeto que depende de mais do que uma mudança: a tabela é recusada ao carregar e o erro diz qual é o objeto. Sem isto, as 16 combinações deixavam de estar garantidas.
 - Se alguém pede uma época ou um valor que não existe: é recusado e o estado fica como estava.
@@ -109,9 +112,9 @@ Dependem dele, os 12 sistemas do índice:
 
 | Sistema | Prioridade | Tipo | O que usa |
 | ---- | ---- | ---- | ---- |
-| Viagem no tempo | MVP | Dura | Escreve a época, os marcos e o manteve. Lê a época |
+| Viagem no tempo | MVP | Dura | Escreve a época, os marcos e as visitas, e chama o regresso ao presente. Lê a época e os marcos |
 | Divisões e variantes por época | MVP | Dura | Lê a época e a versão de cada objeto |
-| Interação | MVP | Dura | Escreve o mudou. Lê se um objeto está alterado |
+| Interação | MVP | Dura | Escreve o mudou. Lê se um objeto está alterado, de que mudança depende e o valor dela |
 | Feedback de consequências | MVP | Dura | Lê os marcos, a época e se um objeto está alterado |
 | Inventário | MVP | Por definir | A confirmar no GDD do inventário |
 | Diálogo | Vertical Slice | Dura | Lê o valor de cada mudança para escolher as falas |
@@ -135,7 +138,7 @@ Os GDD alvo ainda não existem. Ficam declarados já, para os verificar quando f
 
 | Este documento refere | GDD alvo | Elemento específico | Natureza |
 | ---- | ---- | ---- | ---- |
-| Quem escreve a época e o manteve | `design/gdd/viagem-no-tempo.md` | Viagens permitidas entre épocas e o regresso ao presente | Regra de estado |
+| Quem escreve a época e chama o regresso | `design/gdd/viagem-no-tempo.md` | Viagens permitidas entre épocas e o regresso ao presente | Regra de estado |
 | Onde estão os objetos marcados "A definir" | `design/gdd/divisoes-e-variantes-por-epoca.md` | Divisão de cada objeto da tabela de consequências | Dados |
 | Janela de confirmação antes de uma mudança | `design/gdd/interacao.md` | Pedir confirmação e só então escrever o mudou | Regra de estado |
 | A pausa e o ano no primeiro regresso | `design/gdd/feedback-de-consequencias.md` | Consulta do marco primeiro regresso | Dados |
@@ -146,25 +149,27 @@ Os GDD alvo ainda não existem. Ficam declarados já, para os verificar quando f
 
 O sistema não tem fórmulas, por isso os critérios vêm do desenho detalhado e dos casos limite.
 
-1. Dado uma partida nova, quando se lê o estado, então a época é presente, as quatro mudanças estão por decidir e os dois marcos estão por atingir. Teste: automático.
+1. Dado uma partida nova, quando se lê o estado, então a época é presente, as quatro mudanças estão por decidir, nenhuma divisão está visitada e os dois marcos estão por atingir. Teste: automático.
 2. Dado a época presente, quando a viagem pede 1962, então a época guardada é 1962 e é emitido um aviso. Quando pede um valor que não existe, então é recusado e a época continua a mesma, sem aviso. Teste: automático.
-3. Dado uma partida nova no MVP, quando se pede para fixar a mudança 2, 3 ou 4, então é recusado e a mudança continua por decidir. Teste: automático.
+3. Dado uma partida nova com a lista de mudanças ativas do MVP, quando se pede para fixar a mudança 2, 3 ou 4, então é recusado e a mudança continua por decidir. Teste: automático.
 4. Dado a mudança 1 por decidir, quando a interação a fixa como mudou, então o valor passa a mudou (opção 1 do catálogo) e é emitido um aviso com o número 1. Teste: automático.
-5. Dado a mudança 1 por decidir, quando a Inês regressa ao presente depois de ter entrado na sala de 1962 sem a fazer, então a mudança passa a manteve (opção 2 do catálogo). Teste: automático.
-6. Dado a mudança 1 por decidir, quando a Inês regressa ao presente sem ter entrado na sala de 1962, então a mudança continua por decidir. Teste: automático.
+5. Dado a mudança 1 por decidir e a visita à sala de 1962 marcada, quando se pede o regresso ao presente sem a mudança ter sido feita, então a mudança passa a manteve (opção 2 do catálogo). Teste: automático.
+6. Dado a mudança 1 por decidir e a visita à sala de 1962 por marcar, quando se pede o regresso ao presente, então a mudança continua por decidir. Teste: automático.
 7. Dado a mudança 1 já fixa, quando alguém pede para a fixar com outro valor, então é recusado, o valor não muda e não há aviso. Vale para mudou e para manteve. Teste: automático.
 8. Dado a Inês na sala de 1962, quando faz a mudança e regressa ao presente no mesmo instante, então o valor final é mudou. Teste: automático.
 9. Dado os marcos por atingir, quando a Inês faz a primeira viagem e depois o primeiro regresso, então cada marco passa a atingido uma só vez. Um pedido para voltar a não atingido é recusado. Teste: automático.
-10. Dado a mudança 1 por decidir ou manteve, quando se pergunta a versão da jarra no presente, então devolve colada. Dado mudou, devolve inteira. Teste: automático.
+10. Dado a mudança 1 por decidir ou manteve, quando se pergunta a versão da jarra no presente, então devolve original (colada). Dado mudou, devolve alterada (inteira). Teste: automático.
 11. Dado a mudança 1 mudou, quando a interação pergunta se a jarra está alterada, então a resposta é sim. Com por decidir ou manteve é não. Teste: automático.
-12. Dado cada uma das 16 combinações de mudou ou manteve nas quatro mudanças, quando se pede a versão de cada objeto da tabela, então cada objeto depende só da sua mudança e nenhuma combinação dá erro. Teste: automático.
-13. Dado uma tabela com um objeto que depende de duas mudanças, quando o jogo a carrega, então a tabela é recusada e o erro diz o nome do objeto. Teste: automático.
+12. Dado as quatro mudanças ativas e cada uma das 16 combinações de mudou ou manteve, quando se pede a versão de cada objeto da tabela em cada época, então cada objeto depende só da sua mudança e nenhuma combinação dá erro. Teste: automático.
+13. Dado uma tabela com um objeto cujas linhas dependem de duas mudanças diferentes, quando o jogo a carrega, então a tabela é recusada e o erro diz o nome do objeto. Teste: automático.
 14. Dado um objeto que não está na tabela, quando se pede a sua versão, então devolve a versão original e fica um erro registado. Teste: automático.
-15. Dado um ouvinte registado, quando a época, uma mudança ou um marco muda, então o ouvinte recebe um aviso por cada alteração. Quando o pedido é recusado, não recebe nenhum. Teste: automático.
-16. Dado um estado com a mudança 1 mudou, época 1962 e o primeiro regresso atingido, quando começa uma partida nova, então o estado volta ao do critério 1 e os ouvintes recebem um aviso. Teste: automático.
+15. Dado um ouvinte registado, quando a época, uma mudança, uma visita ou um marco muda, então o ouvinte recebe um aviso por cada alteração. Quando o pedido é recusado, não recebe nenhum. Teste: automático.
+16. Dado um estado com a mudança 1 mudou, época 1962 e o primeiro regresso atingido, quando começa uma partida nova, então o estado volta ao do critério 1 e os ouvintes recebem um só aviso, o de reinício. Teste: automático.
 17. Dado a mudança 1 mudou e a Inês de regresso à sala de 1962, quando a divisão carrega, então a jarra aparece tirada da ponta da mesa e a mudança não se deixa repetir. Teste: integração, com captura de ecrã guardada em `production/qa/evidence/`. Só se corre quando existirem as divisões e a interação.
 18. Dado o primeiro regresso por atingir, quando o feedback pergunta se já aconteceu, então a resposta é não antes do regresso e sim depois. Teste: integração.
 19. Alpha. Dado uma cópia guardada com uma mudança de valor 3, quando se restaura, então a restauração falha e o estado atual não muda. Teste: automático, quando a gravação existir.
+20. Dado a mudança 1 mudou, quando se pede a versão da jarra em 1994, então devolve alterada (inteira). Dado a mudança 3 mudou, quando se pede a versão do telefone em 1962, então devolve a original, sem erro. Teste: automático.
+21. Dado a mudança 1 manteve, quando a interação pergunta pela mudança da jarra, então recebe o número 1 e o valor manteve, e a jarra não está alterada. Teste: automático.
 
 Ficam sem critério aqui o inventário (até o seu GDD existir), o cancelar da janela de confirmação (da interação) e a ligação que cai (das estatísticas e do ADR-0001).
 
@@ -177,5 +182,6 @@ Ficam sem critério aqui o inventário (até o seu GDD existir), o cancelar da j
 | Em que divisão estão a fotografia da Teresa e do Rui, as ferramentas do Artur, as marcas da porta e o caderno da Amélia? | GDD das divisões | Na sua escrita |
 | A escolha final guarda-se aqui ou nos finais? | GDD dos finais | Na sua escrita |
 | A janela de confirmação aparece também no regresso sem ter feito a mudança, para evitar um manteve por engano? | GDD da interação | Na sua escrita |
+| Se a Inês puder andar entre divisões no passado (cozinha e escritório em 1994), quem marca a visita? | GDD das divisões | Na sua escrita |
 | Que marcos há além dos dois do MVP (por exemplo o candeeiro e a pasta)? | GDD do diálogo e capítulos | No vertical slice |
 | Onde vive o estado entre cenas? O Godot liberta a cena ao mudar de cena, por isso tem de ficar fora dela (ver `core.md`) | Arquitetura (#19) | Na arquitetura |
