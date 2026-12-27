@@ -20,13 +20,13 @@ As divisões e variantes por época são o sistema que põe no ecrã a divisão 
 ### Regras principais
 
 1. A casa tem quatro divisões: sala, quarto, cozinha e escritório. No MVP só existe a sala.
-2. Cada divisão tem uma só planta: paredes, portas, colisões, posição dos móveis e pontos de chegada com nome. Cada porta diz a que divisão e ponto de chegada leva. A planta cabe em 20x11 tiles, com a câmara fixa.
+2. Cada divisão tem uma só planta: paredes, portas, colisões, posição dos móveis e pontos de chegada com nome. Cada porta diz a que divisão e ponto de chegada leva. A planta cabe em 20x11 tiles, com a câmara fixa. Todos os caminhos têm pelo menos 1 tile de largura.
 3. Cada divisão tem três versões: presente, 1994 e 1962. De uma época para outra, os caminhos e as colisões não mudam. Um móvel com colisão pode ser trocado por outro que ocupe a mesma área no chão. Só um objeto sem colisão pode mudar de lugar ou não existir numa época ou versão.
 4. O que aparece em cada divisão e época fica num ficheiro de dados. Para cada objeto, o ficheiro diz o desenho e o lugar em cada época e versão, ou que ele não existe, e marca os que dependem do estado do mundo: os da tabela de consequências e os que a Inês mexe no passado, como o telefone e a fotografia da desconhecida. Um objeto que não existe não é um erro. Em 1962, por exemplo, a fotografia da Teresa e do Rui não existe, porque a Teresa só nasce em 1963.
 5. Carregar segue esta ordem: ler a época no estado do mundo, montar a planta, aplicar o desenho da época, perguntar a versão de cada objeto marcado, retirar os objetos já apanhados e avisar que a divisão está pronta, com a divisão e a época. A divisão nunca se vê a meio.
 6. As divisões não leem as flags. Recebem "original" ou "alterada" e escolhem o desenho da sua época.
 7. Se uma mudança se fixa com a divisão aberta, os objetos trocam nesse momento.
-8. Em qualquer época, passa-se entre divisões pelas portas, e a época mantém-se. A troca não usa o fade da viagem. A porta de uma divisão que ainda não existe está fechada: não abre e não há erro. Antes de pedir o carregamento, o movimento pergunta às divisões se o destino existe e, se não existe, não faz o pedido.
+8. Em qualquer época, passa-se entre divisões pelas portas, a andar contra elas, e a época mantém-se. A troca não usa o fade da viagem. A porta de uma divisão que ainda não existe está fechada: não abre e não há erro. Antes de pedir o carregamento, o movimento pergunta às divisões se o destino existe e, se não existe, não faz o pedido.
 9. A visita conta quando a Inês entra, por uma fotografia ou por uma porta, na divisão da mudança do destino da viagem. As outras divisões não contam. Quem a marca é a viagem no tempo. Numa chegada por fotografia, marca-a antes de a divisão carregar, pela ordem da regra 5 do GDD da viagem. Numa entrada por uma porta, marca-a a partir do aviso de divisão pronta.
 10. A caixa com as fotografias está na sala, e tanto a caixa como as fotografias de viagem só existem no presente. Um objeto apanhado deixa de aparecer nesse momento e não volta a aparecer nessa partida.
 11. Os objetos que a história não situava ficam assim: fotografia da Teresa e do Rui na sala, ferramentas do Artur no escritório, marcas da altura na porta da cozinha e caderno da Amélia no quarto.
@@ -47,7 +47,7 @@ As divisões e variantes por época são o sistema que põe no ecrã a divisão 
 | ---- | ---- | ---- |
 | Estado do mundo | Época, versão de cada objeto e avisos de mudança | Nada |
 | Viagem no tempo | Divisão e época a carregar | Se pode carregar, aviso de divisão pronta e posição dos pontos de chegada |
-| Movimento (provisório) | Pergunta se o destino de uma porta existe e pedido de carregamento quando a Inês a passa | Colisões, posições, o destino de cada porta e se ele existe |
+| Movimento | Pergunta se o destino de uma porta existe e pedido de carregamento quando a Inês a passa | Colisões, posições, o destino de cada porta e se ele existe |
 | Interação (provisório) | Nada | Objetos que se podem examinar e onde estão |
 | Inventário | Que objetos já foram apanhados e aviso quando um é apanhado | Nada |
 | Gravação (Alpha) | Divisão a carregar | Divisão atual |
@@ -77,7 +77,7 @@ As divisões e variantes por época são o sistema que põe no ecrã a divisão 
 | Dependem delas | Tipo | O que usam | GDD |
 | ---- | ---- | ---- | ---- |
 | Viagem no tempo | Dura | Carregar uma divisão numa época, aviso de divisão pronta e ponto de chegada | `viagem-no-tempo.md` |
-| Movimento | Dura | Colisões, posições, destino das portas e pedido de carregamento ao passar uma porta | Por escrever |
+| Movimento | Dura | Colisões, posições, destino das portas e pedido de carregamento ao passar uma porta | `movimento.md` |
 | Interação | Dura | Objetos que se podem examinar e onde estão | Por escrever |
 | Gravação (Alpha) | Dura | Divisão atual | Por escrever |
 
@@ -93,7 +93,7 @@ As divisões e variantes por época são o sistema que põe no ecrã a divisão 
 | ---- | ---- | ---- | ---- |
 | Época, versão dos objetos e avisos de mudança | `design/gdd/estado-do-mundo.md` | Regras 7, 8 e 9 | Regra de estado |
 | Carregar a divisão, ponto de chegada e visita | `design/gdd/viagem-no-tempo.md` | Regras 5 e 6 | Contrato |
-| Colisões, portas e posições | `design/gdd/movimento.md` (por escrever) | Passagem pelas portas | Contrato |
+| Colisões, portas e posições | `design/gdd/movimento.md` | Passagem pelas portas | Contrato |
 | Objetos que se podem examinar | `design/gdd/interacao.md` (por escrever) | Lugar de cada objeto | Dados |
 | Objetos já apanhados | `design/gdd/inventario.md` | A fotografia deixa de aparecer | Dados |
 | Transformações por época | `design/art/art-bible.md` | Secção 8 | Dados |
@@ -127,7 +127,7 @@ Os objetos das outras divisões (regra 11) só se podem testar quando essas divi
 
 | Questão | Onde se decide | Quando |
 | ---- | ---- | ---- |
-| Passa-se uma porta a andar contra ela ou com um clique? | GDD do movimento e da interação | Na sua escrita |
+| Passa-se uma porta a andar contra ela ou com um clique? | Decidido no GDD do movimento: a andar contra ela | Decidido a 2026-12-27 |
 | Que aspeto tem a troca de divisão por porta? | Guia de arte | No vertical slice |
 | Onde se guarda o candeeiro aceso ou apagado na sala de 1962? O MVP não o acende (decidido a 2026-12-27) | GDD da introdução | No vertical slice |
 | Quem impede fazer uma mudança sem a visita marcada? | GDD da interação | No vertical slice |

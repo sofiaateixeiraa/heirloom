@@ -44,7 +44,7 @@ O inventário é o sistema que guarda o que a Inês apanha na casa, sobretudo as
 | Interação (provisório) | Pedido para apanhar um objeto | Se o objeto já foi apanhado |
 | Divisões e variantes por época | Nada | Que objetos foram apanhados e aviso quando um é apanhado |
 | Viagem no tempo | Pedido de bloqueio e de libertação | Aviso do objeto usado |
-| Movimento (provisório) | Nada | Aviso de inventário aberto ou fechado |
+| Movimento | Nada | Aviso de inventário aberto ou fechado |
 | Interface e menus (provisório) | Pedido de bloqueio e de libertação | Nada |
 | Gravação (Alpha) | Lista guardada | Cópia da lista |
 
@@ -75,7 +75,7 @@ O inventário é o sistema que guarda o que a Inês apanha na casa, sobretudo as
 | Viagem no tempo | Dura | O aviso do objeto usado e o bloqueio | `viagem-no-tempo.md` |
 | Divisões e variantes por época | Suave | Os objetos apanhados e o aviso quando um é apanhado | `divisoes-e-variantes-por-epoca.md` |
 | Interação | Dura | Pedir para apanhar e saber se um objeto já foi apanhado | Por escrever |
-| Movimento | Suave | O aviso de inventário aberto ou fechado, para bloquear o andar | Por escrever |
+| Movimento | Suave | O aviso de inventário aberto ou fechado, para bloquear o andar | `movimento.md` |
 | Interface e menus | Dura | O bloqueio durante o diálogo, a pausa e as confirmações | Por escrever |
 | Gravação (Alpha) | Dura | Copiar e restaurar a lista | Por escrever |
 
@@ -107,7 +107,7 @@ O inventário é o sistema que guarda o que a Inês apanha na casa, sobretudo as
 | Uso da fotografia e bloqueio | `design/gdd/viagem-no-tempo.md` | Regras 3, 4, 5 e 7 | Contrato |
 | Bloqueio e estilo das folhas | `design/gdd/interface-e-menus.md` (por escrever) | Pedido de bloqueio | Contrato |
 | Apanhar um objeto | `design/gdd/interacao.md` (por escrever) | Pedido de apanhar | Contrato |
-| Bloqueio do andar | `design/gdd/movimento.md` (por escrever) | Aviso de aberto ou fechado | Contrato |
+| Bloqueio do andar | `design/gdd/movimento.md` | Aviso de aberto ou fechado | Contrato |
 | Folha, ícones e animação | `design/art/art-bible.md` | Secção 7 | Dados |
 
 ## Critérios de aceitação
