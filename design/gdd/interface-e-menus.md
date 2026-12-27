@@ -21,17 +21,17 @@ A interface e os menus são o sistema que dá a mesma cara a tudo o que abre por
 
 Estilo comum das folhas:
 
-1. Tudo o que abre por cima da casa é uma folha de papel com a paleta da interface, igual em todas as épocas, desenhada por cima do flash. Abre e fecha em 0,15 a 0,2 s, sem saltos.
+1. Tudo o que abre por cima da casa é uma folha de papel com a paleta da interface, igual em todas as épocas, desenhada por cima do flash. Abre e fecha em 0,15 a 0,2 s, sem saltos. A duração vem do ficheiro de dados. Se estiver fora do intervalo, usa-se o limite mais próximo e fica um aviso registado.
 2. O texto usa uma só letra em pixel art, em dois tamanhos (título e texto), com pelo menos 8 px na resolução base.
-3. Numa folha com opções há sempre uma só seleção, com um marcador ao lado além da cor. As setas e o rato movem o mesmo marcador, e o Enter ou o clique confirmam. Ao abrir, fica selecionada a opção que não altera nada.
+3. Numa folha com opções há sempre uma só seleção, com um marcador ao lado além da cor. As setas e o rato movem o mesmo marcador, e o Enter ou o clique confirmam. Ao abrir, fica selecionada a opção que não altera nada. Enquanto a folha abre, os cliques e o Enter nas opções são ignorados, e o segundo clique de um duplo clique nunca confirma uma opção.
 4. Enquanto uma folha está aberta, as teclas e os cliques que ela usa não chegam à casa.
 
 Menu de pausa:
 
 5. O Esc abre a pausa quando nenhum outro sistema o usa. Com o inventário ou uma confirmação abertos, fecha só essa folha, e durante uma viagem não faz nada. A pausa pode abrir com uma frase no ecrã e durante a cena parada, o flash ou o ano.
-6. Com a pausa aberta o tempo do jogo para, incluindo o das frases e o do feedback, e continua ao fechar.
+6. Com a pausa aberta, o tempo do jogo para, incluindo o das frases e o do feedback. Deixa de correr quando a folha começa a abrir e só volta a correr quando ela acaba de fechar.
 7. A pausa pede o bloqueio do andar, da interação e do inventário, com o seu nome, e liberta-os ao fechar. Conta como aberta até a folha acabar de fechar.
-8. A folha mostra o ano da época em que a Inês está e duas opções, "Continuar", já selecionada, e "Sair". "Continuar" ou o Esc fecham-na.
+8. A folha mostra o ano da época em que a Inês está e duas opções, "Continuar", já selecionada, e "Sair". "Continuar" ou o Esc fecham-na. A folha fica por cima da etiqueta da frase e do ano, e nenhum clique feito com a pausa aberta fecha a etiqueta.
 9. "Sair" pede à interação a janela de confirmação, com a frase "Sair do jogo? O que fizeste não fica guardado." e as opções "Ficar", já selecionada, e "Sair". "Ficar" ou o Esc voltam à pausa. "Sair" fecha o jogo.
 10. Mudar de janela não abre a pausa.
 
@@ -52,7 +52,7 @@ Menu de pausa:
 | Movimento | Nada | Pedido de bloqueio e de libertação |
 | Interação | Resposta à confirmação | Pedido de bloqueio, de libertação e de confirmação, e o estilo das folhas |
 | Inventário | Aviso de aberto ou fechado | Pedido de bloqueio e de libertação, e o estilo das folhas |
-| Viagem no tempo | Avisos de partida e de chegada | Nada |
+| Viagem no tempo | Avisos de partida e de chegada | Nada. É o bloqueio do inventário que impede viajar com a pausa aberta |
 | Feedback de consequências | O ano de cada época | Nada, os tempos param com o jogo |
 | Estado do mundo | Época atual e aviso de partida nova | Nada |
 | Diálogo, caderno e estatísticas (provisório) | Nada | O estilo das folhas |
@@ -63,7 +63,7 @@ Menu de pausa:
 - Se o jogador carrega em Esc com o inventário aberto ou a fechar: a pausa não abre.
 - Se chega uma partida nova com a pausa ou a confirmação de saída abertas: fecham sem escolha, os bloqueios da pausa saem e o jogo deixa de estar parado.
 - Se o jogador carrega várias vezes em Esc enquanto a folha abre: o segundo Esc fecha-a e, enquanto ela fecha, os seguintes são ignorados.
-- Se o jogador faz duplo clique em "Sair" ou carrega duas vezes no Enter: o jogo não fecha. O segundo clique não conta e um segundo Enter escolhe "Ficar".
+- Se o jogador faz duplo clique em "Sair" ou carrega duas vezes no Enter: o jogo não fecha. O segundo clique não conta. Um segundo Enter é ignorado enquanto a confirmação abre e, depois disso, escolhe "Ficar".
 - Se o jogador carrega em I ou Tab com a pausa aberta: é ignorado.
 - Se uma tecla de andar continua carregada quando a pausa fecha: a Inês anda logo, como na regra 10 do movimento.
 - Se o jogador clica fora da folha: nada acontece e a folha continua aberta.
@@ -129,8 +129,8 @@ Menu de pausa:
 4. Dado a pausa aberta, quando o rato passa em "Sair" e depois se carrega numa seta, então há sempre um só marcador e é o último movimento que decide onde está. Teste: integração, com captura de ecrã em `production/qa/evidence/`.
 5. Dado nenhuma folha aberta, quando se carrega em Esc, então a pausa abre com "Continuar" selecionado, mesmo com uma frase no ecrã. Teste: integração.
 6. Dado o inventário aberto, uma confirmação aberta ou uma viagem a decorrer, quando se carrega em Esc, então a pausa não abre, nem depois. Teste: integração.
-7. Dado a pausa aberta 1 s depois de a cena parar, quando se fecha ao fim de 10 s, então o flash só vem 1 s depois. Teste: integração.
-8. Dado uma frase ou o ano no ecrã, quando a pausa fica aberta 10 s, então o tempo que lhes faltava é o mesmo ao fechar. Teste: integração.
+7. Dado a pausa aberta 1 s depois de a cena parar, quando se fecha ao fim de 10 s, então o flash vem 1 s depois de a folha acabar de fechar, com margem de 0,1 s. Teste: integração.
+8. Dado uma frase ou o ano no ecrã, quando a pausa fica aberta 10 s, então o tempo que lhes faltava é o mesmo ao fechar, com margem de 0,1 s. Teste: integração.
 9. Dado a pausa aberta, quando se carrega em WASD, I ou Tab, ou se clica fora da folha, então a Inês não se mexe, o inventário não abre e nenhum objeto reage. Teste: integração.
 10. Dado a pausa aberta, quando se fecha com "Continuar" ou Esc, então os três bloqueios da pausa saem depois de a folha fechar e uma tecla de andar mantida faz a Inês andar logo. Teste: integração.
 11. Dado a Inês em 1962 ou no presente, quando se abre a pausa, então aparece o ano dessa época. Sem o ano nos dados, a pausa abre sem ele e fica um erro registado. Teste: automático.
@@ -138,6 +138,8 @@ Menu de pausa:
 13. Dado a confirmação de saída, quando se escolhe "Sair", então o jogo fecha. Um duplo clique no "Sair" da pausa, ou Enter duas vezes, não o fecha. Teste: integração.
 14. Dado a pausa ou a confirmação de saída abertas, quando começa uma partida nova, então fecham, os bloqueios saem e o tempo volta a correr. Teste: automático.
 15. Dado o jogo a correr, quando se muda para outra janela, então a pausa não abre. Teste: manual.
+16. Dado nenhuma folha aberta, quando se carrega em Esc, então a folha começa a abrir em 100 ms ou menos. Teste: automático.
+17. Dado o jogo a correr, com ou sem a pausa aberta, quando se fecha a janela no X, então o jogo fecha sem pedir confirmação. Teste: manual.
 
 ## Questões em aberto
 
