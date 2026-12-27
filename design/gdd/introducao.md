@@ -24,17 +24,17 @@ A introdução é o sistema que acompanha os primeiros minutos da partida e ensi
 
 | # | Folha | Texto | Pode aparecer quando | Fica feita quando |
 | ---- | ---- | ---- | ---- | ---- |
-| 1 | Andar | "WASD ou setas para andar. Esc para a pausa." | Começa a partida | Aviso de que começou a andar |
+| 1 | Andar | "WASD ou setas para andar. Esc para a pausa." | Começa a partida | A folha sai, depois de a Inês começar a andar |
 | 2 | Rato | "Aproxima-te e clica. A lupa examina, a mão apanha." | A folha 1 está feita | Primeiro aviso de examinado ou apanhado |
-| 3 | Fotografia | "I abre o inventário. Clica na fotografia para a usar." | A Inês apanhou a fotografia | Aviso de partida |
+| 3 | Fotografia | "I abre o inventário. Clica na fotografia para a usar." | Aviso de apanhado da fotografia da sala | Aviso de partida |
 | 4 | Mudar | "Há coisas que podes mudar. Examina e clica outra vez." | A Inês está em 1962 e a mudança está por decidir | Aviso de mudado |
 | 5 | Voltar | "A mesma fotografia leva-te de volta." | A Inês está em 1962 | Aviso de partida no regresso |
 
 3. Cada folha só aparece se, passado o seu tempo de espera, o jogador ainda não tiver feito a ação. Se a fizer antes, a folha fica feita e nunca se vê.
-4. A folha 1 é a exceção: aparece logo no início e fica um tempo mínimo, mesmo que a Inês já esteja a andar, para o Esc ser visto.
-5. A folha 5 tem dois tempos: um curto depois da mudança e um longo se o jogador ainda não mudou nada.
+4. A folha 1 é a exceção: aparece logo no início e fica um tempo mínimo, mesmo que a Inês já esteja a andar, para o Esc ser visto. Só fica feita quando sai, no instante `fim_andar`.
+5. A folha 5 tem dois tempos: um curto depois da mudança e um longo se o jogador ainda não mudou nada. O tempo longo só conta enquanto não houver mudança. Quando o jogador faz a mudança, a folha 5, se estiver visível, sai e volta depois do tempo curto.
 6. A folha não bloqueia nada e não se clica. Os cliques passam para a casa.
-7. Se há mais do que uma folha pronta, aparece a primeira da tabela. A folha visível sai quando fica feita ou quando deixa de fazer sentido (por exemplo a 4 depois do regresso). A exceção é o tempo longo da folha 5, que a faz substituir a 4.
+7. Se há mais do que uma folha pronta, aparece a primeira da tabela. A folha visível sai quando fica feita ou quando deixa de fazer sentido (por exemplo a 4 depois do regresso). A exceção é o tempo longo da folha 5: a 5 substitui a 4, que volta ao estado "Por mostrar" e não aparece mais nessa visita.
 8. Os tempos só contam com o jogo a correr e fora das viagens. Durante uma viagem não há folhas.
 9. A introdução termina na chegada do primeiro regresso, tanto com "mudou" como com "manteve". Daí em diante não há mais folhas até haver uma partida nova.
 10. Nenhuma folha fala da jarra, do que mudou ou da causa.
@@ -46,7 +46,9 @@ A introdução é o sistema que acompanha os primeiros minutos da partida e ensi
 | Por mostrar | À espera | A folha já pode aparecer |
 | À espera | Visível | Acaba o tempo de espera e não há outra visível |
 | À espera ou Visível | Por mostrar | Deixa de fazer sentido antes de ser feita |
-| Por mostrar, À espera ou Visível | Feita | O jogador faz a ação |
+| Por mostrar, À espera ou Visível | Feita | O jogador faz a ação (a folha 1 segue a regra 4) |
+| Visível (folha 4) | Por mostrar | Acaba o tempo longo da folha 5 |
+| Visível (folha 5) | À espera | O jogador faz a mudança |
 
 A introdução está Ativa desde o início da partida e passa a Terminada no primeiro regresso. Uma partida nova repõe tudo como no início.
 
@@ -55,7 +57,7 @@ A introdução está Ativa desde o início da partida e passa a Terminada no pri
 | Sistema | A introdução recebe | A introdução dá |
 | ---- | ---- | ---- |
 | Movimento | Aviso de que começou a andar | Nada |
-| Interação | Avisos de examinado, apanhado e mudado | Nada |
+| Interação | Avisos de examinado, apanhado e mudado, com o objeto | Nada |
 | Viagem no tempo | Avisos de partida e de chegada | Nada |
 | Estado do mundo | Época, valor da mudança, se está ativa, marco do primeiro regresso e partida nova | Nada |
 | Interface e menus | Estilo das folhas | Nada |
@@ -72,7 +74,9 @@ A folha de andar sai no instante:
 
 A folha de voltar usa dois tempos:
 
-`visivel_voltar = t_1962 ≥ espera_voltar_sem ou t_mudado ≥ espera_voltar_depois`
+`visivel_voltar = t_1962 ≥ espera_voltar_sem`, enquanto o jogador não fizer a mudança
+
+`visivel_voltar = t_mudado ≥ espera_voltar_depois`, depois de a fazer
 
 | Variável | Tipo | Intervalo | Origem | Descrição |
 | ---- | ---- | ---- | ---- | ---- |
@@ -93,9 +97,10 @@ Os valores ainda não foram testados. Os 5 s do rato e da fotografia dão tempo 
 
 ## Casos limite
 
-- Se o jogador faz a ação antes de a folha aparecer: a folha fica feita e nunca aparece.
+- Se o jogador faz a ação antes de a folha aparecer: a folha fica feita e nunca aparece. A folha de andar é a exceção e segue a regra 4.
 - Se o jogador nunca anda: a folha de andar fica no ecrã e as que dependem dela esperam.
 - Se o jogador fecha o inventário sem usar a fotografia: a folha 3 continua.
+- Se o jogador apanha outro objeto: a folha 3 não aparece. No MVP só a fotografia se apanha.
 - Se o jogador cancela a confirmação do regresso: a folha 5 continua.
 - Se a Inês volta sem mudar nada: a folha 4 sai e a introdução termina.
 - Se o jogo está em pausa ou a janela perde o foco: os tempos param.
@@ -103,13 +108,14 @@ Os valores ainda não foram testados. Os 5 s do rato e da fotografia dão tempo 
 - Se falta o texto de uma folha nos dados: não aparece, conta como feita e fica um erro registado.
 - Se um tempo no ficheiro de dados está fora do intervalo: usa-se o limite mais próximo e fica um aviso registado.
 - Se a mudança não está ativa: a folha 4 não aparece e a 5 usa só o tempo longo.
+- Se a Inês está na parte de baixo do ecrã e a etiqueta tapa a folha: a etiqueta fica por cima e a folha continua igual.
 
 ## Dependências
 
 | Depende de | Tipo | O que a introdução precisa | GDD |
 | ---- | ---- | ---- | ---- |
 | Movimento | Dura | O aviso de que começou a andar | `movimento.md` |
-| Interação | Dura | Os avisos de examinado, apanhado e mudado | `interacao.md` |
+| Interação | Dura | Os avisos de examinado, apanhado e mudado, com o objeto | `interacao.md` |
 | Viagem no tempo | Dura | Os avisos de partida e de chegada | `viagem-no-tempo.md` |
 | Estado do mundo | Dura | A época, o valor da mudança, se está ativa, o marco do primeiro regresso e a partida nova | `estado-do-mundo.md` |
 | Interface e menus | Suave | O estilo das folhas | `interface-e-menus.md` |
@@ -120,6 +126,7 @@ Nenhum sistema depende da introdução.
 
 - Folhas de papel no estilo comum da interface, iguais em todas as épocas, em baixo ao centro, só com texto.
 - Ficam por baixo da pausa e das confirmações e continuam visíveis com o inventário aberto.
+- A etiqueta da frase da Inês fica por cima da folha quando se sobrepõem.
 - O MVP não tem som.
 
 ## Sensação
@@ -138,7 +145,7 @@ Nenhum sistema depende da introdução.
 | Este documento refere | Documento alvo | Elemento específico | Natureza |
 | ---- | ---- | ---- | ---- |
 | Aviso de que começou a andar | `design/gdd/movimento.md` | Interações com outros sistemas e critério 18 | Contrato |
-| Avisos de examinado, apanhado e mudado | `design/gdd/interacao.md` | Regra 14 | Contrato |
+| Avisos de examinado, apanhado e mudado, com o objeto | `design/gdd/interacao.md` | Regra 14 | Contrato |
 | Avisos de partida e de chegada | `design/gdd/viagem-no-tempo.md` | Regras 5 e 6 | Contrato |
 | Marco do primeiro regresso e partida nova | `design/gdd/estado-do-mundo.md` | Regras 5 e 8 | Dados |
 | Estilo das folhas | `design/gdd/interface-e-menus.md` | Regras 1 e 2 | Dados |
@@ -152,15 +159,16 @@ Os critérios usam os tempos de partida.
 3. Dado a folha de andar feita, quando passam 5 s sem o jogador examinar nem apanhar nada, então aparece a folha do rato. Quando o jogador examina um objeto aos 4 s, a folha nunca aparece. Teste: automático e captura de ecrã.
 4. Dado a fotografia apanhada, quando passam 5 s sem o jogador a usar, então aparece a folha da fotografia, que continua se ele abrir e fechar o inventário sem a usar. Sai no aviso de partida. Teste: integração e captura de ecrã.
 5. Dado a Inês em 1962 com a mudança por decidir, quando passam 20 s sem o jogador a fazer, então aparece a folha de mudar. Quando ele a faz antes, a folha nunca aparece. Teste: automático e captura de ecrã.
-6. Dado a mudança feita em 1962, quando passam 8 s, então aparece a folha de voltar, e sai no aviso de partida do regresso. Cancelar a confirmação mantém-na. Teste: integração e captura de ecrã.
-7. Dado a Inês em 1962 sem mudar nada, quando passam 60 s, então a folha de voltar substitui a de mudar. Teste: automático.
+6. Dado a mudança feita em 1962, quando passam 8 s, então aparece a folha de voltar, e sai no aviso de partida do regresso. Quando a mudança é feita com a folha de voltar já visível, ou aos 59 s em 1962, a folha só se vê 8 s depois da mudança. Teste: integração e captura de ecrã.
+7. Dado a Inês em 1962 sem mudar nada, quando passam 60 s, então a folha de voltar substitui a de mudar, e a de mudar não volta. Cancelar a confirmação do regresso mantém a de voltar. Teste: integração.
 8. Dado uma folha visível, quando o jogador carrega numa tecla de direção ou clica num objeto por trás dela, então a Inês anda e a interação responde. Teste: integração.
 9. Dado duas folhas prontas ao mesmo tempo, então só se vê a primeira da tabela. Teste: automático.
 10. Dado um tempo a contar, quando o jogo está em pausa, a janela perde o foco ou há uma viagem, então o tempo não avança, e durante a viagem não há folhas. Teste: automático.
 11. Dado o primeiro regresso, com "mudou" e com "manteve", quando a Inês chega, então não há mais folhas, mesmo que volte a 1962. Numa partida nova, voltam do início. Teste: integração.
 12. Dado o ficheiro de dados, quando se leem os textos, então nenhum fala da jarra, do que mudou ou da causa. Teste: revisão dos textos.
 13. Dado um texto em falta, então essa folha conta como feita, as seguintes aparecem e fica um erro registado. Dado um tempo de 0 ou de 999 s na folha do rato, então usa 3 ou 15 s e fica um aviso registado. Dado a mudança não ativa, então a folha de mudar não aparece. Teste: automático.
-14. Dado 5 pessoas que nunca jogaram, quando jogam a sala do MVP e voltam de 1962 depois de mudarem a jarra, então pelo menos 3 em cada 4 apontam a mudança nos 2 minutos seguintes e ligam-na ao que fizeram, sem ajuda. Guardam-se os registos e anotam-se as dicas dadas. Teste: com jogadores.
+14. Dado 5 pessoas que nunca jogaram, quando jogam a sala do MVP, então anota-se para cada uma que folhas viu, se fez cada ação sem dica e, se mudou a jarra, se aponta a mudança nos 2 minutos depois do regresso e a liga ao que fez. Passa se pelo menos 4 das 5 fazem as cinco ações sem dica e pelo menos 3 em cada 4 das que mudaram a jarra ligam a mudança ao que fizeram, sem dica. Se menos de 4 mudarem a jarra, juntam-se pessoas até haver 4. Guardam-se os registos. Teste: com jogadores.
+15. Dado uma folha visível no presente e em 1962, então está em baixo ao centro, igual nas duas épocas, com texto de pelo menos 8 px. Abre e fecha na duração das folhas da interface. Fica por baixo da pausa e da confirmação, à vista com o inventário aberto, e por baixo da etiqueta da Inês. Teste: captura de ecrã em `production/qa/evidence/` e automático para a duração.
 
 ## Questões em aberto
 

@@ -32,7 +32,7 @@ A interação é o sistema que deixa o jogador mexer nas coisas da casa com o ra
 11. Enquanto uma janela de confirmação está aberta, seja quem for a pedi-la, a interação bloqueia o andar e o inventário, e os cliques não chegam à casa. Ao fechar, liberta os seus bloqueios.
 12. A frase aparece numa etiqueta de papel por cima da Inês, uma de cada vez, e uma nova substitui a anterior. A etiqueta acompanha a Inês. Fecha quando o jogador clica ou quando a Inês se afasta do sítio onde a frase apareceu, mas nunca antes de um tempo mínimo. O clique que a fecha atua também no que estiver por baixo. Quando uma janela de confirmação abre, a etiqueta fecha logo, mesmo antes do tempo mínimo. Outros sistemas podem pedir uma frase.
 13. Quem precisa de parar a interação pede um bloqueio com o seu nome, como no movimento. Bloqueada, ou com o inventário aberto, não há contorno, o cursor é o normal e os cliques não fazem nada.
-14. A interação avisa que um objeto foi examinado, apanhado ou mudado, sem saber quem ouve.
+14. A interação avisa que um objeto foi examinado, apanhado ou mudado, com o nome do objeto, sem saber quem ouve.
 
 ### Estados e transições
 
