@@ -78,6 +78,7 @@ Quando a Inês volta a uma divisão do passado, cada um destes objetos aparece n
 | Interação | Se um objeto está alterado, de que mudança depende, o valor dela e se está ativa | Mudou |
 | Feedback de consequências | Valor de cada mudança, avisos de mudança e de partida nova, e a tabela de consequências | Nada |
 | Inventário | O aviso de partida nova | Nada |
+| Interface e menus | Época e aviso de partida nova | Nada |
 | Diálogo, caderno de pistas e finais | Valor de cada mudança | Nada |
 | Gravação (Alpha) | Cópia completa do estado | Restaura a cópia |
 | API e estatísticas (Alpha) | Número e valor de cada mudança quando se fixa | Nada |
@@ -108,7 +109,7 @@ A escolha final (a 5 do catálogo) fica no GDD dos finais e não aqui.
 
 Depende de: nenhum sistema.
 
-Dependem dele, os 12 sistemas do índice:
+Dependem dele, os 13 sistemas do índice:
 
 | Sistema | Prioridade | Tipo | O que usa |
 | ---- | ---- | ---- | ---- |
@@ -117,6 +118,7 @@ Dependem dele, os 12 sistemas do índice:
 | Interação | MVP | Dura | Escreve o mudou. Lê se um objeto está alterado, de que mudança depende, o valor dela e se está ativa |
 | Feedback de consequências | MVP | Dura | Lê o valor de cada mudança, os avisos e a tabela de consequências |
 | Inventário | MVP | Dura | O aviso de partida nova, para ficar vazio |
+| Interface e menus | MVP | Dura | Lê a época, para mostrar o ano na pausa, e o aviso de partida nova, para a fechar |
 | Diálogo | Vertical Slice | Dura | Lê o valor de cada mudança para escolher as falas |
 | Caderno de pistas | Vertical Slice | Suave | Lê as mudanças para ligar as pistas. Funciona sem elas, com menos ligações |
 | Finais | Alpha | Dura | Lê todas as mudanças para escolher o final |

@@ -28,7 +28,7 @@ A interação é o sistema que deixa o jogador mexer nas coisas da casa com o ra
 7. Para apanhar um objeto, a interação pede-o ao inventário. Se ele aceitar, o objeto sai da divisão e não volta a aparecer em nenhuma época.
 8. Um objeto que se muda começa por ser examinado. Depois disso, o cursor passa a ser a mão e o clique seguinte abre a confirmação. A interação lembra o que já foi examinado em cada época, até à partida nova. Examinar um objeto numa época não conta nas outras. Se a mudança não está ativa ou já está fixa, o objeto só se examina.
 9. Confirmar escreve "mudou" no estado do mundo, e as divisões trocam o objeto. Cancelar não altera nada.
-10. A janela de confirmação é uma folha de papel com uma frase e duas opções. Usa-se com o rato, ou com as setas e o Enter, e o Esc cancela. Abre com a opção que não altera nada já selecionada: "Cancelar" numa mudança e "Ficar aqui" no regresso. A viagem no tempo usa a mesma janela no regresso. As teclas que a janela usa não passam para o resto do jogo, por isso o Esc que cancela não abre a pausa.
+10. A janela de confirmação é uma folha de papel com uma frase e duas opções. Usa-se com o rato, ou com as setas e o Enter, e o Esc cancela. Abre com a opção que não altera nada já selecionada: "Cancelar" numa mudança e "Ficar aqui" no regresso. A viagem no tempo usa a mesma janela no regresso. A pausa usa-a para confirmar a saída do jogo, com "Ficar" já selecionado, e nesse caso funciona com o jogo parado. As teclas que a janela usa não passam para o resto do jogo, por isso o Esc que cancela não abre a pausa.
 11. Enquanto uma janela de confirmação está aberta, seja quem for a pedi-la, a interação bloqueia o andar e o inventário, e os cliques não chegam à casa. Ao fechar, liberta os seus bloqueios.
 12. A frase aparece numa etiqueta de papel por cima da Inês, uma de cada vez, e uma nova substitui a anterior. A etiqueta acompanha a Inês. Fecha quando o jogador clica ou quando a Inês se afasta do sítio onde a frase apareceu, mas nunca antes de um tempo mínimo. O clique que a fecha atua também no que estiver por baixo. Quando uma janela de confirmação abre, a etiqueta fecha logo, mesmo antes do tempo mínimo. Outros sistemas podem pedir uma frase.
 13. Quem precisa de parar a interação pede um bloqueio com o seu nome, como no movimento. Bloqueada, ou com o inventário aberto, não há contorno, o cursor é o normal e os cliques não fazem nada.
@@ -41,7 +41,7 @@ A interação é o sistema que deixa o jogador mexer nas coisas da casa com o ra
 | Livre | Sobre um objeto | O rato está sobre um objeto ao alcance |
 | Sobre um objeto | Livre | O rato sai ou o objeto deixa de estar ao alcance |
 | Sobre um objeto | A confirmar | O jogador clica num objeto que se pode mudar, já examinado nessa época |
-| Livre, Sobre um objeto ou Bloqueada | A confirmar | A viagem pede a confirmação do regresso |
+| Livre, Sobre um objeto ou Bloqueada | A confirmar | A viagem pede a confirmação do regresso ou a pausa pede a da saída |
 | A confirmar | Livre ou Bloqueada | Confirma ou cancela. Fica bloqueada se houver um bloqueio ou o inventário estiver aberto |
 | Livre ou Sobre um objeto | Bloqueada | Há um bloqueio ou o inventário abre |
 | Bloqueada | Livre | Não há bloqueios e o inventário está fechado |
@@ -57,7 +57,7 @@ A interação é o sistema que deixa o jogador mexer nas coisas da casa com o ra
 | Viagem no tempo | Pedido de confirmação, de frase e de bloqueio | Resposta à confirmação |
 | Feedback de consequências | Pedido de bloqueio e de libertação | Nada |
 | Caderno, introdução e áudio (provisório) | Nada | Avisos de examinado, apanhado e mudado |
-| Interface e menus (provisório) | Estilo das folhas e bloqueio no diálogo e na pausa | Nada |
+| Interface e menus | Estilo das folhas, pedido de confirmação da saída e bloqueio no diálogo e na pausa | Resposta à confirmação |
 
 ## Fórmulas
 
@@ -120,7 +120,7 @@ Exemplo: "Tinha a certeza de que esta jarra estava partida." tem 49 caracteres, 
 | ---- | ---- | ---- | ---- |
 | Viagem no tempo | Dura | Apanhar a fotografia, a confirmação do regresso e a frase sobre outra fotografia | `viagem-no-tempo.md` |
 | Feedback de consequências | Dura | Bloquear e libertar os cliques | `feedback-de-consequencias.md` |
-| Interface e menus | Dura | As folhas e as frases, para ficarem com o mesmo estilo | Por escrever |
+| Interface e menus | Dura | As folhas e as frases, para ficarem com o mesmo estilo, e a confirmação da saída | `interface-e-menus.md` |
 | Introdução | Dura | Os avisos de examinado, apanhado e mudado | Por escrever |
 | Diálogo (Vertical Slice) | Dura | Começar uma conversa a partir de um clique | Por escrever |
 | Caderno de pistas (Vertical Slice) | Dura | O aviso de examinado | Por escrever |
@@ -144,6 +144,7 @@ Exemplo: "Tinha a certeza de que esta jarra estava partida." tem 49 caracteres, 
 
 - Confirmação de uma mudança: a frase diz o que a Inês vai fazer ("Tiro a jarra da ponta da mesa?"), com "Sim" e "Cancelar".
 - Confirmação do regresso: "Voltar ao presente?", sem revelar o que há para mudar, com "Voltar" e "Ficar aqui".
+- Confirmação da saída, pedida pela pausa: "Sair do jogo? O que fizeste não fica guardado.", com "Sair" e "Ficar".
 - A opção selecionada leva um marcador além da cor.
 - Não há HUD: fora disto, só o contorno, o cursor e a etiqueta.
 

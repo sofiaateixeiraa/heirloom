@@ -52,7 +52,7 @@ O movimento é o sistema que deixa o jogador andar com a Inês pela casa, com as
 | Inventário | Aviso de aberto ou fechado | Nada |
 | Interação | Pedido de bloqueio do andar e de libertação | Posição da Inês |
 | Feedback de consequências | Pedido de bloqueio do andar e de libertação | Nada |
-| Interface e menus (provisório) | Bloqueio no diálogo, na pausa e nas confirmações | Nada |
+| Interface e menus | Bloqueio no diálogo, na pausa e nas confirmações | Nada |
 | Introdução (provisório) | Nada | Aviso de que começou a andar |
 
 ## Fórmulas
@@ -100,7 +100,7 @@ A área dos pés tem 16x8 px, para caber com folga nos caminhos de 32 px.
 | Viagem no tempo | Dura | Bloquear o andar, saber onde ela está, se um sítio está livre e colocá-la num ponto | `viagem-no-tempo.md` |
 | Interação | Dura | Posição da Inês e bloqueio do andar | `interacao.md` |
 | Feedback de consequências | Dura | Bloquear e libertar o andar | `feedback-de-consequencias.md` |
-| Interface e menus | Dura | O bloqueio no diálogo, na pausa e nas confirmações | Por escrever |
+| Interface e menus | Dura | O bloqueio no diálogo, na pausa e nas confirmações | `interface-e-menus.md` |
 | Introdução | Dura | O aviso de que começou a andar | Por escrever |
 
 ## Imagem e som
@@ -121,7 +121,7 @@ A área dos pés tem 16x8 px, para caber com folga nos caminhos de 32 px.
 | Colisões, portas, pontos de chegada e carregamento | `design/gdd/divisoes-e-variantes-por-epoca.md` | Regras 2, 3, 8 e 12 | Contrato |
 | Bloqueio e posição na viagem | `design/gdd/viagem-no-tempo.md` | Regras 5, 6 e 7 | Contrato |
 | Inventário aberto | `design/gdd/inventario.md` | Regras 6 e 7 | Contrato |
-| Bloqueio no diálogo, pausa e confirmações | `design/gdd/interface-e-menus.md` (por escrever) | Pedido de bloqueio | Contrato |
+| Bloqueio no diálogo, pausa e confirmações | `design/gdd/interface-e-menus.md` | Pedido de bloqueio | Contrato |
 | Posição | `design/gdd/interacao.md` | Alcance dos objetos | Dados |
 | Silhueta e resolução | `design/art/art-bible.md` | Secções 3 e 8 | Dados |
 

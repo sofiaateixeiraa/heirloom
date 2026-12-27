@@ -46,7 +46,7 @@ O inventário é o sistema que guarda o que a Inês apanha na casa, sobretudo as
 | Viagem no tempo | Pedido de bloqueio e de libertação | Aviso do objeto usado |
 | Feedback de consequências | Pedido de bloqueio e de libertação | Nada |
 | Movimento | Nada | Aviso de inventário aberto ou fechado |
-| Interface e menus (provisório) | Pedido de bloqueio e de libertação | Nada |
+| Interface e menus | Pedido de bloqueio e de libertação | Nada |
 | Gravação (Alpha) | Lista guardada | Cópia da lista |
 
 ## Casos limite
@@ -78,7 +78,7 @@ O inventário é o sistema que guarda o que a Inês apanha na casa, sobretudo as
 | Interação | Dura | Pedir para apanhar, saber se um objeto já foi apanhado, saber se o inventário está aberto e bloqueá-lo | `interacao.md` |
 | Feedback de consequências | Dura | Bloquear e libertar o inventário | `feedback-de-consequencias.md` |
 | Movimento | Suave | O aviso de inventário aberto ou fechado, para bloquear o andar | `movimento.md` |
-| Interface e menus | Dura | O bloqueio durante o diálogo, a pausa e as confirmações | Por escrever |
+| Interface e menus | Dura | O bloqueio durante o diálogo, a pausa e as confirmações | `interface-e-menus.md` |
 | Gravação (Alpha) | Dura | Copiar e restaurar a lista | Por escrever |
 
 ## Imagem e som
@@ -107,7 +107,7 @@ O inventário é o sistema que guarda o que a Inês apanha na casa, sobretudo as
 | Aviso de partida nova | `design/gdd/estado-do-mundo.md` | Aviso de reinício | Contrato |
 | Objetos apanhados | `design/gdd/divisoes-e-variantes-por-epoca.md` | Regras 5 e 10 | Dados |
 | Uso da fotografia e bloqueio | `design/gdd/viagem-no-tempo.md` | Regras 3, 4, 5 e 7 | Contrato |
-| Bloqueio e estilo das folhas | `design/gdd/interface-e-menus.md` (por escrever) | Pedido de bloqueio | Contrato |
+| Bloqueio e estilo das folhas | `design/gdd/interface-e-menus.md` | Pedido de bloqueio | Contrato |
 | Apanhar um objeto | `design/gdd/interacao.md` | Pedido de apanhar | Contrato |
 | Bloqueio do andar | `design/gdd/movimento.md` | Aviso de aberto ou fechado | Contrato |
 | Folha, ícones e animação | `design/art/art-bible.md` | Secção 7 | Dados |

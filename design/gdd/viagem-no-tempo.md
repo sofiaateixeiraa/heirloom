@@ -47,9 +47,10 @@ A viagem no tempo é o sistema que leva a Inês, através de uma fotografia, par
 | Estado do mundo | Época, marcos, valor da mudança do destino e se ela está ativa | Época, visita, marcos e o pedido de regresso |
 | Divisões e variantes por época | Aviso de divisão pronta e ponto de chegada | Divisão e época a carregar |
 | Inventário | A fotografia usada | Pedido de bloqueio e de libertação |
-| Interação e interface (provisório) | Resposta à confirmação | Pedido de confirmação e de frase, e bloqueio de comandos |
+| Interação | Resposta à confirmação | Pedido de confirmação e de frase, e bloqueio de comandos |
 | Movimento | Onde a Inês está e se um sítio está livre | Pedido de bloqueio do andar e onde a colocar |
 | Feedback de consequências | Nada | Avisos de partida e de chegada, com época e divisão |
+| Interface e menus | Nada | Avisos de partida e de chegada |
 | Introdução e áudio | Nada | Avisos de partida e de chegada |
 
 ## Fórmulas
@@ -96,6 +97,7 @@ A duração do ano que aparece ao chegar fica no GDD do feedback de consequênci
 | Dependem dela | Tipo | O que usam | GDD |
 | ---- | ---- | ---- | ---- |
 | Feedback de consequências | Dura | Os avisos de partida e de chegada | `feedback-de-consequencias.md` |
+| Interface e menus | Dura | Os avisos de partida e de chegada, para não abrir a pausa durante uma viagem | `interface-e-menus.md` |
 | Introdução | Dura | Os avisos de partida e de chegada | Por escrever |
 | Áudio (Full Vision) | Suave | Os avisos de partida e de chegada | Por escrever |
 

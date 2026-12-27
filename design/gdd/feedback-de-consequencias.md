@@ -85,7 +85,7 @@ Os 3 s do ano vêm do guia de arte. Os outros valores ainda não foram testados.
 - Se a mudança tem os objetos noutra divisão (capítulos seguintes): o sinal espera até a Inês ver essa divisão.
 - Se o jogador volta a ir e a regressar, ou sai e entra na divisão: o flash não se repete.
 - Se o jogador carrega em WASD ou no rato durante a pausa: é ignorado. Uma tecla que continue carregada no fim faz a Inês andar logo.
-- Se o jogador abre o menu de pausa durante a cena parada, o flash ou o ano (provisório): os tempos param e continuam ao fechar.
+- Se o jogador abre o menu de pausa durante a cena parada, o flash ou o ano: os tempos param e continuam ao fechar.
 - Se começa outra viagem com o ano no ecrã: o ano desaparece logo.
 - Se começa outra viagem com o flash ou o ícone no ecrã: desaparecem logo e a mudança conta como assinalada. Um flash que estava à espera é cancelado, e a mudança dele só é assinalada quando a Inês a voltar a ver.
 - Se a Inês sai da divisão por uma porta durante o flash: o flash e o ícone acabam normalmente.
@@ -113,7 +113,7 @@ Os 3 s do ano vêm do guia de arte. Os outros valores ainda não foram testados.
 | Dependem dele | Tipo | O que usam | GDD |
 | ---- | ---- | ---- | ---- |
 | Introdução (provisório) | Dura | O aviso de que o bloqueio da primeira consequência acabou | Por escrever |
-| Interface e menus (provisório) | Suave | Os anos de cada época, para o menu de pausa | Por escrever |
+| Interface e menus | Suave | Os anos de cada época, para o menu de pausa | `interface-e-menus.md` |
 | Gravação (Alpha) | Suave | A lista das mudanças já assinaladas e a ordem das mudanças | Por escrever |
 
 Com "manteve" não há primeira consequência, por isso a introdução não recebe o aviso e não pode ficar à espera dele para avançar.
