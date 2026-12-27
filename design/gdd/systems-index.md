@@ -25,9 +25,9 @@ A numeração segue a ordem em que vou escrever os GDD.
 | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
 | 1 | Estado do mundo | Core | MVP | Approved | `design/gdd/estado-do-mundo.md` | - |
 | 2 | Viagem no tempo | Gameplay | MVP | Approved | `design/gdd/viagem-no-tempo.md` | Estado do mundo, Divisões e variantes por época, Inventário, Movimento, Interação |
-| 3 | Divisões e variantes por época | Core | MVP | Not Started | - | Estado do mundo |
+| 3 | Divisões e variantes por época | Core | MVP | Designed | `design/gdd/divisoes-e-variantes-por-epoca.md` | Estado do mundo, Inventário |
 | 4 | Inventário | Gameplay | MVP | Not Started | - | Estado do mundo |
-| 5 | Movimento | Core | MVP | Not Started | - | - |
+| 5 | Movimento | Core | MVP | Not Started | - | Divisões e variantes por época |
 | 6 | Interação | Core | MVP | Not Started | - | Movimento, Divisões e variantes por época, Inventário, Estado do mundo |
 | 7 | Feedback de consequências | Gameplay | MVP | Not Started | - | Estado do mundo, Viagem no tempo, Interação, Definições e acessibilidade |
 | 8 | Interface e menus | UI | MVP | Not Started | - | Interação, Inventário, Diálogo, Caderno de pistas, Finais, Gravação, Estatísticas de escolhas, Definições e acessibilidade |
@@ -138,7 +138,7 @@ fotografia.
 | 2 | Viagem no tempo | MVP | Feature | M |
 | 3 | Divisões e variantes por época | MVP | Core | M |
 | 4 | Inventário | MVP | Core | S |
-| 5 | Movimento | MVP | Foundation | S |
+| 5 | Movimento | MVP | Feature | S |
 | 6 | Interação | MVP | Feature | M |
 | 7 | Feedback de consequências | MVP | Presentation | M |
 | 8 | Interface e menus | MVP | Presentation | M |
@@ -177,10 +177,10 @@ com o que o MVP usa, e cada um é completado quando o sistema for implementado.
 | | Total |
 | ---- | ---- |
 | Sistemas identificados | 19 |
-| GDD começados | 2 |
+| GDD começados | 3 |
 | GDD revistos | 2 |
 | GDD aprovados | 2 |
-| GDD do MVP | 2/9 |
+| GDD do MVP | 3/9 |
 | GDD do vertical slice | 0/3 |
 
 ## Próximos passos

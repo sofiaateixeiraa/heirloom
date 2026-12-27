@@ -23,7 +23,7 @@ A viagem no tempo é o sistema que leva a Inês, através de uma fotografia, par
 2. Só levam ao passado as fotografias da caixa que a Amélia deixou com o nome da neta. No presente, a Inês apanha a fotografia e ela fica no inventário. Não se gasta nem se pode deitar fora.
 3. A viagem começa quando a Inês usa no inventário uma fotografia, estando no presente. Funciona em qualquer divisão e leva-a ao destino dessa fotografia.
 4. As viagens passam sempre pelo presente. No passado, só a fotografia que a levou a traz de volta. Outra fotografia não faz nada, e a Inês diz uma frase curta.
-5. A ida segue esta ordem: os comandos ficam bloqueados, o ecrã desvanece para a cor do papel, a época muda, a visita à divisão do passado fica marcada, o marco "primeira viagem" é escrito, a divisão carrega, o ecrã volta a ver-se e os comandos regressam. Ao chegar, o feedback de consequências mostra o ano, sem bloquear os comandos.
+5. A ida segue esta ordem: os comandos ficam bloqueados, o ecrã desvanece para a cor do papel, a época muda, a visita à divisão do passado fica marcada, o marco "primeira viagem" é escrito, a divisão carrega, o ecrã volta a ver-se e os comandos regressam. Ao chegar, o feedback de consequências mostra o ano, sem bloquear os comandos. Se a chegada for numa divisão que não é a da mudança do destino, a visita só se marca quando a Inês entra por uma porta na divisão dessa mudança.
 6. O regresso segue a mesma ordem, com o regresso ao presente do estado do mundo (que fixa o "manteve") e o marco "primeiro regresso". A Inês aparece na mesma divisão e no mesmo sítio onde estava no passado, porque a planta não muda.
 7. Se a mudança desse destino estiver ativa e ainda por decidir, o regresso pede confirmação antes. A frase não revela o que há para mudar. Cancelar deixa-a no passado sem alterar nada.
 8. A Inês pode voltar ao mesmo destino as vezes que quiser. Encontra o que lá deixou.
@@ -90,7 +90,7 @@ A duração do ano que aparece ao chegar fica no GDD do feedback de consequênci
 | Depende de | Tipo | O que a viagem precisa | GDD |
 | ---- | ---- | ---- | ---- |
 | Estado do mundo | Dura | Guardar época, visitas e marcos, ler o valor da mudança, saber se está ativa e fazer o regresso ao presente | `estado-do-mundo.md` |
-| Divisões e variantes por época | Dura | Carregar uma divisão numa época, avisar quando está pronta e dar o ponto de chegada | Por escrever |
+| Divisões e variantes por época | Dura | Carregar uma divisão numa época, avisar quando está pronta e dar o ponto de chegada | `divisoes-e-variantes-por-epoca.md` |
 | Inventário | Dura | Guardar a fotografia e avisar quando é usada | Por escrever |
 | Interação | Dura | Apanhar a fotografia, mostrar a confirmação e bloquear os cliques | Por escrever |
 | Movimento | Dura | Bloquear o andar, dizer onde a Inês está e colocá-la num ponto | Por escrever |
@@ -128,7 +128,7 @@ Os GDD por escrever têm de dar à viagem o que está na primeira tabela e lista
 | Este documento refere | GDD alvo | Elemento específico | Natureza |
 | ---- | ---- | ---- | ---- |
 | Época, visitas, marcos e regresso ao presente | `design/gdd/estado-do-mundo.md` | Regras 2, 4 e 5 | Regra de estado |
-| Carregar a divisão e ponto de chegada | `design/gdd/divisoes-e-variantes-por-epoca.md` (por escrever) | Aviso de divisão pronta | Dados |
+| Carregar a divisão e ponto de chegada | `design/gdd/divisoes-e-variantes-por-epoca.md` | Aviso de divisão pronta | Dados |
 | Apanhar e usar a fotografia | `design/gdd/inventario.md` (por escrever) | Aviso de fotografia usada | Contrato |
 | Bloqueio do andar e posição da Inês | `design/gdd/movimento.md` (por escrever) | Bloquear, ler e definir a posição | Contrato |
 | Janela de confirmação e bloqueio de cliques | `design/gdd/interacao.md` (por escrever) | Resposta à confirmação | Contrato |
@@ -158,7 +158,7 @@ Os GDD por escrever têm de dar à viagem o que está na primeira tabela e lista
 | Questão | Onde se decide | Quando |
 | ---- | ---- | ---- |
 | No capítulo 1, a Inês pode voltar antes de acender o candeeiro? | GDD da introdução | Na sua escrita |
-| Em que divisão fica a caixa com as fotografias? | GDD das divisões | Na sua escrita |
+| Em que divisão fica a caixa com as fotografias? | Decidido no GDD das divisões: na sala | Decidido a 2026-12-27 |
 | No passado, o inventário mostra o que ela apanhou no presente? | GDD do inventário | Na sua escrita |
 | Os jogadores percebem sozinhos que se volta com a mesma fotografia? | Teste com jogadores | No teste do MVP |
 | Os fades de 0,4 s estão bem? | Teste com jogadores | No teste do MVP |

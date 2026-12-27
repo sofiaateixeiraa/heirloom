@@ -24,7 +24,7 @@ O jogador nunca o usa diretamente, só vê o efeito na casa. Sem ele, cada divis
 1. O estado do mundo guarda a época atual, o valor das quatro mudanças principais, uma marca de visita por mudança e uma lista de marcos de progresso. A marca de visita diz se a Inês já entrou na divisão do passado dessa mudança. Cada partida nova começa no estado inicial: época presente, todas as mudanças por decidir, nenhuma divisão visitada e nenhum marco atingido.
 2. A época tem três valores possíveis: presente, 1994 e 1962. Só a viagem no tempo a altera. No MVP só existem o presente e 1962.
 3. As mudanças principais são quatro e levam o número da escolha correspondente na base de dados: 1 a jarra, 2 a carta, 3 o telefone e 4 a fotografia. Cada uma tem três valores: por decidir, mudou ou manteve. Mudou corresponde à opção 1 do catálogo e manteve à opção 2. As mudanças ativas são uma lista no ficheiro de dados. No MVP a lista só tem a 1, e as outras ficam por decidir. Os testes podem ativar as quatro. O estado do mundo responde se uma mudança está ativa.
-4. Uma mudança fixa-se uma só vez e nunca se desfaz nessa partida. Mudou fixa-se no momento em que a Inês faz a mudança. Quando a Inês entra na divisão do passado de uma mudança, a viagem no tempo marca a visita. Manteve fixa-se no regresso ao presente. O estado do mundo tem uma operação de regresso ao presente, que a viagem no tempo chama sempre que a Inês volta: muda a época para presente e fixa como manteve as mudanças ativas, visitadas e ainda por decidir. Não há outra forma de fixar o manteve. Qualquer pedido para alterar uma mudança já fixa é recusado e não altera nada.
+4. Uma mudança fixa-se uma só vez e nunca se desfaz nessa partida. Mudou fixa-se no momento em que a Inês faz a mudança. Cada viagem tem um destino, com a sua mudança. Quando a Inês entra na divisão do passado onde essa mudança se faz, a viagem no tempo marca a visita. As outras divisões não contam. Manteve fixa-se no regresso ao presente. O estado do mundo tem uma operação de regresso ao presente, que a viagem no tempo chama sempre que a Inês volta: muda a época para presente e fixa como manteve as mudanças ativas, visitadas e ainda por decidir. Não há outra forma de fixar o manteve. Qualquer pedido para alterar uma mudança já fixa é recusado e não altera nada.
 5. Os marcos de progresso são acontecimentos que não são escolhas. Cada um tem dois valores, não atingido e atingido, e nunca volta atrás. No MVP são dois: primeira viagem e primeiro regresso. O primeiro regresso serve para o feedback fazer a pausa e mostrar o ano só na primeira vez.
 6. A tabela de consequências é um ficheiro de dados e não código. Cada linha diz que objeto muda, em que época e divisão e de que mudança depende. A versão é sempre uma de duas, original ou alterada, e as tabelas abaixo descrevem o aspeto de cada uma. Um objeto pode ter linhas em várias épocas, mas todas dependem da mesma mudança. Cada objeto depende de uma só mudança, e é isto que garante que as 16 combinações dão sempre um presente possível. A versão alterada só aparece com o valor mudou. Com por decidir ou manteve a versão é a original.
 7. As divisões não leem as flags para escolher versões, perguntam ao estado do mundo qual a versão de um objeto numa época. A resposta é só original ou alterada, e é cada divisão que escolhe o desenho da sua época. O estado responde também se um objeto está alterado numa época, para a interação poder mostrar a frase de dúvida da Inês, de que mudança o objeto depende e que valor essa mudança tem. Assim a interação sabe que uma mudança está fixa, mesmo quando é manteve e o objeto continua na versão original.
@@ -33,18 +33,18 @@ O jogador nunca o usa diretamente, só vê o efeito na casa. Sem ele, cada divis
 
 #### Tabela de consequências
 
-A tabela vem da história e fecha o risco do índice. As divisões marcadas "A definir" ficam para o GDD das divisões, porque a história não diz onde estão esses objetos.
+A tabela vem da história e fecha o risco do índice. A história não diz onde estão quatro dos objetos, por isso as divisões deles foram escolhidas no GDD das divisões.
 
 | Mudança | Objeto | Divisão no presente | Versão original | Versão alterada |
 | ---- | ---- | ---- | ---- | ---- |
 | 1 Jarra | Jarra | Sala | Colada | Inteira |
-| 1 Jarra | Fotografia da Teresa e do Rui | A definir | Aparecem os dois | Só o Rui |
+| 1 Jarra | Fotografia da Teresa e do Rui | Sala | Aparecem os dois | Só o Rui |
 | 2 Carta | Carta do Henrique | Quarto | Escondida atrás de uma gaveta | Emoldurada |
-| 2 Carta | Ferramentas do Artur | A definir | Inteiras | Partidas |
+| 2 Carta | Ferramentas do Artur | Escritório | Inteiras | Partidas |
 | 3 Telefone | Frigorífico | Cozinha | Vazio | Com postais do Rui |
-| 3 Telefone | Marcas da altura da Inês | A definir | Até aos 15 anos | Param aos 6 anos |
+| 3 Telefone | Marcas da altura da Inês | Cozinha | Até aos 15 anos | Param aos 6 anos |
 | 4 Fotografia | Álbum | Escritório | Com uma página arrancada | Completo e cuidado |
-| 4 Fotografia | Caderno da Amélia | A definir | "Eu vi-a" | "Devo ter sonhado" |
+| 4 Fotografia | Caderno da Amélia | Quarto | "Eu vi-a" | "Devo ter sonhado" |
 
 #### Objetos que a Inês mexe no passado
 
@@ -179,9 +179,9 @@ Ficam sem critério aqui o inventário (até o seu GDD existir), o cancelar da j
 | ---- | ---- | ---- |
 | Chegar à divisão e regressar logo conta como manteve, ou só se examinou o objeto? | Teste com jogadores | Depois do teste do MVP |
 | O inventário lê ou escreve o estado? | GDD do inventário | Na sua escrita |
-| Em que divisão estão a fotografia da Teresa e do Rui, as ferramentas do Artur, as marcas da porta e o caderno da Amélia? | GDD das divisões | Na sua escrita |
+| Em que divisão estão a fotografia da Teresa e do Rui, as ferramentas do Artur, as marcas da porta e o caderno da Amélia? | Decidido no GDD das divisões: sala, escritório, cozinha e quarto | Decidido a 2026-12-27 |
 | A escolha final guarda-se aqui ou nos finais? | GDD dos finais | Na sua escrita |
 | A janela de confirmação aparece também no regresso sem ter feito a mudança, para evitar um manteve por engano? | Decidido no GDD da viagem no tempo: sim. O desenho da janela fica no GDD da interação | Decidido a 2026-12-27 |
-| Se a Inês puder andar entre divisões no passado (cozinha e escritório em 1994), quem marca a visita? | GDD das divisões | Na sua escrita |
+| Se a Inês puder andar entre divisões no passado (cozinha e escritório em 1994), quem marca a visita? | Decidido no GDD das divisões: a viagem no tempo, e só na divisão da mudança do destino | Decidido a 2026-12-27 |
 | Que marcos há além dos dois do MVP (por exemplo o candeeiro e a pasta)? | GDD do diálogo e capítulos | No vertical slice |
 | Onde vive o estado entre cenas? O Godot liberta a cena ao mudar de cena, por isso tem de ficar fora dela (ver `core.md`) | Arquitetura (#19) | Na arquitetura |
