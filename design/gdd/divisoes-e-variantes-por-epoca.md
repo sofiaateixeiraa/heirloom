@@ -63,7 +63,7 @@ As divisões e variantes por época são o sistema que põe no ecrã a divisão 
 - Se um valor muda durante o carregamento: as versões são confirmadas antes do aviso de divisão pronta.
 - Se a época do pedido é diferente da do estado do mundo: carrega a do estado do mundo e fica um erro registado.
 - Se chega um pedido para carregar enquanto outro decorre: é recusado e quem pede fica a saber. A viagem confirma que pode carregar antes de escrever no estado do mundo.
-- Se começa uma partida nova: o aviso de reinício do estado do mundo faz a sala voltar a carregar no presente, com a caixa e as fotografias no lugar. Se houver um carregamento a decorrer, recomeça no presente.
+- Se começa uma partida nova: o aviso de reinício do estado do mundo faz a sala voltar a carregar no presente, com a caixa e as fotografias no lugar. A sala só começa a carregar no frame seguinte ao aviso, para o inventário já estar vazio. Se houver um carregamento a decorrer, recomeça no presente.
 - Se a Inês passa por portas no passado e depois regressa: aparece no presente na divisão onde estava, no mesmo sítio. Como as colisões são iguais nas três épocas, os móveis nunca ocupam esse sítio. Só uma personagem o pode ocupar, e as personagens não são deste sistema.
 - Se entra por uma porta numa divisão cuja mudança não é a do destino: a visita não conta.
 

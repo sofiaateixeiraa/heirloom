@@ -26,7 +26,7 @@ A numeração segue a ordem em que vou escrever os GDD.
 | 1 | Estado do mundo | Core | MVP | Approved | `design/gdd/estado-do-mundo.md` | - |
 | 2 | Viagem no tempo | Gameplay | MVP | Approved | `design/gdd/viagem-no-tempo.md` | Estado do mundo, Divisões e variantes por época, Inventário, Movimento, Interação |
 | 3 | Divisões e variantes por época | Core | MVP | Approved | `design/gdd/divisoes-e-variantes-por-epoca.md` | Estado do mundo, Inventário |
-| 4 | Inventário | Gameplay | MVP | Designed | `design/gdd/inventario.md` | Estado do mundo |
+| 4 | Inventário | Gameplay | MVP | Approved | `design/gdd/inventario.md` | Estado do mundo |
 | 5 | Movimento | Core | MVP | Not Started | - | Divisões e variantes por época, Inventário |
 | 6 | Interação | Core | MVP | Not Started | - | Movimento, Divisões e variantes por época, Inventário, Estado do mundo |
 | 7 | Feedback de consequências | Gameplay | MVP | Not Started | - | Estado do mundo, Viagem no tempo, Interação, Definições e acessibilidade |
@@ -63,12 +63,13 @@ etiqueta de papel por cima dela. A introdução ensina os comandos e a viagem no
 tempo nos primeiros minutos.
 
 A interface e os menus incluem o menu principal, a pausa com o ano da época, a
-caixa de texto, o inventário, o caderno e o ecrã das percentagens, e todos
-funcionam com o rato e com o teclado. No MVP ficam só a caixa de texto e o
-inventário. O ecrã do inventário ainda não tem desenho no guia de arte, por isso
-fica para o Figma. O diálogo trata das conversas com escolhas que dependem das
-flags. O caderno de pistas regista as pistas, mostra as ligações entre épocas e
-avisa num canto quando uma pista nova fica guardada. As definições e a
+caixa de texto, o caderno e o ecrã das percentagens, e todos funcionam com o
+rato e com o teclado. O ecrã do inventário é do próprio inventário, e a
+interface só define o estilo comum das folhas. No MVP ficam só a caixa de texto
+e esse estilo. O ecrã do inventário ainda não tem desenho no guia de arte, por
+isso fica para o Figma. O diálogo trata das conversas com escolhas que dependem
+das flags. O caderno de pistas regista as pistas, mostra as ligações entre
+épocas e avisa num canto quando uma pista nova fica guardada. As definições e a
 acessibilidade juntam o volume, a escala da janela, o texto maior e a opção para
 desligar o flash. Os reforços sem cor, como ícones, marcadores e contornos, não
 são uma definição e estão sempre ativos. Os finais tratam da última escolha e
@@ -178,8 +179,8 @@ com o que o MVP usa, e cada um é completado quando o sistema for implementado.
 | ---- | ---- |
 | Sistemas identificados | 19 |
 | GDD começados | 4 |
-| GDD revistos | 3 |
-| GDD aprovados | 3 |
+| GDD revistos | 4 |
+| GDD aprovados | 4 |
 | GDD do MVP | 4/9 |
 | GDD do vertical slice | 0/3 |
 
