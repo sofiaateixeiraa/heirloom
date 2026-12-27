@@ -29,8 +29,8 @@ A numeração segue a ordem em que vou escrever os GDD.
 | 4 | Inventário | Gameplay | MVP | Approved | `design/gdd/inventario.md` | Estado do mundo |
 | 5 | Movimento | Core | MVP | Approved | `design/gdd/movimento.md` | Divisões e variantes por época, Inventário |
 | 6 | Interação | Core | MVP | Approved | `design/gdd/interacao.md` | Movimento, Divisões e variantes por época, Inventário, Estado do mundo |
-| 7 | Feedback de consequências | Gameplay | MVP | Designed | `design/gdd/feedback-de-consequencias.md` | Estado do mundo, Viagem no tempo, Divisões e variantes por época, Movimento, Interação, Inventário, Definições e acessibilidade |
-| 8 | Interface e menus | UI | MVP | Not Started | - | Interação, Inventário, Movimento, Diálogo, Caderno de pistas, Finais, Gravação, Estatísticas de escolhas, Definições e acessibilidade |
+| 7 | Feedback de consequências | Gameplay | MVP | Approved | `design/gdd/feedback-de-consequencias.md` | Estado do mundo, Viagem no tempo, Divisões e variantes por época, Movimento, Interação, Inventário, Definições e acessibilidade |
+| 8 | Interface e menus | UI | MVP | Not Started | - | Interação, Inventário, Movimento, Diálogo, Caderno de pistas, Finais, Gravação, Estatísticas de escolhas, Definições e acessibilidade, Feedback de consequências |
 | 9 | Introdução | Meta | MVP | Not Started | - | Movimento, Interação, Viagem no tempo, Feedback de consequências |
 | 10 | Diálogo | Narrative | Vertical Slice | Not Started | - | Estado do mundo, Interação |
 | 11 | Caderno de pistas | Progression | Vertical Slice | Not Started | - | Interação, Diálogo, Estado do mundo |
@@ -179,8 +179,8 @@ com o que o MVP usa, e cada um é completado quando o sistema for implementado.
 | ---- | ---- |
 | Sistemas identificados | 19 |
 | GDD começados | 7 |
-| GDD revistos | 6 |
-| GDD aprovados | 6 |
+| GDD revistos | 7 |
+| GDD aprovados | 7 |
 | GDD do MVP | 7/9 |
 | GDD do vertical slice | 0/3 |
 

@@ -23,7 +23,7 @@ A viagem no tempo é o sistema que leva a Inês, através de uma fotografia, par
 2. Só levam ao passado as fotografias da caixa que a Amélia deixou com o nome da neta. No presente, a Inês apanha a fotografia e ela fica no inventário. Não se gasta nem se pode deitar fora.
 3. A viagem começa quando a Inês usa no inventário uma fotografia, estando no presente. Funciona em qualquer divisão e leva-a ao destino dessa fotografia.
 4. As viagens passam sempre pelo presente. No passado, só a fotografia que a levou a traz de volta. Outra fotografia não faz nada, e a Inês diz uma frase curta.
-5. A ida segue esta ordem: os comandos e o inventário ficam bloqueados, o ecrã desvanece para a cor do papel, a época muda, a visita à divisão do passado fica marcada, o marco "primeira viagem" é escrito, a divisão carrega, o ecrã volta a ver-se, os comandos regressam e o inventário é libertado. Ao chegar, o feedback de consequências mostra o ano, sem bloquear os comandos. Se a chegada for numa divisão que não é a da mudança do destino, a visita só se marca quando a Inês entra por uma porta na divisão dessa mudança.
+5. A ida segue esta ordem: os comandos e o inventário ficam bloqueados, o ecrã desvanece para a cor do papel, a época muda, a visita à divisão do passado fica marcada, o marco "primeira viagem" é escrito, a divisão carrega, o ecrã volta a ver-se, o aviso de chegada é emitido, os comandos regressam e o inventário é libertado. O aviso de partida é emitido quando a viagem começa, antes do fade. Ao chegar, o feedback de consequências mostra o ano, sem bloquear os comandos. Se a chegada for numa divisão que não é a da mudança do destino, a visita só se marca quando a Inês entra por uma porta na divisão dessa mudança.
 6. O regresso segue a mesma ordem, com o regresso ao presente do estado do mundo (que fixa o "manteve") e o marco "primeiro regresso". A Inês aparece na mesma divisão e no mesmo sítio onde estava no passado, porque a planta não muda.
 7. Se a mudança desse destino estiver ativa e ainda por decidir, o regresso pede confirmação antes. A frase não revela o que há para mudar. Enquanto a confirmação está aberta, o inventário fica bloqueado. Cancelar deixa a Inês no passado sem alterar nada.
 8. A Inês pode voltar ao mesmo destino as vezes que quiser. Encontra o que lá deixou.
@@ -49,7 +49,7 @@ A viagem no tempo é o sistema que leva a Inês, através de uma fotografia, par
 | Inventário | A fotografia usada | Pedido de bloqueio e de libertação |
 | Interação e interface (provisório) | Resposta à confirmação | Pedido de confirmação e de frase, e bloqueio de comandos |
 | Movimento | Onde a Inês está e se um sítio está livre | Pedido de bloqueio do andar e onde a colocar |
-| Feedback de consequências | Nada | Aviso de chegada, com época e divisão |
+| Feedback de consequências | Nada | Avisos de partida e de chegada, com época e divisão |
 | Introdução e áudio | Nada | Avisos de partida e de chegada |
 
 ## Fórmulas
@@ -95,7 +95,7 @@ A duração do ano que aparece ao chegar fica no GDD do feedback de consequênci
 
 | Dependem dela | Tipo | O que usam | GDD |
 | ---- | ---- | ---- | ---- |
-| Feedback de consequências | Dura | O aviso de chegada | `feedback-de-consequencias.md` |
+| Feedback de consequências | Dura | Os avisos de partida e de chegada | `feedback-de-consequencias.md` |
 | Introdução | Dura | Os avisos de partida e de chegada | Por escrever |
 | Áudio (Full Vision) | Suave | Os avisos de partida e de chegada | Por escrever |
 
@@ -130,7 +130,7 @@ Os GDD por escrever têm de dar à viagem o que está na primeira tabela e lista
 | Apanhar e usar a fotografia | `design/gdd/inventario.md` | Aviso de fotografia usada | Contrato |
 | Bloqueio do andar e posição da Inês | `design/gdd/movimento.md` | Bloquear, ler e definir a posição, e saber se um sítio está livre | Contrato |
 | Janela de confirmação e bloqueio de cliques | `design/gdd/interacao.md` | Resposta à confirmação | Contrato |
-| Ano, pausa e flash à chegada | `design/gdd/feedback-de-consequencias.md` | Aviso de chegada | Contrato |
+| Ano, pausa e flash à chegada | `design/gdd/feedback-de-consequencias.md` | Avisos de partida e de chegada | Contrato |
 
 ## Critérios de aceitação
 
@@ -146,7 +146,7 @@ Os GDD por escrever têm de dar à viagem o que está na primeira tabela e lista
 10. Dado uma viagem a decorrer, o menu de pausa ou uma confirmação aberta, quando a fotografia é usada, então não começa outra viagem. Teste: automático.
 11. Dado o fade a decorrer, quando se carrega em WASD, Esc ou no rato, então a Inês não se mexe e nada abre, nem o inventário com I ou Tab. No fim, os comandos voltam. Teste: integração.
 12. Dado um destino sem divisão nos dados, quando a fotografia é usada, então a viagem não começa, o estado não muda e fica um erro registado. Teste: automático.
-13. Dado um ouvinte registado, quando há uma ida ou um regresso, então recebe um aviso de partida e um de chegada, com a época e a divisão. Teste: automático.
+13. Dado um ouvinte registado, quando há uma ida ou um regresso, então recebe um aviso de partida e um de chegada, com a época e a divisão. O de chegada sai com o ecrã já visível e antes de os comandos regressarem. Teste: automático.
 14. Dado os dois fades a 0,4 s e um carregamento de 0,1 s, quando se viaja, então os comandos ficam bloqueados 0,9 s, com margem de 0,05 s. Teste: automático.
 15. Dado um fade de 0 ou de 5 s no ficheiro de dados, quando o jogo o carrega, então usa 0,2 ou 1,0 s e regista um aviso. Teste: automático.
 16. Dado uma viagem, quando o ecrã está coberto, então mostra a cor do papel e não preto. Teste: captura de ecrã em `production/qa/evidence/`.
