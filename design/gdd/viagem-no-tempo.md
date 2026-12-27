@@ -47,7 +47,7 @@ A viagem no tempo é o sistema que leva a Inês, através de uma fotografia, par
 | Estado do mundo | Época, marcos, valor da mudança do destino e se ela está ativa | Época, visita, marcos e o pedido de regresso |
 | Divisões e variantes por época | Aviso de divisão pronta e ponto de chegada | Divisão e época a carregar |
 | Inventário | A fotografia usada | Pedido de bloqueio e de libertação |
-| Interação e interface (provisório) | Resposta à confirmação | Pedido de confirmação e bloqueio de comandos |
+| Interação e interface (provisório) | Resposta à confirmação | Pedido de confirmação e de frase, e bloqueio de comandos |
 | Movimento | Onde a Inês está e se um sítio está livre | Pedido de bloqueio do andar e onde a colocar |
 | Feedback de consequências | Nada | Aviso de chegada, com época e divisão |
 | Introdução e áudio | Nada | Avisos de partida e de chegada |
@@ -92,7 +92,7 @@ A duração do ano que aparece ao chegar fica no GDD do feedback de consequênci
 | Estado do mundo | Dura | Guardar época, visitas e marcos, ler o valor da mudança, saber se está ativa e fazer o regresso ao presente | `estado-do-mundo.md` |
 | Divisões e variantes por época | Dura | Carregar uma divisão numa época, avisar quando está pronta e dar o ponto de chegada | `divisoes-e-variantes-por-epoca.md` |
 | Inventário | Dura | Guardar a fotografia, avisar quando é usada e aceitar o bloqueio | `inventario.md` |
-| Interação | Dura | Apanhar a fotografia, mostrar a confirmação e bloquear os cliques | Por escrever |
+| Interação | Dura | Apanhar a fotografia, mostrar a confirmação e a frase da Inês, e bloquear os cliques | `interacao.md` |
 | Movimento | Dura | Bloquear o andar, dizer onde a Inês está e se um sítio está livre, e colocá-la num ponto | `movimento.md` |
 
 | Dependem dela | Tipo | O que usam | GDD |
@@ -131,7 +131,7 @@ Os GDD por escrever têm de dar à viagem o que está na primeira tabela e lista
 | Carregar a divisão e ponto de chegada | `design/gdd/divisoes-e-variantes-por-epoca.md` | Aviso de divisão pronta | Dados |
 | Apanhar e usar a fotografia | `design/gdd/inventario.md` | Aviso de fotografia usada | Contrato |
 | Bloqueio do andar e posição da Inês | `design/gdd/movimento.md` | Bloquear, ler e definir a posição, e saber se um sítio está livre | Contrato |
-| Janela de confirmação e bloqueio de cliques | `design/gdd/interacao.md` (por escrever) | Resposta à confirmação | Contrato |
+| Janela de confirmação e bloqueio de cliques | `design/gdd/interacao.md` | Resposta à confirmação | Contrato |
 | Ano, pausa e flash à chegada | `design/gdd/feedback-de-consequencias.md` (por escrever) | Aviso de chegada | Contrato |
 
 ## Critérios de aceitação

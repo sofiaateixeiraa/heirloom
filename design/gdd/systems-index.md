@@ -28,7 +28,7 @@ A numeração segue a ordem em que vou escrever os GDD.
 | 3 | Divisões e variantes por época | Core | MVP | Approved | `design/gdd/divisoes-e-variantes-por-epoca.md` | Estado do mundo, Inventário |
 | 4 | Inventário | Gameplay | MVP | Approved | `design/gdd/inventario.md` | Estado do mundo |
 | 5 | Movimento | Core | MVP | Approved | `design/gdd/movimento.md` | Divisões e variantes por época, Inventário |
-| 6 | Interação | Core | MVP | Not Started | - | Movimento, Divisões e variantes por época, Inventário, Estado do mundo |
+| 6 | Interação | Core | MVP | Designed | `design/gdd/interacao.md` | Movimento, Divisões e variantes por época, Inventário, Estado do mundo |
 | 7 | Feedback de consequências | Gameplay | MVP | Not Started | - | Estado do mundo, Viagem no tempo, Interação, Definições e acessibilidade |
 | 8 | Interface e menus | UI | MVP | Not Started | - | Interação, Inventário, Movimento, Diálogo, Caderno de pistas, Finais, Gravação, Estatísticas de escolhas, Definições e acessibilidade |
 | 9 | Introdução | Meta | MVP | Not Started | - | Movimento, Interação, Viagem no tempo, Feedback de consequências |
@@ -56,11 +56,11 @@ A viagem no tempo leva a protagonista, através de uma fotografia, para uma
 divisão noutra época, com um fade pela cor do papel. A interação serve para
 examinar, apanhar e usar objetos com o rato. O cursor muda conforme a ação, com
 uma lupa para examinar e uma mão para apanhar e usar, e o contorno amarelo
-mostra o que está ao alcance. O feedback de consequências ajuda o jogador a
-reparar no que mudou: o ano que aparece ao chegar, o flash, a pausa no primeiro
-regresso ao presente e a frase de dúvida da protagonista, que aparece numa
-etiqueta de papel por cima dela. A introdução ensina os comandos e a viagem no
-tempo nos primeiros minutos.
+mostra o que está ao alcance. É a interação que mostra as frases da
+protagonista, incluindo a de dúvida, numa etiqueta de papel por cima dela. O
+feedback de consequências ajuda o jogador a reparar no que mudou: o ano que
+aparece ao chegar, o flash e a pausa no primeiro regresso ao presente. A
+introdução ensina os comandos e a viagem no tempo nos primeiros minutos.
 
 A interface e os menus incluem o menu principal, a pausa com o ano da época, a
 caixa de texto, o caderno e o ecrã das percentagens, e todos funcionam com o
@@ -178,10 +178,10 @@ com o que o MVP usa, e cada um é completado quando o sistema for implementado.
 | | Total |
 | ---- | ---- |
 | Sistemas identificados | 19 |
-| GDD começados | 5 |
+| GDD começados | 6 |
 | GDD revistos | 5 |
 | GDD aprovados | 5 |
-| GDD do MVP | 5/9 |
+| GDD do MVP | 6/9 |
 | GDD do vertical slice | 0/3 |
 
 ## Próximos passos

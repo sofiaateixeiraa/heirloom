@@ -75,7 +75,7 @@ Quando a Inês volta a uma divisão do passado, cada um destes objetos aparece n
 | ---- | ---- | ---- |
 | Viagem no tempo | Época, marcos, o valor da mudança do destino e se ela está ativa | Época, marcos e visitas. Chama o regresso ao presente |
 | Divisões e variantes por época | Época e versão de cada objeto | Nada |
-| Interação | Se um objeto está alterado, de que mudança depende e o valor dela | Mudou |
+| Interação | Se um objeto está alterado, de que mudança depende, o valor dela e se está ativa | Mudou |
 | Feedback de consequências | Marcos, época e se um objeto está alterado | Nada |
 | Inventário | O aviso de partida nova | Nada |
 | Diálogo, caderno de pistas e finais | Valor de cada mudança | Nada |
@@ -114,7 +114,7 @@ Dependem dele, os 12 sistemas do índice:
 | ---- | ---- | ---- | ---- |
 | Viagem no tempo | MVP | Dura | Escreve a época, os marcos e as visitas, e chama o regresso ao presente. Lê a época, os marcos, o valor da mudança do destino e se ela está ativa |
 | Divisões e variantes por época | MVP | Dura | Lê a época e a versão de cada objeto |
-| Interação | MVP | Dura | Escreve o mudou. Lê se um objeto está alterado, de que mudança depende e o valor dela |
+| Interação | MVP | Dura | Escreve o mudou. Lê se um objeto está alterado, de que mudança depende, o valor dela e se está ativa |
 | Feedback de consequências | MVP | Dura | Lê os marcos, a época e se um objeto está alterado |
 | Inventário | MVP | Dura | O aviso de partida nova, para ficar vazio |
 | Diálogo | Vertical Slice | Dura | Lê o valor de cada mudança para escolher as falas |

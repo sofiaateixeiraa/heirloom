@@ -50,7 +50,7 @@ O movimento é o sistema que deixa o jogador andar com a Inês pela casa, com as
 | Divisões e variantes por época | Colisões, portas, pontos de chegada, se o destino existe e aviso de divisão pronta | Pergunta sobre o destino e pedido de carregamento |
 | Viagem no tempo | Bloqueio, libertação e onde a colocar | Onde ela está e se o sítio está livre |
 | Inventário | Aviso de aberto ou fechado | Nada |
-| Interação (provisório) | Nada | Posição e direção da Inês |
+| Interação | Pedido de bloqueio do andar e de libertação | Posição da Inês |
 | Interface e menus (provisório) | Bloqueio no diálogo, na pausa e nas confirmações | Nada |
 | Introdução (provisório) | Nada | Aviso de que começou a andar |
 
@@ -97,7 +97,7 @@ A área dos pés tem 16x8 px, para caber com folga nos caminhos de 32 px.
 | Dependem dele | Tipo | O que usam | GDD |
 | ---- | ---- | ---- | ---- |
 | Viagem no tempo | Dura | Bloquear o andar, saber onde ela está, se um sítio está livre e colocá-la num ponto | `viagem-no-tempo.md` |
-| Interação | Dura | Posição e direção da Inês | Por escrever |
+| Interação | Dura | Posição da Inês e bloqueio do andar | `interacao.md` |
 | Interface e menus | Dura | O bloqueio no diálogo, na pausa e nas confirmações | Por escrever |
 | Introdução | Dura | O aviso de que começou a andar | Por escrever |
 
@@ -120,7 +120,7 @@ A área dos pés tem 16x8 px, para caber com folga nos caminhos de 32 px.
 | Bloqueio e posição na viagem | `design/gdd/viagem-no-tempo.md` | Regras 5, 6 e 7 | Contrato |
 | Inventário aberto | `design/gdd/inventario.md` | Regras 6 e 7 | Contrato |
 | Bloqueio no diálogo, pausa e confirmações | `design/gdd/interface-e-menus.md` (por escrever) | Pedido de bloqueio | Contrato |
-| Posição e direção | `design/gdd/interacao.md` (por escrever) | Alcance dos objetos | Dados |
+| Posição | `design/gdd/interacao.md` | Alcance dos objetos | Dados |
 | Silhueta e resolução | `design/art/art-bible.md` | Secções 3 e 8 | Dados |
 
 ## Critérios de aceitação

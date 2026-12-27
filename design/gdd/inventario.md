@@ -24,7 +24,7 @@ O inventário é o sistema que guarda o que a Inês apanha na casa, sobretudo as
 3. Um objeto entra quando a interação pede para o apanhar. Entra na lista uma vez, deixa de estar à vista na divisão e não volta a aparecer nessa partida.
 4. Não há limite de objetos. Os objetos não se combinam, não se gastam nem se deitam fora.
 5. A tecla I ou Tab abre o inventário, numa folha de papel por cima do jogo, e volta a fechá-lo. Esc também o fecha. As teclas, a folha e a seleção são deste sistema, e as teclas são tratadas antes da navegação de foco do Godot, que também usa o Tab.
-6. Com o inventário aberto, a Inês não anda e os cliques não chegam à casa. A viagem no tempo pede o bloqueio do inventário durante uma viagem e enquanto a confirmação do regresso está aberta. O sistema de interface e menus pede-o durante um diálogo, o menu de pausa e as outras janelas de confirmação. Cada bloqueio tem o nome de quem o pede, conta uma só vez por nome e só quem o pediu o liberta. O inventário só abre quando ninguém o está a bloquear.
+6. Com o inventário aberto, a Inês não anda e os cliques não chegam à casa. A viagem no tempo pede o bloqueio do inventário durante uma viagem e enquanto a confirmação do regresso está aberta. A interação pede-o enquanto a confirmação de uma mudança está aberta. O sistema de interface e menus pede-o durante um diálogo, o menu de pausa e as restantes janelas de confirmação. Cada bloqueio tem o nome de quem o pede, conta uma só vez por nome e só quem o pediu o liberta. O inventário só abre quando ninguém o está a bloquear.
 7. Um objeto usa-se com um clique, ou escolhendo-o com as setas e carregando no Enter. O inventário fecha primeiro e só depois avisa qual foi o objeto usado. Conta como aberto até a folha acabar de fechar, e durante o fecho fica com os cliques e as teclas, para não chegarem à casa nem à pausa. Se durante o fecho chegar um bloqueio ou começar uma partida nova, não há aviso de uso. Quem decide o que acontece é o sistema que recebe o aviso. Passar o rato por cima de um objeto seleciona-o sem o usar. Enquanto a folha abre, I, Tab e Esc fecham-na, e os cliques e o Enter nos objetos são ignorados. Ao abrir, fica selecionado o primeiro objeto, e, se a lista não couber na folha, desliza para mostrar o selecionado.
 8. O inventário é o mesmo no presente e no passado. No passado, usar outra fotografia que não a da viagem segue a regra 4 do GDD da viagem no tempo.
 9. Numa partida nova, o inventário fica vazio ao receber o aviso, mas os bloqueios mantêm-se até quem os pediu os libertar. A sala só começa a carregar no frame seguinte, já com o inventário vazio.
@@ -41,7 +41,7 @@ O inventário é o sistema que guarda o que a Inês apanha na casa, sobretudo as
 | Sistema | O inventário recebe | O inventário dá |
 | ---- | ---- | ---- |
 | Estado do mundo | Aviso de partida nova | Nada |
-| Interação (provisório) | Pedido para apanhar um objeto | Se o objeto já foi apanhado |
+| Interação | Pedido para apanhar um objeto, pedido de bloqueio e de libertação | Se o objeto já foi apanhado e aviso de inventário aberto ou fechado |
 | Divisões e variantes por época | Nada | Que objetos foram apanhados e aviso quando um é apanhado |
 | Viagem no tempo | Pedido de bloqueio e de libertação | Aviso do objeto usado |
 | Movimento | Nada | Aviso de inventário aberto ou fechado |
@@ -74,7 +74,7 @@ O inventário é o sistema que guarda o que a Inês apanha na casa, sobretudo as
 | ---- | ---- | ---- | ---- |
 | Viagem no tempo | Dura | O aviso do objeto usado e o bloqueio | `viagem-no-tempo.md` |
 | Divisões e variantes por época | Suave | Os objetos apanhados e o aviso quando um é apanhado | `divisoes-e-variantes-por-epoca.md` |
-| Interação | Dura | Pedir para apanhar e saber se um objeto já foi apanhado | Por escrever |
+| Interação | Dura | Pedir para apanhar, saber se um objeto já foi apanhado, saber se o inventário está aberto e bloqueá-lo | `interacao.md` |
 | Movimento | Suave | O aviso de inventário aberto ou fechado, para bloquear o andar | `movimento.md` |
 | Interface e menus | Dura | O bloqueio durante o diálogo, a pausa e as confirmações | Por escrever |
 | Gravação (Alpha) | Dura | Copiar e restaurar a lista | Por escrever |
@@ -106,7 +106,7 @@ O inventário é o sistema que guarda o que a Inês apanha na casa, sobretudo as
 | Objetos apanhados | `design/gdd/divisoes-e-variantes-por-epoca.md` | Regras 5 e 10 | Dados |
 | Uso da fotografia e bloqueio | `design/gdd/viagem-no-tempo.md` | Regras 3, 4, 5 e 7 | Contrato |
 | Bloqueio e estilo das folhas | `design/gdd/interface-e-menus.md` (por escrever) | Pedido de bloqueio | Contrato |
-| Apanhar um objeto | `design/gdd/interacao.md` (por escrever) | Pedido de apanhar | Contrato |
+| Apanhar um objeto | `design/gdd/interacao.md` | Pedido de apanhar | Contrato |
 | Bloqueio do andar | `design/gdd/movimento.md` | Aviso de aberto ou fechado | Contrato |
 | Folha, ícones e animação | `design/art/art-bible.md` | Secção 7 | Dados |
 
@@ -139,7 +139,7 @@ O inventário é o sistema que guarda o que a Inês apanha na casa, sobretudo as
 | Questão | Onde se decide | Quando |
 | ---- | ---- | ---- |
 | Como é que o jogador fica a saber da tecla I? | GDD da introdução | Na sua escrita |
-| Um objeto apanhado no passado desaparece só dessa época ou de todas? | GDD da interação | Na sua escrita |
+| Um objeto apanhado no passado desaparece só dessa época ou de todas? | Decidido no GDD da interação: de todas | Decidido a 2026-12-27 |
 | É preciso um aviso quando um objeto é apanhado? | Teste com jogadores | No teste do MVP |
-| Que outros objetos se apanham nos capítulos seguintes? | GDD da interação | Na sua escrita |
+| Que outros objetos se apanham nos capítulos seguintes? | Planeamento dos capítulos | No vertical slice |
 | Como é o desenho da folha do inventário? | Figma | Antes de implementar a interface |

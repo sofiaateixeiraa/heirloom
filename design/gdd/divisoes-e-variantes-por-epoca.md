@@ -48,7 +48,7 @@ As divisões e variantes por época são o sistema que põe no ecrã a divisão 
 | Estado do mundo | Época, versão de cada objeto e avisos de mudança | Nada |
 | Viagem no tempo | Divisão e época a carregar | Se pode carregar, aviso de divisão pronta e posição dos pontos de chegada |
 | Movimento | Pergunta se o destino de uma porta existe e pedido de carregamento quando a Inês a passa | Colisões, posições, o destino de cada porta, se ele existe e aviso de divisão pronta |
-| Interação (provisório) | Nada | Objetos que se podem examinar e onde estão |
+| Interação | Nada | Lugar e tamanho dos objetos, época e aviso de divisão pronta |
 | Inventário | Que objetos já foram apanhados e aviso quando um é apanhado | Nada |
 | Gravação (Alpha) | Divisão a carregar | Divisão atual |
 
@@ -78,7 +78,7 @@ As divisões e variantes por época são o sistema que põe no ecrã a divisão 
 | ---- | ---- | ---- | ---- |
 | Viagem no tempo | Dura | Carregar uma divisão numa época, aviso de divisão pronta e ponto de chegada | `viagem-no-tempo.md` |
 | Movimento | Dura | Colisões, posições, destino das portas, pedido de carregamento ao passar uma porta e aviso de divisão pronta | `movimento.md` |
-| Interação | Dura | Objetos que se podem examinar e onde estão | Por escrever |
+| Interação | Dura | Lugar e tamanho dos objetos, época e aviso de divisão pronta | `interacao.md` |
 | Gravação (Alpha) | Dura | Divisão atual | Por escrever |
 
 ## Imagem e som
@@ -94,7 +94,7 @@ As divisões e variantes por época são o sistema que põe no ecrã a divisão 
 | Época, versão dos objetos e avisos de mudança | `design/gdd/estado-do-mundo.md` | Regras 7, 8 e 9 | Regra de estado |
 | Carregar a divisão, ponto de chegada e visita | `design/gdd/viagem-no-tempo.md` | Regras 5 e 6 | Contrato |
 | Colisões, portas e posições | `design/gdd/movimento.md` | Passagem pelas portas | Contrato |
-| Objetos que se podem examinar | `design/gdd/interacao.md` (por escrever) | Lugar de cada objeto | Dados |
+| Lugar e tamanho dos objetos | `design/gdd/interacao.md` | Regras 1 e 2 | Dados |
 | Objetos já apanhados | `design/gdd/inventario.md` | A fotografia deixa de aparecer | Dados |
 | Transformações por época | `design/art/art-bible.md` | Secção 8 | Dados |
 
