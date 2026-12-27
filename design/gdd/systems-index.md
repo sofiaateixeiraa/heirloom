@@ -25,7 +25,7 @@ A numeração segue a ordem em que vou escrever os GDD.
 | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
 | 1 | Estado do mundo | Core | MVP | Approved | `design/gdd/estado-do-mundo.md` | - |
 | 2 | Viagem no tempo | Gameplay | MVP | Approved | `design/gdd/viagem-no-tempo.md` | Estado do mundo, Divisões e variantes por época, Inventário, Movimento, Interação |
-| 3 | Divisões e variantes por época | Core | MVP | Designed | `design/gdd/divisoes-e-variantes-por-epoca.md` | Estado do mundo, Inventário |
+| 3 | Divisões e variantes por época | Core | MVP | Approved | `design/gdd/divisoes-e-variantes-por-epoca.md` | Estado do mundo, Inventário |
 | 4 | Inventário | Gameplay | MVP | Not Started | - | Estado do mundo |
 | 5 | Movimento | Core | MVP | Not Started | - | Divisões e variantes por época |
 | 6 | Interação | Core | MVP | Not Started | - | Movimento, Divisões e variantes por época, Inventário, Estado do mundo |
@@ -178,8 +178,8 @@ com o que o MVP usa, e cada um é completado quando o sistema for implementado.
 | ---- | ---- |
 | Sistemas identificados | 19 |
 | GDD começados | 3 |
-| GDD revistos | 2 |
-| GDD aprovados | 2 |
+| GDD revistos | 3 |
+| GDD aprovados | 3 |
 | GDD do MVP | 3/9 |
 | GDD do vertical slice | 0/3 |
 
