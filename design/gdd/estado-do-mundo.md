@@ -25,7 +25,7 @@ O jogador nunca o usa diretamente, só vê o efeito na casa. Sem ele, cada divis
 2. A época tem três valores possíveis: presente, 1994 e 1962. Só a viagem no tempo a altera. No MVP só existem o presente e 1962.
 3. As mudanças principais são quatro e levam o número da escolha correspondente na base de dados: 1 a jarra, 2 a carta, 3 o telefone e 4 a fotografia. Cada uma tem três valores: por decidir, mudou ou manteve. Mudou corresponde à opção 1 do catálogo e manteve à opção 2. As mudanças ativas são uma lista no ficheiro de dados. No MVP a lista só tem a 1, e as outras ficam por decidir. Os testes podem ativar as quatro. O estado do mundo responde se uma mudança está ativa.
 4. Uma mudança fixa-se uma só vez e nunca se desfaz nessa partida. Mudou fixa-se no momento em que a Inês faz a mudança. Cada viagem tem um destino, com a sua mudança. Quando a Inês entra na divisão do passado onde essa mudança se faz, a viagem no tempo marca a visita. As outras divisões não contam. Manteve fixa-se no regresso ao presente. O estado do mundo tem uma operação de regresso ao presente, que a viagem no tempo chama sempre que a Inês volta: muda a época para presente e fixa como manteve as mudanças ativas, visitadas e ainda por decidir. Não há outra forma de fixar o manteve. Qualquer pedido para alterar uma mudança já fixa é recusado e não altera nada.
-5. Os marcos de progresso são acontecimentos que não são escolhas. Cada um tem dois valores, não atingido e atingido, e nunca volta atrás. No MVP são dois: primeira viagem e primeiro regresso. O primeiro regresso serve para o feedback fazer a pausa e mostrar o ano só na primeira vez.
+5. Os marcos de progresso são acontecimentos que não são escolhas. Cada um tem dois valores, não atingido e atingido, e nunca volta atrás. No MVP são dois: primeira viagem e primeiro regresso. Servem a sistemas que precisam de saber se a Inês já viajou, como a introdução.
 6. A tabela de consequências é um ficheiro de dados e não código. Cada linha diz que objeto muda, em que época e divisão e de que mudança depende. A versão é sempre uma de duas, original ou alterada, e as tabelas abaixo descrevem o aspeto de cada uma. Um objeto pode ter linhas em várias épocas, mas todas dependem da mesma mudança. Cada objeto depende de uma só mudança, e é isto que garante que as 16 combinações dão sempre um presente possível. A versão alterada só aparece com o valor mudou. Com por decidir ou manteve a versão é a original.
 7. As divisões não leem as flags para escolher versões, perguntam ao estado do mundo qual a versão de um objeto numa época. A resposta é só original ou alterada, e é cada divisão que escolhe o desenho da sua época. O estado responde também se um objeto está alterado numa época, para a interação poder mostrar a frase de dúvida da Inês, de que mudança o objeto depende e que valor essa mudança tem. Assim a interação sabe que uma mudança está fixa, mesmo quando é manteve e o objeto continua na versão original.
 8. Sempre que a época, uma mudança, uma visita ou um marco muda, o estado do mundo avisa quem estiver interessado, com um aviso por cada valor alterado. A exceção é a partida nova, que dá um só aviso de reinício, e quem o recebe volta a ler tudo.
@@ -76,7 +76,7 @@ Quando a Inês volta a uma divisão do passado, cada um destes objetos aparece n
 | Viagem no tempo | Época, marcos, o valor da mudança do destino e se ela está ativa | Época, marcos e visitas. Chama o regresso ao presente |
 | Divisões e variantes por época | Época e versão de cada objeto | Nada |
 | Interação | Se um objeto está alterado, de que mudança depende, o valor dela e se está ativa | Mudou |
-| Feedback de consequências | Marcos, época e se um objeto está alterado | Nada |
+| Feedback de consequências | Valor de cada mudança, avisos de mudança e de partida nova, e a tabela de consequências | Nada |
 | Inventário | O aviso de partida nova | Nada |
 | Diálogo, caderno de pistas e finais | Valor de cada mudança | Nada |
 | Gravação (Alpha) | Cópia completa do estado | Restaura a cópia |
@@ -115,7 +115,7 @@ Dependem dele, os 12 sistemas do índice:
 | Viagem no tempo | MVP | Dura | Escreve a época, os marcos e as visitas, e chama o regresso ao presente. Lê a época, os marcos, o valor da mudança do destino e se ela está ativa |
 | Divisões e variantes por época | MVP | Dura | Lê a época e a versão de cada objeto |
 | Interação | MVP | Dura | Escreve o mudou. Lê se um objeto está alterado, de que mudança depende, o valor dela e se está ativa |
-| Feedback de consequências | MVP | Dura | Lê os marcos, a época e se um objeto está alterado |
+| Feedback de consequências | MVP | Dura | Lê o valor de cada mudança, os avisos e a tabela de consequências |
 | Inventário | MVP | Dura | O aviso de partida nova, para ficar vazio |
 | Diálogo | Vertical Slice | Dura | Lê o valor de cada mudança para escolher as falas |
 | Caderno de pistas | Vertical Slice | Suave | Lê as mudanças para ligar as pistas. Funciona sem elas, com menos ligações |
@@ -134,14 +134,14 @@ Cada um dos 12 GDD tem de listar o estado do mundo como dependência quando for 
 
 ## Referências cruzadas
 
-Os GDD alvo ainda não existem. Ficam declarados já, para os verificar quando forem escritos.
+Alguns GDD alvo ainda não existem. Ficam declarados já, para os verificar quando forem escritos.
 
 | Este documento refere | GDD alvo | Elemento específico | Natureza |
 | ---- | ---- | ---- | ---- |
 | Quem escreve a época e chama o regresso | `design/gdd/viagem-no-tempo.md` | Viagens permitidas entre épocas e o regresso ao presente | Regra de estado |
 | Onde estão os objetos marcados "A definir" | `design/gdd/divisoes-e-variantes-por-epoca.md` | Divisão de cada objeto da tabela de consequências | Dados |
 | Janela de confirmação antes de uma mudança | `design/gdd/interacao.md` | Pedir confirmação e só então escrever o mudou | Regra de estado |
-| A pausa e o ano no primeiro regresso | `design/gdd/feedback-de-consequencias.md` | Consulta do marco primeiro regresso | Dados |
+| A pausa e o flash das consequências | `design/gdd/feedback-de-consequencias.md` | Valor de cada mudança e tabela de consequências | Dados |
 | A escolha final (a 5 do catálogo) | `design/gdd/finais.md` | Quem a guarda e como se lê | Dados |
 | Formato JSON das mudanças | `design/gdd/api.md` | Corpo do pedido a partir do número e do valor | Contrato |
 
@@ -166,7 +166,7 @@ O sistema não tem fórmulas, por isso os critérios vêm do desenho detalhado e
 15. Dado um ouvinte registado, quando a época, uma mudança, uma visita ou um marco muda, então o ouvinte recebe um aviso por cada alteração. Quando o pedido é recusado, não recebe nenhum. Teste: automático.
 16. Dado um estado com a mudança 1 mudou, época 1962 e o primeiro regresso atingido, quando começa uma partida nova, então o estado volta ao do critério 1 e os ouvintes recebem um só aviso, o de reinício. Teste: automático.
 17. Dado a mudança 1 mudou e a Inês de regresso à sala de 1962, quando a divisão carrega, então a jarra aparece tirada da ponta da mesa e a mudança não se deixa repetir. Teste: integração, com captura de ecrã guardada em `production/qa/evidence/`. Só se corre quando existirem as divisões e a interação.
-18. Dado o primeiro regresso por atingir, quando o feedback pergunta se já aconteceu, então a resposta é não antes do regresso e sim depois. Teste: integração.
+18. Dado o primeiro regresso por atingir, quando um sistema pergunta se já aconteceu, então a resposta é não antes do regresso e sim depois. Teste: integração.
 19. Alpha. Dado uma cópia guardada com uma mudança de valor 3, quando se restaura, então a restauração falha e o estado atual não muda. Teste: automático, quando a gravação existir.
 20. Dado a mudança 1 mudou, quando se pede a versão da jarra em 1994, então devolve alterada (inteira). Dado a mudança 3 mudou, quando se pede a versão do telefone em 1962, então devolve a original, sem erro. Teste: automático.
 21. Dado a mudança 1 manteve, quando a interação pergunta pela mudança da jarra, então recebe o número 1 e o valor manteve, e a jarra não está alterada. Teste: automático.

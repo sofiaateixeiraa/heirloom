@@ -51,6 +51,7 @@ O movimento é o sistema que deixa o jogador andar com a Inês pela casa, com as
 | Viagem no tempo | Bloqueio, libertação e onde a colocar | Onde ela está e se o sítio está livre |
 | Inventário | Aviso de aberto ou fechado | Nada |
 | Interação | Pedido de bloqueio do andar e de libertação | Posição da Inês |
+| Feedback de consequências | Pedido de bloqueio do andar e de libertação | Nada |
 | Interface e menus (provisório) | Bloqueio no diálogo, na pausa e nas confirmações | Nada |
 | Introdução (provisório) | Nada | Aviso de que começou a andar |
 
@@ -98,6 +99,7 @@ A área dos pés tem 16x8 px, para caber com folga nos caminhos de 32 px.
 | ---- | ---- | ---- | ---- |
 | Viagem no tempo | Dura | Bloquear o andar, saber onde ela está, se um sítio está livre e colocá-la num ponto | `viagem-no-tempo.md` |
 | Interação | Dura | Posição da Inês e bloqueio do andar | `interacao.md` |
+| Feedback de consequências | Dura | Bloquear e libertar o andar | `feedback-de-consequencias.md` |
 | Interface e menus | Dura | O bloqueio no diálogo, na pausa e nas confirmações | Por escrever |
 | Introdução | Dura | O aviso de que começou a andar | Por escrever |
 

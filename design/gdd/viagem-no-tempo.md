@@ -52,8 +52,6 @@ A viagem no tempo é o sistema que leva a Inês, através de uma fotografia, par
 | Feedback de consequências | Nada | Aviso de chegada, com época e divisão |
 | Introdução e áudio | Nada | Avisos de partida e de chegada |
 
-O feedback sabe que é o primeiro regresso pelo aviso de que o marco mudou, porque quando a Inês chega o marco já está escrito.
-
 ## Fórmulas
 
 A única conta deste sistema é o tempo sem comandos em cada viagem:
@@ -97,7 +95,7 @@ A duração do ano que aparece ao chegar fica no GDD do feedback de consequênci
 
 | Dependem dela | Tipo | O que usam | GDD |
 | ---- | ---- | ---- | ---- |
-| Feedback de consequências | Dura | O aviso de chegada | Por escrever |
+| Feedback de consequências | Dura | O aviso de chegada | `feedback-de-consequencias.md` |
 | Introdução | Dura | Os avisos de partida e de chegada | Por escrever |
 | Áudio (Full Vision) | Suave | Os avisos de partida e de chegada | Por escrever |
 
@@ -132,7 +130,7 @@ Os GDD por escrever têm de dar à viagem o que está na primeira tabela e lista
 | Apanhar e usar a fotografia | `design/gdd/inventario.md` | Aviso de fotografia usada | Contrato |
 | Bloqueio do andar e posição da Inês | `design/gdd/movimento.md` | Bloquear, ler e definir a posição, e saber se um sítio está livre | Contrato |
 | Janela de confirmação e bloqueio de cliques | `design/gdd/interacao.md` | Resposta à confirmação | Contrato |
-| Ano, pausa e flash à chegada | `design/gdd/feedback-de-consequencias.md` (por escrever) | Aviso de chegada | Contrato |
+| Ano, pausa e flash à chegada | `design/gdd/feedback-de-consequencias.md` | Aviso de chegada | Contrato |
 
 ## Critérios de aceitação
 

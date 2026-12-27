@@ -2,7 +2,7 @@
 
 > **Estado**: Rascunho\
 > **Criado**: 2026-12-14\
-> **Atualizado**: 2026-12-14\
+> **Atualizado**: 2026-12-27\
 > **Conceito**: `design/gdd/game-concept.md`
 
 ## 1. Identidade visual
@@ -63,7 +63,7 @@ do pack Graduation Cat, para a casa continuar a parecer a mesma.
 | Explorar 1962 | Aconchego, distância, lembrança | Fim de tarde, luz âmbar e suave | Baixo | Lento |
 | Explorar 1994 | Vida, casa cheia, calor abafado | Sol de verão forte | Alto | Médio |
 | Viagem no tempo | Suspensão, entrar numa fotografia | Fade de 0,4 s pela cor do papel | Nenhum | Instantâneo |
-| Primeiro regresso e consequência | Estranheza, dúvida | A do presente, com um flash curto | Médio-baixo | Pausa |
+| Primeira consequência | Estranheza, dúvida | A do presente, com um flash curto | Médio-baixo | Pausa |
 | Revelação e finais | Peso, aceitação | A do presente, sem efeitos novos | Médio | Muito lento |
 | Menus, caderno e estatísticas | Intimidade, arrumação, leitura | Papel claro, fora do tempo | Alto no texto | Parado |
 
@@ -81,11 +81,12 @@ momento em que a casa parece mais viva. Assim, quando se volta ao presente, nota
 O fade de 0,4 s passa pela cor do papel das fotografias em vez de passar por
 preto. O preto parece um corte, e a cor do papel dá a ideia de entrar na fotografia.
 
-No primeiro regresso ao presente, a cena fica parada enquanto a protagonista
-olha para a divisão, sem nenhum efeito, para o jogador ter tempo de comparar.
-Quando uma consequência aparece, há um único flash curto e com pouca opacidade,
-na cor da época que a causou. Um flash único protege jogadores sensíveis a luz
-intermitente, e mesmo assim há uma opção nas definições para o desligar.
+Na primeira vez que o presente aparece mudado, a cena fica parada enquanto a
+protagonista olha para a divisão, sem nenhum efeito, para o jogador ter tempo de
+comparar. Quando uma consequência aparece, há um único flash curto e com pouca
+opacidade, na cor da época que a causou. Um flash único protege jogadores
+sensíveis a luz intermitente, e mesmo assim há uma opção nas definições para o
+desligar.
 
 ### Revelação, finais e ecrãs de leitura
 

@@ -29,7 +29,7 @@ A numeração segue a ordem em que vou escrever os GDD.
 | 4 | Inventário | Gameplay | MVP | Approved | `design/gdd/inventario.md` | Estado do mundo |
 | 5 | Movimento | Core | MVP | Approved | `design/gdd/movimento.md` | Divisões e variantes por época, Inventário |
 | 6 | Interação | Core | MVP | Approved | `design/gdd/interacao.md` | Movimento, Divisões e variantes por época, Inventário, Estado do mundo |
-| 7 | Feedback de consequências | Gameplay | MVP | Not Started | - | Estado do mundo, Viagem no tempo, Interação, Definições e acessibilidade |
+| 7 | Feedback de consequências | Gameplay | MVP | Designed | `design/gdd/feedback-de-consequencias.md` | Estado do mundo, Viagem no tempo, Divisões e variantes por época, Movimento, Interação, Inventário, Definições e acessibilidade |
 | 8 | Interface e menus | UI | MVP | Not Started | - | Interação, Inventário, Movimento, Diálogo, Caderno de pistas, Finais, Gravação, Estatísticas de escolhas, Definições e acessibilidade |
 | 9 | Introdução | Meta | MVP | Not Started | - | Movimento, Interação, Viagem no tempo, Feedback de consequências |
 | 10 | Diálogo | Narrative | Vertical Slice | Not Started | - | Estado do mundo, Interação |
@@ -59,8 +59,8 @@ uma lupa para examinar e uma mão para apanhar e usar, e o contorno amarelo
 mostra o que está ao alcance. É a interação que mostra as frases da
 protagonista, incluindo a de dúvida, numa etiqueta de papel por cima dela. O
 feedback de consequências ajuda o jogador a reparar no que mudou: o ano que
-aparece ao chegar, o flash e a pausa no primeiro regresso ao presente. A
-introdução ensina os comandos e a viagem no tempo nos primeiros minutos.
+aparece ao chegar, o flash e a pausa na primeira consequência. A introdução
+ensina os comandos e a viagem no tempo nos primeiros minutos.
 
 A interface e os menus incluem o menu principal, a pausa com o ano da época, a
 caixa de texto, o caderno e o ecrã das percentagens, e todos funcionam com o
@@ -117,8 +117,8 @@ criá-las. O primeiro é entre as estatísticas e a API: o jogo e a API têm de
 concordar nas escolhas que são enviadas, por isso o formato em JSON fica
 definido no GDD da API, a partir das flags do estado do mundo. O segundo é a
 interação e os sistemas que reagem a ela: a interação emite sinais do Godot e o
-feedback, o caderno, a viagem e a interface ficam à escuta, por isso a interação
-não precisa de saber quem os recebe.
+caderno, a viagem e a interface ficam à escuta, por isso a interação não precisa
+de saber quem os recebe.
 
 Dois sistemas do MVP dependem de outros que só chegam depois. O flash do
 feedback ainda não se pode desligar no MVP, porque essa opção vem com as
@@ -167,7 +167,7 @@ com o que o MVP usa, e cada um é completado quando o sistema for implementado.
 | Sistema | Risco | O que vou fazer |
 | ---- | ---- | ---- |
 | Estado do mundo | Algumas combinações de mudanças podem dar um presente que não faz sentido. É também o meu primeiro projeto em Godot. | Fechar a tabela de consequências no GDD e pensar já na gravação ao desenhar as flags |
-| Viagem no tempo e feedback | No teste do protótipo só 2 das 5 pessoas perceberam sozinhas que a mudança vinha do que tinham feito | Pausa no primeiro regresso, frase de dúvida e repetir o teste no MVP com a mesma pergunta |
+| Viagem no tempo e feedback | No teste do protótipo só 2 das 5 pessoas perceberam sozinhas que a mudança vinha do que tinham feito | Pausa na primeira consequência, frase de dúvida e repetir o teste no MVP com a mesma pergunta |
 | Divisões e variantes por época | Cada divisão tem três versões para desenhar | Manter a planta e recolorir os mesmos packs, como está no guia de arte |
 | Diálogo | Os addons mais usados são em GDScript e podem não funcionar bem com C#. Cada flag também acrescenta texto para escrever. | Testar um addon e, se falhar, fazer um sistema simples. Limitar as falas que mudam com as flags |
 | Caderno de pistas | As deduções podem ser óbvias ou impossíveis | Testar com pessoas e dar dicas no caderno |
@@ -178,10 +178,10 @@ com o que o MVP usa, e cada um é completado quando o sistema for implementado.
 | | Total |
 | ---- | ---- |
 | Sistemas identificados | 19 |
-| GDD começados | 6 |
+| GDD começados | 7 |
 | GDD revistos | 6 |
 | GDD aprovados | 6 |
-| GDD do MVP | 6/9 |
+| GDD do MVP | 7/9 |
 | GDD do vertical slice | 0/3 |
 
 ## Próximos passos

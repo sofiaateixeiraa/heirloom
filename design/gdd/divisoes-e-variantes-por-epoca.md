@@ -49,6 +49,7 @@ As divisões e variantes por época são o sistema que põe no ecrã a divisão 
 | Viagem no tempo | Divisão e época a carregar | Se pode carregar, aviso de divisão pronta e posição dos pontos de chegada |
 | Movimento | Pergunta se o destino de uma porta existe e pedido de carregamento quando a Inês a passa | Colisões, posições, o destino de cada porta, se ele existe e aviso de divisão pronta |
 | Interação | Nada | Lugar e tamanho dos objetos, época e aviso de divisão pronta |
+| Feedback de consequências | Nada | Aviso de divisão pronta |
 | Inventário | Que objetos já foram apanhados e aviso quando um é apanhado | Nada |
 | Gravação (Alpha) | Divisão a carregar | Divisão atual |
 
@@ -79,6 +80,7 @@ As divisões e variantes por época são o sistema que põe no ecrã a divisão 
 | Viagem no tempo | Dura | Carregar uma divisão numa época, aviso de divisão pronta e ponto de chegada | `viagem-no-tempo.md` |
 | Movimento | Dura | Colisões, posições, destino das portas, pedido de carregamento ao passar uma porta e aviso de divisão pronta | `movimento.md` |
 | Interação | Dura | Lugar e tamanho dos objetos, época e aviso de divisão pronta | `interacao.md` |
+| Feedback de consequências | Dura | Aviso de divisão pronta | `feedback-de-consequencias.md` |
 | Gravação (Alpha) | Dura | Divisão atual | Por escrever |
 
 ## Imagem e som

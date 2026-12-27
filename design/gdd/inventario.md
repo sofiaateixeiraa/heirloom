@@ -44,6 +44,7 @@ O inventário é o sistema que guarda o que a Inês apanha na casa, sobretudo as
 | Interação | Pedido para apanhar um objeto, pedido de bloqueio e de libertação | Se o objeto já foi apanhado e aviso de inventário aberto ou fechado |
 | Divisões e variantes por época | Nada | Que objetos foram apanhados e aviso quando um é apanhado |
 | Viagem no tempo | Pedido de bloqueio e de libertação | Aviso do objeto usado |
+| Feedback de consequências | Pedido de bloqueio e de libertação | Nada |
 | Movimento | Nada | Aviso de inventário aberto ou fechado |
 | Interface e menus (provisório) | Pedido de bloqueio e de libertação | Nada |
 | Gravação (Alpha) | Lista guardada | Cópia da lista |
@@ -75,6 +76,7 @@ O inventário é o sistema que guarda o que a Inês apanha na casa, sobretudo as
 | Viagem no tempo | Dura | O aviso do objeto usado e o bloqueio | `viagem-no-tempo.md` |
 | Divisões e variantes por época | Suave | Os objetos apanhados e o aviso quando um é apanhado | `divisoes-e-variantes-por-epoca.md` |
 | Interação | Dura | Pedir para apanhar, saber se um objeto já foi apanhado, saber se o inventário está aberto e bloqueá-lo | `interacao.md` |
+| Feedback de consequências | Dura | Bloquear e libertar o inventário | `feedback-de-consequencias.md` |
 | Movimento | Suave | O aviso de inventário aberto ou fechado, para bloquear o andar | `movimento.md` |
 | Interface e menus | Dura | O bloqueio durante o diálogo, a pausa e as confirmações | Por escrever |
 | Gravação (Alpha) | Dura | Copiar e restaurar a lista | Por escrever |

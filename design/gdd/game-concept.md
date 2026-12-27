@@ -2,7 +2,7 @@
 
 > **Estado**: Rascunho\
 > **Criado**: 2026-12-08\
-> **Atualizado**: 2026-12-21
+> **Atualizado**: 2026-12-27
 
 Sobre o título: um *heirloom* é um objeto de família que passa de geração em
 geração. Aqui são as fotografias da avó, e com elas passa também a culpa.
@@ -98,7 +98,7 @@ gosta de *Life is Strange*, *The Walking Dead* da Telltale Games, *Gone Home*,
 
 - Aprendizagem inicial: os primeiros 10 minutos passam-se só no presente, numa divisão. A primeira divisão ensina a andar com WASD e a interagir com o rato, a primeira fotografia ensina a viajar e a primeira mudança é guiada. O teste do protótipo mostrou que esta parte é essencial: 3 das 5 pessoas ainda estavam a habituar-se aos comandos e à viagem quando voltaram ao presente, e só perceberam a consequência com uma dica.
 - Aumento da dificuldade: no início as pistas estão numa só época, depois ligam duas épocas e no fim as três.
-- Clareza do feedback: o caderno marca as pistas que já foram ligadas, e o presente muda de forma visível depois de cada mudança. Na primeira volta ao presente, a protagonista para um momento a olhar para a sala, sem dizer o que mudou. Ao examinar um objeto que mudou, reage com uma frase curta e com dúvida.
+- Clareza do feedback: o caderno marca as pistas que já foram ligadas, e o presente muda de forma visível depois de cada mudança. Na primeira vez que o presente aparece mudado, a protagonista para um momento a olhar para a sala, sem dizer o que mudou. Ao examinar um objeto que mudou, reage com uma frase curta e com dúvida.
 - Recuperar de um erro: não há game over. Uma dedução errada simplesmente não leva a lado nenhum, e o caderno dá uma dica de onde procurar.
 
 ## Ciclo de jogo
@@ -250,7 +250,7 @@ que foi ela a causa. A história completa está em
 
 - Os puzzles podem ficar demasiado óbvios ou impossíveis. Pistas entre épocas têm de ser testadas com pessoas.
 - Algumas combinações de mudanças podem dar presentes que não fazem sentido. É preciso uma tabela fechada de consequências.
-- Quem não está habituado aos comandos ou à viagem no tempo pode não reparar na consequência, ou não a ligar ao que fez. Aconteceu a 3 das 5 pessoas no teste do protótipo. A introdução aos comandos e o sinal na primeira volta ao presente servem para isto, e são testados outra vez na primeira versão jogável.
+- Quem não está habituado aos comandos ou à viagem no tempo pode não reparar na consequência, ou não a ligar ao que fez. Aconteceu a 3 das 5 pessoas no teste do protótipo. A introdução aos comandos e o sinal na primeira consequência servem para isto, e são testados outra vez na primeira versão jogável.
 
 ### Riscos técnicos
 
