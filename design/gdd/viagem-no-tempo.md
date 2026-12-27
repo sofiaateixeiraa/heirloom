@@ -9,7 +9,7 @@
 
 A viagem no tempo leva a Inês, através das fotografias que a avó lhe deixou, a uma divisão da casa em 1962 ou 1994, e trá-la de volta com a mesma fotografia. Existe para que o jogador possa mudar um detalhe do passado e ver o presente diferente, que é o que o jogo tem de melhor.
 
-Camada: Feature. Prioridade: MVP. Depende de: estado do mundo, divisões e variantes por época, inventário e interação.
+Camada: Feature. Prioridade: MVP. Depende de: estado do mundo, divisões e variantes por época, inventário, movimento e interação.
 
 ## Visão geral
 
@@ -25,7 +25,7 @@ A viagem no tempo é o sistema que leva a Inês, através de uma fotografia, par
 4. As viagens passam sempre pelo presente. No passado, só a fotografia que a levou a traz de volta. Outra fotografia não faz nada, e a Inês diz uma frase curta.
 5. A ida segue esta ordem: os comandos ficam bloqueados, o ecrã desvanece para a cor do papel, a época muda, a visita à divisão do passado fica marcada, o marco "primeira viagem" é escrito, a divisão carrega, o ecrã volta a ver-se e os comandos regressam. Ao chegar, o feedback de consequências mostra o ano, sem bloquear os comandos.
 6. O regresso segue a mesma ordem, com o regresso ao presente do estado do mundo (que fixa o "manteve") e o marco "primeiro regresso". A Inês aparece na mesma divisão e no mesmo sítio onde estava no passado, porque a planta não muda.
-7. Se a mudança desse destino ainda estiver por decidir, o regresso pede confirmação antes. A frase não revela o que há para mudar. Cancelar deixa-a no passado sem alterar nada.
+7. Se a mudança desse destino estiver ativa e ainda por decidir, o regresso pede confirmação antes. A frase não revela o que há para mudar. Cancelar deixa-a no passado sem alterar nada.
 8. A Inês pode voltar ao mesmo destino as vezes que quiser. Encontra o que lá deixou.
 9. A viagem não começa durante outra viagem, um diálogo, o menu de pausa ou uma janela de confirmação.
 
@@ -35,8 +35,8 @@ A viagem no tempo é o sistema que leva a Inês, através de uma fotografia, par
 | ---- | ---- | ---- |
 | No presente | A ir | Usa uma fotografia |
 | A ir | No passado | A divisão carregou e o fade acabou |
-| No passado | A confirmar | Usa a fotografia com a mudança por decidir |
-| No passado | A voltar | Usa a fotografia com a mudança já fixa |
+| No passado | A confirmar | Usa a fotografia com a mudança ativa e por decidir |
+| No passado | A voltar | Usa a fotografia com a mudança já fixa ou não ativa |
 | A confirmar | A voltar ou No passado | Confirma ou cancela |
 | A voltar | No presente | A divisão carregou e o fade acabou |
 
@@ -44,10 +44,11 @@ A viagem no tempo é o sistema que leva a Inês, através de uma fotografia, par
 
 | Sistema | A viagem recebe | A viagem dá |
 | ---- | ---- | ---- |
-| Estado do mundo | Época, marcos e valor da mudança do destino | Época, visita, marcos e o pedido de regresso |
+| Estado do mundo | Época, marcos, valor da mudança do destino e se ela está ativa | Época, visita, marcos e o pedido de regresso |
 | Divisões e variantes por época (provisório) | Aviso de divisão pronta e ponto de chegada | Divisão e época a carregar |
 | Inventário (provisório) | A fotografia usada | Nada |
 | Interação e interface (provisório) | Resposta à confirmação | Pedido de confirmação e bloqueio de comandos |
+| Movimento (provisório) | Onde a Inês está | Pedido de bloqueio do andar e onde a colocar |
 | Feedback de consequências | Nada | Aviso de chegada, com época e divisão |
 | Introdução e áudio | Nada | Avisos de partida e de chegada |
 
@@ -88,10 +89,11 @@ A duração do ano que aparece ao chegar fica no GDD do feedback de consequênci
 
 | Depende de | Tipo | O que a viagem precisa | GDD |
 | ---- | ---- | ---- | ---- |
-| Estado do mundo | Dura | Guardar época, visitas e marcos, ler o valor da mudança e fazer o regresso ao presente | `estado-do-mundo.md` |
+| Estado do mundo | Dura | Guardar época, visitas e marcos, ler o valor da mudança, saber se está ativa e fazer o regresso ao presente | `estado-do-mundo.md` |
 | Divisões e variantes por época | Dura | Carregar uma divisão numa época, avisar quando está pronta e dar o ponto de chegada | Por escrever |
 | Inventário | Dura | Guardar a fotografia e avisar quando é usada | Por escrever |
 | Interação | Dura | Apanhar a fotografia, mostrar a confirmação e bloquear os cliques | Por escrever |
+| Movimento | Dura | Bloquear o andar, dizer onde a Inês está e colocá-la num ponto | Por escrever |
 
 | Dependem dela | Tipo | O que usam | GDD |
 | ---- | ---- | ---- | ---- |
@@ -128,6 +130,7 @@ Os GDD por escrever têm de dar à viagem o que está na primeira tabela e lista
 | Época, visitas, marcos e regresso ao presente | `design/gdd/estado-do-mundo.md` | Regras 2, 4 e 5 | Regra de estado |
 | Carregar a divisão e ponto de chegada | `design/gdd/divisoes-e-variantes-por-epoca.md` (por escrever) | Aviso de divisão pronta | Dados |
 | Apanhar e usar a fotografia | `design/gdd/inventario.md` (por escrever) | Aviso de fotografia usada | Contrato |
+| Bloqueio do andar e posição da Inês | `design/gdd/movimento.md` (por escrever) | Bloquear, ler e definir a posição | Contrato |
 | Janela de confirmação e bloqueio de cliques | `design/gdd/interacao.md` (por escrever) | Resposta à confirmação | Contrato |
 | Ano, pausa e flash à chegada | `design/gdd/feedback-de-consequencias.md` (por escrever) | Aviso de chegada | Contrato |
 

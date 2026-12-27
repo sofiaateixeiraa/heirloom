@@ -23,7 +23,7 @@ O jogador nunca o usa diretamente, só vê o efeito na casa. Sem ele, cada divis
 
 1. O estado do mundo guarda a época atual, o valor das quatro mudanças principais, uma marca de visita por mudança e uma lista de marcos de progresso. A marca de visita diz se a Inês já entrou na divisão do passado dessa mudança. Cada partida nova começa no estado inicial: época presente, todas as mudanças por decidir, nenhuma divisão visitada e nenhum marco atingido.
 2. A época tem três valores possíveis: presente, 1994 e 1962. Só a viagem no tempo a altera. No MVP só existem o presente e 1962.
-3. As mudanças principais são quatro e levam o número da escolha correspondente na base de dados: 1 a jarra, 2 a carta, 3 o telefone e 4 a fotografia. Cada uma tem três valores: por decidir, mudou ou manteve. Mudou corresponde à opção 1 do catálogo e manteve à opção 2. As mudanças ativas são uma lista no ficheiro de dados. No MVP a lista só tem a 1, e as outras ficam por decidir. Os testes podem ativar as quatro.
+3. As mudanças principais são quatro e levam o número da escolha correspondente na base de dados: 1 a jarra, 2 a carta, 3 o telefone e 4 a fotografia. Cada uma tem três valores: por decidir, mudou ou manteve. Mudou corresponde à opção 1 do catálogo e manteve à opção 2. As mudanças ativas são uma lista no ficheiro de dados. No MVP a lista só tem a 1, e as outras ficam por decidir. Os testes podem ativar as quatro. O estado do mundo responde se uma mudança está ativa.
 4. Uma mudança fixa-se uma só vez e nunca se desfaz nessa partida. Mudou fixa-se no momento em que a Inês faz a mudança. Quando a Inês entra na divisão do passado de uma mudança, a viagem no tempo marca a visita. Manteve fixa-se no regresso ao presente. O estado do mundo tem uma operação de regresso ao presente, que a viagem no tempo chama sempre que a Inês volta: muda a época para presente e fixa como manteve as mudanças ativas, visitadas e ainda por decidir. Não há outra forma de fixar o manteve. Qualquer pedido para alterar uma mudança já fixa é recusado e não altera nada.
 5. Os marcos de progresso são acontecimentos que não são escolhas. Cada um tem dois valores, não atingido e atingido, e nunca volta atrás. No MVP são dois: primeira viagem e primeiro regresso. O primeiro regresso serve para o feedback fazer a pausa e mostrar o ano só na primeira vez.
 6. A tabela de consequências é um ficheiro de dados e não código. Cada linha diz que objeto muda, em que época e divisão e de que mudança depende. A versão é sempre uma de duas, original ou alterada, e as tabelas abaixo descrevem o aspeto de cada uma. Um objeto pode ter linhas em várias épocas, mas todas dependem da mesma mudança. Cada objeto depende de uma só mudança, e é isto que garante que as 16 combinações dão sempre um presente possível. A versão alterada só aparece com o valor mudou. Com por decidir ou manteve a versão é a original.
@@ -73,7 +73,7 @@ Quando a Inês volta a uma divisão do passado, cada um destes objetos aparece n
 
 | Sistema | Lê | Escreve |
 | ---- | ---- | ---- |
-| Viagem no tempo | Época, marcos e o valor da mudança do destino | Época, marcos e visitas. Chama o regresso ao presente |
+| Viagem no tempo | Época, marcos, o valor da mudança do destino e se ela está ativa | Época, marcos e visitas. Chama o regresso ao presente |
 | Divisões e variantes por época | Época e versão de cada objeto | Nada |
 | Interação | Se um objeto está alterado, de que mudança depende e o valor dela | Mudou |
 | Feedback de consequências | Marcos, época e se um objeto está alterado | Nada |
@@ -112,7 +112,7 @@ Dependem dele, os 12 sistemas do índice:
 
 | Sistema | Prioridade | Tipo | O que usa |
 | ---- | ---- | ---- | ---- |
-| Viagem no tempo | MVP | Dura | Escreve a época, os marcos e as visitas, e chama o regresso ao presente. Lê a época, os marcos e o valor da mudança do destino |
+| Viagem no tempo | MVP | Dura | Escreve a época, os marcos e as visitas, e chama o regresso ao presente. Lê a época, os marcos, o valor da mudança do destino e se ela está ativa |
 | Divisões e variantes por época | MVP | Dura | Lê a época e a versão de cada objeto |
 | Interação | MVP | Dura | Escreve o mudou. Lê se um objeto está alterado, de que mudança depende e o valor dela |
 | Feedback de consequências | MVP | Dura | Lê os marcos, a época e se um objeto está alterado |
@@ -151,7 +151,7 @@ O sistema não tem fórmulas, por isso os critérios vêm do desenho detalhado e
 
 1. Dado uma partida nova, quando se lê o estado, então a época é presente, as quatro mudanças estão por decidir, nenhuma divisão está visitada e os dois marcos estão por atingir. Teste: automático.
 2. Dado a época presente, quando a viagem pede 1962, então a época guardada é 1962 e é emitido um aviso. Quando pede um valor que não existe, então é recusado e a época continua a mesma, sem aviso. Teste: automático.
-3. Dado uma partida nova com a lista de mudanças ativas do MVP, quando se pede para fixar a mudança 2, 3 ou 4, então é recusado e a mudança continua por decidir. Teste: automático.
+3. Dado uma partida nova com a lista de mudanças ativas do MVP, quando se pede para fixar a mudança 2, 3 ou 4, então é recusado e a mudança continua por decidir. Quando se pergunta se uma mudança está ativa, a resposta é sim para a 1 e não para a 2, 3 e 4. Teste: automático.
 4. Dado a mudança 1 por decidir, quando a interação a fixa como mudou, então o valor passa a mudou (opção 1 do catálogo) e é emitido um aviso com o número 1. Teste: automático.
 5. Dado a mudança 1 por decidir e a visita à sala de 1962 marcada, quando se pede o regresso ao presente sem a mudança ter sido feita, então a mudança passa a manteve (opção 2 do catálogo). Teste: automático.
 6. Dado a mudança 1 por decidir e a visita à sala de 1962 por marcar, quando se pede o regresso ao presente, então a mudança continua por decidir. Teste: automático.

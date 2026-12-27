@@ -24,7 +24,7 @@ A numeração segue a ordem em que vou escrever os GDD.
 | # | System Name | Category | Priority | Status | Design Doc | Depends On |
 | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
 | 1 | Estado do mundo | Core | MVP | Approved | `design/gdd/estado-do-mundo.md` | - |
-| 2 | Viagem no tempo | Gameplay | MVP | Designed | `design/gdd/viagem-no-tempo.md` | Estado do mundo, Divisões e variantes por época, Inventário, Interação |
+| 2 | Viagem no tempo | Gameplay | MVP | Approved | `design/gdd/viagem-no-tempo.md` | Estado do mundo, Divisões e variantes por época, Inventário, Movimento, Interação |
 | 3 | Divisões e variantes por época | Core | MVP | Not Started | - | Estado do mundo |
 | 4 | Inventário | Gameplay | MVP | Not Started | - | Estado do mundo |
 | 5 | Movimento | Core | MVP | Not Started | - | - |
@@ -126,10 +126,11 @@ que os outros sistemas ficam prontos.
 
 ## Ordem de design
 
-A viagem no tempo depende das divisões, do inventário e da interação, mas vou
-desenhá-la antes deles. É a ideia que o MVP tem de testar, e o GDD dela vai
-definir o que os outros três têm de lhe dar: a fotografia, a época de destino,
-o ponto de chegada e o sinal de que o jogador usou a fotografia.
+A viagem no tempo depende das divisões, do inventário, do movimento e da
+interação, mas vou desenhá-la antes deles. É a ideia que o MVP tem de testar, e
+o GDD dela vai definir o que os outros quatro têm de lhe dar: a fotografia, a
+época de destino, o ponto de chegada e o sinal de que o jogador usou a
+fotografia.
 
 | Ordem | Sistema | Prioridade | Camada | Esforço |
 | ---- | ---- | ---- | ---- | ---- |
@@ -177,8 +178,8 @@ com o que o MVP usa, e cada um é completado quando o sistema for implementado.
 | ---- | ---- |
 | Sistemas identificados | 19 |
 | GDD começados | 2 |
-| GDD revistos | 1 |
-| GDD aprovados | 1 |
+| GDD revistos | 2 |
+| GDD aprovados | 2 |
 | GDD do MVP | 2/9 |
 | GDD do vertical slice | 0/3 |
 
