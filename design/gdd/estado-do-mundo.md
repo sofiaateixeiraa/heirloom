@@ -73,7 +73,7 @@ Quando a Inês volta a uma divisão do passado, cada um destes objetos aparece n
 
 | Sistema | Lê | Escreve |
 | ---- | ---- | ---- |
-| Viagem no tempo | Época e marcos | Época, marcos e visitas. Chama o regresso ao presente |
+| Viagem no tempo | Época, marcos e o valor da mudança do destino | Época, marcos e visitas. Chama o regresso ao presente |
 | Divisões e variantes por época | Época e versão de cada objeto | Nada |
 | Interação | Se um objeto está alterado, de que mudança depende e o valor dela | Mudou |
 | Feedback de consequências | Marcos, época e se um objeto está alterado | Nada |
@@ -112,7 +112,7 @@ Dependem dele, os 12 sistemas do índice:
 
 | Sistema | Prioridade | Tipo | O que usa |
 | ---- | ---- | ---- | ---- |
-| Viagem no tempo | MVP | Dura | Escreve a época, os marcos e as visitas, e chama o regresso ao presente. Lê a época e os marcos |
+| Viagem no tempo | MVP | Dura | Escreve a época, os marcos e as visitas, e chama o regresso ao presente. Lê a época, os marcos e o valor da mudança do destino |
 | Divisões e variantes por época | MVP | Dura | Lê a época e a versão de cada objeto |
 | Interação | MVP | Dura | Escreve o mudou. Lê se um objeto está alterado, de que mudança depende e o valor dela |
 | Feedback de consequências | MVP | Dura | Lê os marcos, a época e se um objeto está alterado |
@@ -181,7 +181,7 @@ Ficam sem critério aqui o inventário (até o seu GDD existir), o cancelar da j
 | O inventário lê ou escreve o estado? | GDD do inventário | Na sua escrita |
 | Em que divisão estão a fotografia da Teresa e do Rui, as ferramentas do Artur, as marcas da porta e o caderno da Amélia? | GDD das divisões | Na sua escrita |
 | A escolha final guarda-se aqui ou nos finais? | GDD dos finais | Na sua escrita |
-| A janela de confirmação aparece também no regresso sem ter feito a mudança, para evitar um manteve por engano? | GDD da interação | Na sua escrita |
+| A janela de confirmação aparece também no regresso sem ter feito a mudança, para evitar um manteve por engano? | Decidido no GDD da viagem no tempo: sim. O desenho da janela fica no GDD da interação | Decidido a 2026-12-27 |
 | Se a Inês puder andar entre divisões no passado (cozinha e escritório em 1994), quem marca a visita? | GDD das divisões | Na sua escrita |
 | Que marcos há além dos dois do MVP (por exemplo o candeeiro e a pasta)? | GDD do diálogo e capítulos | No vertical slice |
 | Onde vive o estado entre cenas? O Godot liberta a cena ao mudar de cena, por isso tem de ficar fora dela (ver `core.md`) | Arquitetura (#19) | Na arquitetura |
