@@ -140,7 +140,7 @@ O inventário é o sistema que guarda o que a Inês apanha na casa, sobretudo as
 
 | Questão | Onde se decide | Quando |
 | ---- | ---- | ---- |
-| Como é que o jogador fica a saber da tecla I? | GDD da introdução | Na sua escrita |
+| Como é que o jogador fica a saber da tecla I? | Decidido no GDD da introdução: numa folha, depois de apanhar a fotografia | Decidido a 2026-12-27 |
 | Um objeto apanhado no passado desaparece só dessa época ou de todas? | Decidido no GDD da interação: de todas | Decidido a 2026-12-27 |
 | É preciso um aviso quando um objeto é apanhado? | Teste com jogadores | No teste do MVP |
 | Que outros objetos se apanham nos capítulos seguintes? | Planeamento dos capítulos | No vertical slice |

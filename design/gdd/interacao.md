@@ -56,7 +56,8 @@ A interação é o sistema que deixa o jogador mexer nas coisas da casa com o ra
 | Estado do mundo | Se um objeto está alterado, a mudança, o valor e se está ativa | "Mudou" |
 | Viagem no tempo | Pedido de confirmação, de frase e de bloqueio | Resposta à confirmação |
 | Feedback de consequências | Pedido de bloqueio e de libertação | Nada |
-| Caderno, introdução e áudio (provisório) | Nada | Avisos de examinado, apanhado e mudado |
+| Introdução | Nada | Avisos de examinado, apanhado e mudado |
+| Caderno e áudio (provisório) | Nada | Avisos de examinado, apanhado e mudado |
 | Interface e menus | Estilo das folhas, pedido de confirmação da saída e bloqueio no diálogo e na pausa | Resposta à confirmação |
 
 ## Fórmulas
@@ -121,7 +122,7 @@ Exemplo: "Tinha a certeza de que esta jarra estava partida." tem 49 caracteres, 
 | Viagem no tempo | Dura | Apanhar a fotografia, a confirmação do regresso e a frase sobre outra fotografia | `viagem-no-tempo.md` |
 | Feedback de consequências | Dura | Bloquear e libertar os cliques | `feedback-de-consequencias.md` |
 | Interface e menus | Dura | As folhas e as frases, para ficarem com o mesmo estilo, e a confirmação da saída | `interface-e-menus.md` |
-| Introdução | Dura | Os avisos de examinado, apanhado e mudado | Por escrever |
+| Introdução | Dura | Os avisos de examinado, apanhado e mudado | `introducao.md` |
 | Diálogo (Vertical Slice) | Dura | Começar uma conversa a partir de um clique | Por escrever |
 | Caderno de pistas (Vertical Slice) | Dura | O aviso de examinado | Por escrever |
 | Áudio (Full Vision) | Suave | Os avisos, para os efeitos de interação | Por escrever |

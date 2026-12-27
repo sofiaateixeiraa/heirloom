@@ -31,7 +31,7 @@ A numeração segue a ordem em que vou escrever os GDD.
 | 6 | Interação | Core | MVP | Approved | `design/gdd/interacao.md` | Movimento, Divisões e variantes por época, Inventário, Estado do mundo |
 | 7 | Feedback de consequências | Gameplay | MVP | Approved | `design/gdd/feedback-de-consequencias.md` | Estado do mundo, Viagem no tempo, Divisões e variantes por época, Movimento, Interação, Inventário, Definições e acessibilidade |
 | 8 | Interface e menus | UI | MVP | Approved | `design/gdd/interface-e-menus.md` | Interação, Inventário, Movimento, Viagem no tempo, Estado do mundo, Diálogo, Caderno de pistas, Finais, Gravação, Estatísticas de escolhas, Definições e acessibilidade, Feedback de consequências |
-| 9 | Introdução | Meta | MVP | Not Started | - | Movimento, Interação, Viagem no tempo, Feedback de consequências |
+| 9 | Introdução | Meta | MVP | Designed | `design/gdd/introducao.md` | Movimento, Interação, Viagem no tempo, Estado do mundo, Interface e menus |
 | 10 | Diálogo | Narrative | Vertical Slice | Not Started | - | Estado do mundo, Interação |
 | 11 | Caderno de pistas | Progression | Vertical Slice | Not Started | - | Interação, Diálogo, Estado do mundo |
 | 12 | Definições e acessibilidade | Meta | Vertical Slice | Not Started | - | - |
@@ -104,7 +104,7 @@ Se o tempo apertar, o diálogo volta para o Alpha.
 
 ## Dependências
 
-Treze sistemas dependem do estado do mundo, por isso é o primeiro que vou
+Catorze sistemas dependem do estado do mundo, por isso é o primeiro que vou
 desenhar. O segundo de que mais sistemas dependem é a interação, de que precisam
 a viagem, o diálogo, o caderno, o feedback, a interface, o áudio e a introdução.
 
@@ -178,10 +178,10 @@ com o que o MVP usa, e cada um é completado quando o sistema for implementado.
 | | Total |
 | ---- | ---- |
 | Sistemas identificados | 19 |
-| GDD começados | 8 |
+| GDD começados | 9 |
 | GDD revistos | 8 |
 | GDD aprovados | 8 |
-| GDD do MVP | 8/9 |
+| GDD do MVP | 9/9 |
 | GDD do vertical slice | 0/3 |
 
 ## Próximos passos

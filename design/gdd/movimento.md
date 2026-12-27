@@ -53,7 +53,7 @@ O movimento é o sistema que deixa o jogador andar com a Inês pela casa, com as
 | Interação | Pedido de bloqueio do andar e de libertação | Posição da Inês |
 | Feedback de consequências | Pedido de bloqueio do andar e de libertação | Nada |
 | Interface e menus | Bloqueio no diálogo, na pausa e nas confirmações | Nada |
-| Introdução (provisório) | Nada | Aviso de que começou a andar |
+| Introdução | Nada | Aviso de que começou a andar |
 
 ## Fórmulas
 
@@ -101,7 +101,7 @@ A área dos pés tem 16x8 px, para caber com folga nos caminhos de 32 px.
 | Interação | Dura | Posição da Inês e bloqueio do andar | `interacao.md` |
 | Feedback de consequências | Dura | Bloquear e libertar o andar | `feedback-de-consequencias.md` |
 | Interface e menus | Dura | O bloqueio no diálogo, na pausa e nas confirmações | `interface-e-menus.md` |
-| Introdução | Dura | O aviso de que começou a andar | Por escrever |
+| Introdução | Dura | O aviso de que começou a andar | `introducao.md` |
 
 ## Imagem e som
 

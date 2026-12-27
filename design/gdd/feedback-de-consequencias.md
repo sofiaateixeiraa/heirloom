@@ -23,7 +23,7 @@ O feedback de consequências é o que ajuda o jogador a reparar no que mudou. Qu
 2. O ano aparece escrito à mão em todas as chegadas, sem bloquear os comandos, e desaparece sozinho. Os anos de cada época (1962, 1994 e 2026) ficam num ficheiro de dados. Passar uma porta não o mostra.
 3. Há uma consequência nova quando a Inês vê no presente, pela primeira vez, uma divisão com um objeto de uma mudança que está em "mudou". "Manteve" não é consequência, porque o presente fica igual.
 4. A Inês vê a divisão quando a viagem avisa a chegada ou, se entrar por uma porta, quando a divisão fica pronta. Entre o aviso de partida e o de chegada, o feedback ignora o aviso de divisão pronta, porque o ecrã ainda está tapado pela cor do papel. Se começar uma partida nova entretanto, o feedback deixa de o ignorar. O aviso de chegada sai com o ecrã já visível e antes de a viagem libertar os comandos, por isso não há intervalo entre os dois bloqueios.
-5. Na primeira consequência da partida, o feedback bloqueia o andar, a interação e o inventário. A cena fica parada, sem efeitos, enquanto a Inês olha para a sala. No fim vem o flash e, quando ele acaba, os bloqueios saem e o feedback avisa a introdução.
+5. Na primeira consequência da partida, o feedback bloqueia o andar, a interação e o inventário. A cena fica parada, sem efeitos, enquanto a Inês olha para a sala. No fim vem o flash e, quando ele acaba, os bloqueios saem.
 6. Nas consequências seguintes há só o flash, sem pausa nem bloqueios.
 7. O flash é único, curto e pouco opaco, na cor da época que causou a mudança, com o ícone da fotografia dessa época. As mudanças 1 e 2 são de 1962 e as 3 e 4 de 1994, e a época de cada uma fica num ficheiro de dados. Se houver duas consequências novas na mesma divisão, há um só flash, da que foi feita por último. O estado do mundo não guarda essa ordem, por isso o feedback regista a ordem em que chegam os avisos de mudança.
 8. Cada mudança só é assinalada uma vez por partida. O feedback lembra quais já assinalou e esquece tudo numa partida nova.
@@ -50,7 +50,6 @@ O ano corre à parte e pode estar no ecrã em qualquer destes estados.
 | Estado do mundo | Valor de cada mudança, avisos de mudança e de partida nova, e a tabela de consequências | Nada |
 | Movimento, interação e inventário | Nada | Pedido de bloqueio e de libertação |
 | Definições e acessibilidade (provisório) | Se o flash está desligado | Nada |
-| Introdução (provisório) | Nada | Aviso de que o bloqueio da primeira consequência acabou |
 
 ## Fórmulas
 
@@ -93,7 +92,7 @@ Os 3 s do ano vêm do guia de arte. Os outros valores ainda não foram testados.
 - Se começa uma partida nova a meio da pausa ou do flash: tudo é cancelado, os bloqueios saem e o feedback esquece o que assinalou.
 - Se o flash está desligado: a pausa e o tempo sem comandos mantêm-se, e o ícone aparece sem a cor por cima da sala.
 - Se falta o ano de uma época nos dados: não aparece ano e fica um erro registado.
-- Se falta a cor ou o ícone de uma época: não há flash nem ícone, a mudança conta como assinalada e fica um erro registado. Na primeira consequência, a pausa, os bloqueios e o aviso à introdução mantêm-se, com a mesma duração.
+- Se falta a cor ou o ícone de uma época: não há flash nem ícone, a mudança conta como assinalada e fica um erro registado. Na primeira consequência, a pausa e os bloqueios mantêm-se, com a mesma duração.
 - Se uma mudança ativa não tem objetos no presente na tabela: nunca é assinalada e fica um erro registado.
 - Se um valor está fora do intervalo: usa-se o limite mais próximo e fica um aviso registado.
 - Se há gravação (Alpha): a lista do que já foi assinalado e a ordem das mudanças são guardadas, para os flashes não se repetirem nem mudarem ao carregar.
@@ -112,11 +111,8 @@ Os 3 s do ano vêm do guia de arte. Os outros valores ainda não foram testados.
 
 | Dependem dele | Tipo | O que usam | GDD |
 | ---- | ---- | ---- | ---- |
-| Introdução (provisório) | Dura | O aviso de que o bloqueio da primeira consequência acabou | Por escrever |
 | Interface e menus | Suave | Os anos de cada época, para o menu de pausa | `interface-e-menus.md` |
 | Gravação (Alpha) | Suave | A lista das mudanças já assinaladas e a ordem das mudanças | Por escrever |
-
-Com "manteve" não há primeira consequência, por isso a introdução não recebe o aviso e não pode ficar à espera dele para avançar.
 
 ## Imagem e som
 
@@ -168,10 +164,10 @@ Com "manteve" não há primeira consequência, por isso a introdução não rece
 14. Dado o flash desligado, quando há a primeira consequência, então não há cor, o ícone aparece e os bloqueios duram 2,4 s. Teste: automático e captura de ecrã.
 15. Dado uma partida nova a meio da pausa, então os bloqueios saem, não há flash e a mudança pode voltar a ser assinalada. Teste: automático.
 16. Dado um ano, uma cor ou um ícone em falta nos dados, então o jogo continua e fica um erro registado. Teste: automático.
-17. Dado a primeira consequência, quando o flash acaba e os bloqueios saem, aos 2,4 s, então um ouvinte recebe o aviso uma só vez e uma tecla WASD que continue carregada faz a Inês andar logo. No fim da pausa, aos 2 s, ainda não há aviso e ela não anda. Teste: integração.
+17. Dado a primeira consequência, quando o flash acaba e os bloqueios saem, aos 2,4 s, então uma tecla WASD que continue carregada faz a Inês andar logo. No fim da pausa, aos 2 s, ela ainda não anda. Teste: integração.
 18. Dado o teste do MVP com pelo menos 5 pessoas que nunca jogaram, então pelo menos 3 em cada 4 dizem por palavras suas o que mudou e que foi por causa do que fizeram no passado, até 2 minutos depois de regressar, sem ajuda nem perguntas que o sugiram. Teste: com jogadores.
 19. Dado um flash no ecrã e outro à espera, quando começa outra viagem, então o flash e o ícone desaparecem logo e só a mudança que estava à espera é assinalada mais tarde. Teste: automático.
-20. Dado a cor ou o ícone em falta na primeira consequência, então não há flash nem ícone, os bloqueios duram 2,4 s e um ouvinte recebe o aviso uma só vez. Teste: automático.
+20. Dado a cor ou o ícone em falta na primeira consequência, então não há flash nem ícone e os bloqueios duram 2,4 s. Teste: automático.
 21. Dado uma partida nova entre o aviso de partida e o de chegada, quando a Inês vê depois uma consequência nova ao passar uma porta, então é assinalada. Teste: automático.
 22. Dado duas mudanças feitas pela ordem contrária à dos seus números (dados de teste), quando a Inês vê as duas na mesma divisão, então o flash é o da que foi feita por último. Teste: automático.
 23. Dado um flash no ecrã, quando a Inês sai da divisão por uma porta, então o flash e o ícone acabam normalmente. Teste: automático.

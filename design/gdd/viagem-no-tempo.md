@@ -98,7 +98,7 @@ A duração do ano que aparece ao chegar fica no GDD do feedback de consequênci
 | ---- | ---- | ---- | ---- |
 | Feedback de consequências | Dura | Os avisos de partida e de chegada | `feedback-de-consequencias.md` |
 | Interface e menus | Dura | Os avisos de partida e de chegada, para não abrir a pausa durante uma viagem | `interface-e-menus.md` |
-| Introdução | Dura | Os avisos de partida e de chegada | Por escrever |
+| Introdução | Dura | Os avisos de partida e de chegada | `introducao.md` |
 | Áudio (Full Vision) | Suave | Os avisos de partida e de chegada | Por escrever |
 
 Os GDD por escrever têm de dar à viagem o que está na primeira tabela e listar a viagem quando dependerem dela.
@@ -157,7 +157,7 @@ Os GDD por escrever têm de dar à viagem o que está na primeira tabela e lista
 
 | Questão | Onde se decide | Quando |
 | ---- | ---- | ---- |
-| No capítulo 1, a Inês pode voltar antes de acender o candeeiro? | GDD da introdução | Na sua escrita |
+| No capítulo 1, a Inês pode voltar antes de acender o candeeiro? | GDD da introdução | No vertical slice |
 | Em que divisão fica a caixa com as fotografias? | Decidido no GDD das divisões: na sala | Decidido a 2026-12-27 |
 | No passado, o inventário mostra o que ela apanhou no presente? | Decidido no GDD do inventário: mostra tudo | Decidido a 2026-12-27 |
 | Os jogadores percebem sozinhos que se volta com a mesma fotografia? | Teste com jogadores | No teste do MVP |

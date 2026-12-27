@@ -55,6 +55,7 @@ Menu de pausa:
 | Viagem no tempo | Avisos de partida e de chegada | Nada. É o bloqueio do inventário que impede viajar com a pausa aberta |
 | Feedback de consequências | O ano de cada época | Nada, os tempos param com o jogo |
 | Estado do mundo | Época atual e aviso de partida nova | Nada |
+| Introdução | Nada | O estilo das folhas |
 | Diálogo, caderno e estatísticas (provisório) | Nada | O estilo das folhas |
 
 ## Casos limite
@@ -88,6 +89,7 @@ Menu de pausa:
 | Inventário | Dura | O estilo das folhas e o bloqueio | `inventario.md` |
 | Movimento | Suave | O bloqueio durante a pausa | `movimento.md` |
 | Viagem no tempo | Suave | Não viajar com a pausa aberta | `viagem-no-tempo.md` |
+| Introdução | Suave | O estilo das folhas | `introducao.md` |
 
 ## Imagem e som
 
@@ -145,7 +147,7 @@ Menu de pausa:
 
 | Questão | Onde se decide | Quando |
 | ---- | ---- | ---- |
-| Como é que o jogador fica a saber do Esc? | GDD da introdução | Na sua escrita |
+| Como é que o jogador fica a saber do Esc? | Decidido no GDD da introdução: na folha de andar, no início | Decidido a 2026-12-27 |
 | Como é o desenho da pausa e do estilo das folhas? | Figma | Antes de implementar |
 | Que opções tem o menu principal? | Este GDD | No vertical slice |
 | A pausa precisa de "Recomeçar" para os testes? | Teste com jogadores | No teste do MVP |
