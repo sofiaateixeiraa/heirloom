@@ -2,7 +2,7 @@
 
 > **Estado**: Rascunho\
 > **Criado**: 2026-12-19\
-> **Atualizado**: 2026-12-21\
+> **Atualizado**: 2026-12-28\
 > **Conceito**: `design/gdd/game-concept.md`
 
 ## Resumo
@@ -23,20 +23,20 @@ A numeração segue a ordem em que vou escrever os GDD.
 
 | # | System Name | Category | Priority | Status | Design Doc | Depends On |
 | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
-| 1 | Estado do mundo | Core | MVP | Not Started | - | - |
-| 2 | Viagem no tempo | Gameplay | MVP | Not Started | - | Estado do mundo, Divisões e variantes por época, Inventário, Interação |
-| 3 | Divisões e variantes por época | Core | MVP | Not Started | - | Estado do mundo |
-| 4 | Inventário | Gameplay | MVP | Not Started | - | Estado do mundo |
-| 5 | Movimento | Core | MVP | Not Started | - | - |
-| 6 | Interação | Core | MVP | Not Started | - | Movimento, Divisões e variantes por época, Inventário, Estado do mundo |
-| 7 | Feedback de consequências | Gameplay | MVP | Not Started | - | Estado do mundo, Viagem no tempo, Interação, Definições e acessibilidade |
-| 8 | Interface e menus | UI | MVP | Not Started | - | Interação, Inventário, Diálogo, Caderno de pistas, Finais, Gravação, Estatísticas de escolhas, Definições e acessibilidade |
-| 9 | Introdução | Meta | MVP | Not Started | - | Movimento, Interação, Viagem no tempo, Feedback de consequências |
+| 1 | Estado do mundo | Core | MVP | Approved | `design/gdd/estado-do-mundo.md` | - |
+| 2 | Viagem no tempo | Gameplay | MVP | Approved | `design/gdd/viagem-no-tempo.md` | Estado do mundo, Divisões e variantes por época, Inventário, Movimento, Interação |
+| 3 | Divisões e variantes por época | Core | MVP | Approved | `design/gdd/divisoes-e-variantes-por-epoca.md` | Estado do mundo, Inventário |
+| 4 | Inventário | Gameplay | MVP | Approved | `design/gdd/inventario.md` | Estado do mundo |
+| 5 | Movimento | Core | MVP | Approved | `design/gdd/movimento.md` | Divisões e variantes por época, Inventário |
+| 6 | Interação | Core | MVP | Approved | `design/gdd/interacao.md` | Movimento, Divisões e variantes por época, Inventário, Estado do mundo |
+| 7 | Feedback de consequências | Gameplay | MVP | Approved | `design/gdd/feedback-de-consequencias.md` | Estado do mundo, Viagem no tempo, Divisões e variantes por época, Movimento, Interação, Inventário, Definições e acessibilidade |
+| 8 | Interface e menus | UI | MVP | Approved | `design/gdd/interface-e-menus.md` | Interação, Inventário, Movimento, Viagem no tempo, Estado do mundo, Diálogo, Caderno de pistas, Finais, Gravação, Estatísticas de escolhas, Definições e acessibilidade, Feedback de consequências |
+| 9 | Introdução | Meta | MVP | Approved | `design/gdd/introducao.md` | Movimento, Interação, Viagem no tempo, Estado do mundo, Interface e menus |
 | 10 | Diálogo | Narrative | Vertical Slice | Not Started | - | Estado do mundo, Interação |
 | 11 | Caderno de pistas | Progression | Vertical Slice | Not Started | - | Interação, Diálogo, Estado do mundo |
 | 12 | Definições e acessibilidade | Meta | Vertical Slice | Not Started | - | - |
 | 13 | Finais | Narrative | Alpha | Not Started | - | Estado do mundo, Diálogo |
-| 14 | Gravação | Persistence | Alpha | Not Started | - | Estado do mundo, Divisões e variantes por época, Inventário, Caderno de pistas |
+| 14 | Gravação | Persistence | Alpha | Not Started | - | Estado do mundo, Divisões e variantes por época, Inventário, Caderno de pistas, Feedback de consequências |
 | 15 | Base de dados | Persistence | Alpha | Not Started | - | - |
 | 16 | API | Meta | Alpha | Not Started | - | Base de dados, Estado do mundo |
 | 17 | Estatísticas de escolhas | Meta | Alpha | Not Started | - | API, Estado do mundo, Finais, Gravação |
@@ -53,22 +53,23 @@ cada divisão. O inventário guarda o que o jogador apanha, sobretudo as
 fotografias, e no MVP só tem de permitir apanhar e usar.
 
 A viagem no tempo leva a protagonista, através de uma fotografia, para uma
-divisão noutra época. A interação serve para examinar, apanhar e usar objetos
-com o rato. O cursor muda conforme a ação, com uma lupa para examinar e uma mão
-para apanhar e usar, e o contorno amarelo mostra o que está ao alcance. O
-feedback de consequências ajuda o jogador a reparar no que mudou: o fade com a
-cor do papel, o ano que aparece ao chegar, o flash, a pausa no primeiro regresso
-ao presente e a frase de dúvida da protagonista, que aparece numa etiqueta de
-papel por cima dela. A introdução ensina os comandos e a viagem no tempo nos
-primeiros minutos.
+divisão noutra época, com um fade pela cor do papel. A interação serve para
+examinar, apanhar e usar objetos com o rato. O cursor muda conforme a ação, com
+uma lupa para examinar e uma mão para apanhar e usar, e o contorno amarelo
+mostra o que está ao alcance. É a interação que mostra as frases da
+protagonista, incluindo a de dúvida, numa etiqueta de papel por cima dela. O
+feedback de consequências ajuda o jogador a reparar no que mudou: o ano que
+aparece ao chegar, o flash e a pausa na primeira consequência. A introdução
+ensina os comandos e a viagem no tempo nos primeiros minutos.
 
 A interface e os menus incluem o menu principal, a pausa com o ano da época, a
-caixa de texto, o inventário, o caderno e o ecrã das percentagens, e todos
-funcionam com o rato e com o teclado. No MVP ficam só a caixa de texto e o
-inventário. O ecrã do inventário ainda não tem desenho no guia de arte, por isso
-fica para o Figma. O diálogo trata das conversas com escolhas que dependem das
-flags. O caderno de pistas regista as pistas, mostra as ligações entre épocas e
-avisa num canto quando uma pista nova fica guardada. As definições e a
+caixa de texto e o ecrã das percentagens, e todos funcionam com o rato e com o
+teclado. Os ecrãs do inventário e do caderno são dos próprios sistemas, e a
+interface só define o estilo comum das folhas. No MVP ficam só esse estilo e a
+pausa. O ecrã do inventário ainda não tem desenho no guia de arte, por isso fica
+para o Figma. O diálogo trata das conversas com escolhas que dependem
+das flags. O caderno de pistas regista as pistas, mostra as ligações entre
+épocas e avisa num canto quando uma pista nova fica guardada. As definições e a
 acessibilidade juntam o volume, a escala da janela, o texto maior e a opção para
 desligar o flash. Os reforços sem cor, como ícones, marcadores e contornos, não
 são uma definição e estão sempre ativos. Os finais tratam da última escolha e
@@ -103,9 +104,11 @@ Se o tempo apertar, o diálogo volta para o Alpha.
 
 ## Dependências
 
-Doze sistemas dependem do estado do mundo, por isso é o primeiro que vou
-desenhar. O segundo de que mais sistemas dependem é a interação, de que precisam
-a viagem, o diálogo, o caderno, o feedback, a interface, o áudio e a introdução.
+Catorze sistemas dependem do estado do mundo, por isso é o primeiro que vou
+desenhar. A seguir vêm a interação e o inventário, com sete cada um. Da
+interação precisam a viagem, o diálogo, o caderno, o feedback, a interface, o
+áudio e a introdução. Do inventário precisam a viagem, as divisões, o movimento,
+a interação, o feedback, a interface e a gravação.
 
 A época atual fica guardada no estado do mundo. A viagem no tempo altera-a e as
 divisões leem-na para saber que versão carregar. Desta forma as divisões não
@@ -116,8 +119,8 @@ criá-las. O primeiro é entre as estatísticas e a API: o jogo e a API têm de
 concordar nas escolhas que são enviadas, por isso o formato em JSON fica
 definido no GDD da API, a partir das flags do estado do mundo. O segundo é a
 interação e os sistemas que reagem a ela: a interação emite sinais do Godot e o
-feedback, o caderno, a viagem e a interface ficam à escuta, por isso a interação
-não precisa de saber quem os recebe.
+caderno, a viagem e a interface ficam à escuta, por isso a interação não precisa
+de saber quem os recebe.
 
 Dois sistemas do MVP dependem de outros que só chegam depois. O flash do
 feedback ainda não se pode desligar no MVP, porque essa opção vem com as
@@ -126,10 +129,11 @@ que os outros sistemas ficam prontos.
 
 ## Ordem de design
 
-A viagem no tempo depende das divisões, do inventário e da interação, mas vou
-desenhá-la antes deles. É a ideia que o MVP tem de testar, e o GDD dela vai
-definir o que os outros três têm de lhe dar: a fotografia, a época de destino,
-o ponto de chegada e o sinal de que o jogador usou a fotografia.
+A viagem no tempo depende das divisões, do inventário, do movimento e da
+interação, mas vou desenhá-la antes deles. É a ideia que o MVP tem de testar, e
+o GDD dela vai definir o que os outros quatro têm de lhe dar: a fotografia, a
+época de destino, o ponto de chegada e o sinal de que o jogador usou a
+fotografia.
 
 | Ordem | Sistema | Prioridade | Camada | Esforço |
 | ---- | ---- | ---- | ---- | ---- |
@@ -137,7 +141,7 @@ o ponto de chegada e o sinal de que o jogador usou a fotografia.
 | 2 | Viagem no tempo | MVP | Feature | M |
 | 3 | Divisões e variantes por época | MVP | Core | M |
 | 4 | Inventário | MVP | Core | S |
-| 5 | Movimento | MVP | Foundation | S |
+| 5 | Movimento | MVP | Feature | S |
 | 6 | Interação | MVP | Feature | M |
 | 7 | Feedback de consequências | MVP | Presentation | M |
 | 8 | Interface e menus | MVP | Presentation | M |
@@ -165,7 +169,7 @@ com o que o MVP usa, e cada um é completado quando o sistema for implementado.
 | Sistema | Risco | O que vou fazer |
 | ---- | ---- | ---- |
 | Estado do mundo | Algumas combinações de mudanças podem dar um presente que não faz sentido. É também o meu primeiro projeto em Godot. | Fechar a tabela de consequências no GDD e pensar já na gravação ao desenhar as flags |
-| Viagem no tempo e feedback | No teste do protótipo só 2 das 5 pessoas perceberam sozinhas que a mudança vinha do que tinham feito | Pausa no primeiro regresso, frase de dúvida e repetir o teste no MVP com a mesma pergunta |
+| Viagem no tempo e feedback | No teste do protótipo só 2 das 5 pessoas perceberam sozinhas que a mudança vinha do que tinham feito | Pausa na primeira consequência, frase de dúvida e repetir o teste no MVP com a mesma pergunta |
 | Divisões e variantes por época | Cada divisão tem três versões para desenhar | Manter a planta e recolorir os mesmos packs, como está no guia de arte |
 | Diálogo | Os addons mais usados são em GDScript e podem não funcionar bem com C#. Cada flag também acrescenta texto para escrever. | Testar um addon e, se falhar, fazer um sistema simples. Limitar as falas que mudam com as flags |
 | Caderno de pistas | As deduções podem ser óbvias ou impossíveis | Testar com pessoas e dar dicas no caderno |
@@ -176,15 +180,15 @@ com o que o MVP usa, e cada um é completado quando o sistema for implementado.
 | | Total |
 | ---- | ---- |
 | Sistemas identificados | 19 |
-| GDD começados | 0 |
-| GDD revistos | 0 |
-| GDD aprovados | 0 |
-| GDD do MVP | 0/9 |
+| GDD começados | 9 |
+| GDD revistos | 9 |
+| GDD aprovados | 9 |
+| GDD do MVP | 9/9 |
 | GDD do vertical slice | 0/3 |
 
 ## Próximos passos
 
-- [ ] Escrever o GDD do estado do mundo
-- [ ] Escrever o GDD da viagem no tempo
+- [x] Escrever o GDD do estado do mundo
+- [x] Escrever o GDD da viagem no tempo
 - [ ] Escrever e rever os restantes GDD do MVP
 - [ ] Definir a arquitetura quando os GDD do MVP estiverem prontos

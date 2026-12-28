@@ -2,7 +2,7 @@
 
 > **Estado**: Rascunho\
 > **Criado**: 2026-12-20\
-> **Atualizado**: 2026-12-20\
+> **Atualizado**: 2026-12-27\
 > **Conceito**: `design/gdd/game-concept.md`
 
 Este documento conta a história toda, incluindo a reviravolta e os finais. Quem
@@ -62,7 +62,8 @@ por distração. Os dois irmãos nunca mais se falam.
 A Amélia mente porque não sabe explicar o que viu. Anos mais tarde, reconhece na
 neta já crescida a mulher daquela noite. Percebe que a Inês não fez por mal e
 continua a dizer que a culpa foi dela. Antes de morrer, junta as fotografias
-numa caixa com o nome da neta.
+numa caixa com o nome da neta. São essas as únicas que levam a Inês ao passado,
+e é com a mesma fotografia que ela volta ao presente.
 
 ## O que acontece sempre e o que pode mudar
 
@@ -164,7 +165,5 @@ arquivos são reais:
 
 ## Questões em aberto
 
-- Como é que a Inês volta ao presente, e porque é que só estas fotografias
-  funcionam. Decide-se no GDD da viagem no tempo.
 - Se a Inês fala com alguém no passado ou só vê e ouve. Decide-se no GDD do
   diálogo.
