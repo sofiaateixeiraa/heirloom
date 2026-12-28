@@ -43,6 +43,7 @@ dependem destas regras, por isso a decisão vem antes do código.
 - A pausa para o tempo do jogo, e a folha dela continua a funcionar.
 - O Esc que fecha uma folha nunca abre a pausa.
 - A ordem de desenho é casa, flash e ano, folhas da introdução, etiqueta, inventário, pausa e confirmação.
+- O jogo desenha-se a 640x360 e amplia-se sempre por um número inteiro.
 
 ## Decisão
 
@@ -181,6 +182,29 @@ objeto segue as mesmas regras.
 A camada 8 só aparece quando os dados são recusados e a partida não começa. Fica
 por cima de tudo para nunca ser tapada pela cobertura da viagem.
 
+### Janela e escala
+
+| Definição do projeto | Valor |
+| ---- | ---- |
+| `display/window/size/viewport_width` e `viewport_height` | 640 e 360 |
+| `display/window/size/window_width_override` e `window_height_override` | 1280 e 720 |
+| `display/window/stretch/mode` | `viewport` |
+| `display/window/stretch/aspect` | `keep` |
+| `display/window/stretch/scale_mode` | `integer` |
+| `rendering/textures/canvas_textures/default_texture_filter` | `Nearest` |
+| `rendering/environment/defaults/default_clear_color` | `#3a2c35` |
+
+Os valores vêm do guia de arte (secção 8), menos o `keep`, que é decidido aqui.
+Se o tamanho da janela não for múltiplo de 640x360, aparecem barras à volta, e
+nunca mais casa do que a divisão mostra.
+
+Uma divisão tem 352 px de altura e fica encostada ao topo. Nos 8 px que sobram em
+baixo vê-se a cor de fundo do projeto, que é a cor da tinta do guia de arte e é
+igual em todas as épocas.
+
+O cursor do rato é desenhado pelo sistema e não aumenta com a escala do jogo. Por
+isso, a interação amplia as três imagens do cursor pela mesma escala inteira.
+
 ### Contratos
 
 | Contrato | O que garante |
@@ -214,9 +238,11 @@ por cima de tudo para nunca ser tapada pela cobertura da viagem.
 - As contagens de tempo devem usar um nó `Timer` ou o `_Process`. `SceneTree.CreateTimer` continua a contar com o jogo parado, se não se disser o contrário.
 - A introdução e a interação devem ouvir `NotificationApplicationFocusOut` e `NotificationApplicationFocusIn`. Sem foco, o contorno não deve voltar a aparecer.
 - A interação deve ouvir também `NotificationWMMouseExit`. Quando o rato sai da janela do jogo, deve apagar o contorno e repor o cursor.
+- A interação deve ampliar as imagens do cursor e o ponto do clique pela escala inteira da janela, com `Image.Resize` e `Nearest`, antes de chamar `Input.SetCustomMouseCursor`. Deve repetir isto quando a janela muda de tamanho (`SizeChanged`). A escala é o menor valor entre a largura a dividir por 640 e a altura a dividir por 360, arredondado para baixo e nunca menor do que 1.
 - A `Casa`, o nó da divisão aberta e a raiz de cada divisão devem ser `Node2D` com `YSortEnabled`, sem nenhum `Node` simples pelo meio.
 - As Divisões e o Movimento devem receber os seus nós da `Casa` por `[Export]`, ligados em `Jogo.tscn`. A assinatura do `Iniciar` do ADR-0002 não muda.
 - Enquanto o `Iniciar` de um sistema não for chamado, ele não deve tratar a entrada nem contar tempo, porque o arranque pode parar no passo 1.
+- As definições da janela devem ficar escritas no `project.godot`. Sem elas, o Godot 4.7.2 usa 1152x648 e não amplia a imagem.
 
 ## Alternativas consideradas
 
@@ -275,7 +301,7 @@ por cima de tudo para nunca ser tapada pela cobertura da viagem.
 - A posição física falhar num teclado verdadeiro com outra disposição. Mitigação: testar com a disposição AZERTY do Windows quando o movimento estiver feito.
 - Um bloqueio ficar por libertar e a Inês nunca mais andar. Mitigação: nomes em constantes, e um teste que abre e fecha cada folha e confirma que não sobra nenhum.
 
-## Requisitos do jogo
+## GDD Requirements Addressed
 
 | Documento | Requisito | Como esta decisão o cumpre |
 | ---- | ---- | ---- |
@@ -283,8 +309,10 @@ por cima de tudo para nunca ser tapada pela cobertura da viagem.
 | `movimento.md` (TR-movimento-001) | 8 direções pela posição física das teclas, velocidade dos dados e passo de 1/60 s | As ações de andar usam `PhysicalKeycode`, e o movimento lê `GetVector` no `_PhysicsProcess`, a 60 por segundo. Na diagonal o vetor tem comprimento 1. A velocidade vem do `valores.tres` (ADR-0003) |
 | `movimento.md` (TR-movimento-003) | Bloqueios com nome, tecla mantida volta a andar e perda de foco para a Inês | O movimento lê o estado das teclas em cada passo, por isso uma tecla mantida conta logo que o último bloqueio sai. O Godot solta as teclas quando a janela perde o foco |
 | `interacao.md` (TR-interacao-002) | Janela de confirmação partilhada, que consome as suas teclas e funciona com o jogo parado | Trata as teclas em `_Input`, antes de todos os outros, fica com os cliques na camada 6 e o seu modo é `Always` |
+| `interacao.md` (TR-interacao-001) | O cursor muda conforme a ação | A interação amplia as três imagens do cursor pela escala da janela, para terem os pixels do mesmo tamanho que os do jogo. O alcance, o objeto da frente e o contorno não são deste ADR |
 | `interface-e-menus.md` (TR-interface-002) | A pausa para o tempo do jogo, e as folhas e a confirmação continuam a funcionar | `SceneTree.Paused` faz parar o que é `Pausable`. O menu de pausa e a confirmação são `Always` |
 | `interface-e-menus.md` (TR-interface-003) | Ordem de desenho: casa, flash e ano, folhas da introdução, etiqueta, inventário, pausa e confirmação | Camadas 0 a 6, por esta ordem. A cobertura da viagem fica na 7 |
+| `interface-e-menus.md` (TR-interface-004) | Resolução base de 640x360, com o texto a 16 px de altura numa janela de 1280x720 | A imagem é desenhada a 640x360 e ampliada por um número inteiro |
 
 ## Impacto no desempenho
 
@@ -317,6 +345,9 @@ camadas que já têm número.
 - Uma partida nova com a pausa aberta deixa o jogo a correr e sem bloqueios.
 - Uma captura de ecrã com o flash, uma folha, a etiqueta e a pausa mostra a ordem das camadas.
 - A Inês fica atrás de um móvel quando está mais acima no ecrã, e à frente quando está mais abaixo.
+- Uma captura a 1280x720 mostra cada pixel com 2x2, e a 1920x1080 com 3x3.
+- Um cursor de 16x16 aparece com 32x32 a 1280x720 e com 48x48 a 1920x1080, com o clique no mesmo ponto do desenho.
+- Por baixo da divisão há uma faixa de 8 px em #3a2c35, igual em todas as épocas.
 
 ## Referências
 
@@ -349,13 +380,13 @@ Accepted
 | **Knowledge Risk** | HIGH, porque o 4.7 é recente (VERSION.md). O foco duplo do 4.6 não afeta esta decisão, porque as folhas não usam foco. Os dispositivos do 4.7 também não, porque os eventos se distinguem pelo tipo |
 | **References Consulted** | `docs/engine-reference/godot/VERSION.md`, `breaking-changes.md`, `deprecated-apis.md`, `modules/input.md`, `modules/ui.md` e `modules/core.md` |
 | **Post-Cutoff APIs Used** | Nenhuma |
-| **Verification Required** | Já visto no 4.7.2 em C#, com eventos criados no código: a ordem da entrada, o consumo das teclas e dos cliques, as teclas pela posição física, a pausa com `_Process`, `_PhysicsProcess`, `Tween` e `Timer`, a ordem das camadas e a ordenação por Y. A perda de foco foi vista com outra janela verdadeira. Falta confirmar num teclado AZERTY, com as folhas reais, o que acontece quando o rato sai da janela e se o clique que devolve o foco à janela chega à casa |
+| **Verification Required** | Já visto no 4.7.2 em C#, com eventos criados no código: a ordem da entrada, o consumo das teclas e dos cliques, as teclas pela posição física, a pausa com `_Process`, `_PhysicsProcess`, `Tween` e `Timer`, a ordem das camadas e a ordenação por Y. A perda de foco foi vista com outra janela verdadeira. O tamanho do cursor foi medido em janelas de 640x360 e 1280x720, e a faixa de 8 px foi vista na imagem do jogo. Falta confirmar num teclado AZERTY, com as folhas reais, o que acontece quando o rato sai da janela e se o clique que devolve o foco à janela chega à casa |
 
 ## ADR Dependencies
 
 | Field | Value |
 | ---- | ---- |
 | **Depends On** | ADR-0002 (Accepted), que fixa a árvore e o arranque, e ADR-0003 (Accepted), que dá os tempos e pede a mensagem de erro |
-| **Enables** | None |
+| **Enables** | ADR-0005 (versões das divisões por época) |
 | **Blocks** | As histórias e os épicos do movimento, do inventário, da interação, da viagem no tempo, do feedback, da interface e da introdução, quando existirem |
-| **Ordering Note** | O ADR-0005 pode ser escrito em paralelo, mas tem de respeitar a ordenação por Y da `Casa` e deixar o chão sempre por baixo da Inês |
+| **Ordering Note** | O ADR-0005 tem de respeitar a ordenação por Y da `Casa` e deixar o chão sempre por baixo da Inês |

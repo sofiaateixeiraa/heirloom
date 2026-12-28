@@ -35,7 +35,7 @@ do código.
 - O estado do mundo sobrevive à troca de divisão.
 - O aviso de reinício só sai depois de todos os sistemas estarem à escuta, incluindo quando o jogo abre.
 - Uma divisão nunca se vê a meio, um segundo pedido de carregamento é recusado e há um aviso quando ela está pronta.
-- No reinício, a sala só carrega no frame seguinte ao aviso, já com o inventário vazio.
+- No reinício, a sala só carrega depois de todos os sistemas receberem o aviso, já com o inventário vazio.
 - Uma partida nova a meio de uma viagem cancela tudo e dá um só aviso de reinício concluído.
 
 ## Decisão
@@ -209,14 +209,14 @@ Abrir o jogo segue o mesmo caminho, a partir do passo 9 do arranque.
 - Alguém chamar `Carregar` durante um reinício pendente. Mitigação: o pedido é recusado, e quem o fez recebe `false`.
 - Começar uma partida nova durante o fade de entrada de outro reinício. Mitigação: a viagem volta a tapar o ecrã e espera pela sala nova, e só dá um aviso de reinício concluído.
 
-## Requisitos do jogo
+## GDD Requirements Addressed
 
 | Documento | Requisito | Como esta decisão o cumpre |
 | ---- | ---- | ---- |
 | `estado-do-mundo.md` (TR-mundo-001) | A época, as 4 mudanças com 3 valores, as visitas, os exames e os marcos sobrevivem à troca de divisão | O estado do mundo é filho da cena raiz e nunca sai da árvore |
 | `estado-do-mundo.md` (TR-mundo-004) | O aviso de reinício só sai depois de todos os sistemas estarem à escuta | `NovaPartida` é o último passo do arranque, depois de todos os `Iniciar` |
 | `divisoes-e-variantes-por-epoca.md` (TR-divisoes-002) | Carregar sem se ver a meio, recusar um segundo pedido e avisar quando está pronta | A troca é síncrona, `Carregar` devolve `false` com outro carregamento pendente ou a decorrer, e `DivisaoPronta` só sai no fim |
-| `divisoes-e-variantes-por-epoca.md` (TR-divisoes-004) | No reinício, carregar a sala no frame seguinte ao aviso | O carregamento fica pendente até ao próximo `SceneTree.ProcessFrame` |
+| `divisoes-e-variantes-por-epoca.md` (TR-divisoes-004) | No reinício, carregar a sala só depois de todos receberem o aviso | O carregamento fica pendente até ao próximo `SceneTree.ProcessFrame`, que pode ainda ser no mesmo frame |
 | `viagem-no-tempo.md` (TR-viagem-004) | Uma partida nova a meio de uma viagem cancela tudo e dá um só reinício concluído | A viagem cancela ao receber `PartidaNova`, espera pelo `DivisaoPronta` com `reinicio` a `true` e só então emite `ReinicioConcluido` |
 
 O parâmetro `reinicio` cumpre também a regra 8 do `movimento.md`, em que são as
@@ -285,7 +285,7 @@ Accepted
 
 | Field | Value |
 | ---- | ---- |
-| **Depends On** | None. O ADR-0001 trata da rede e não condiciona esta decisão |
-| **Enables** | ADR-0004 (entrada, foco, pausa e camadas de desenho), ADR-0005 (versões das divisões por época) e ADR-0006 (gravação) |
+| **Depends On** | None |
+| **Enables** | ADR-0003 (formato dos dados), ADR-0004 (entrada, foco, pausa e camadas de desenho), ADR-0005 (versões das divisões por época) e ADR-0006 (gravação) |
 | **Blocks** | As histórias e os épicos de todos os sistemas do MVP, quando existirem |
-| **Ordering Note** | O ADR-0003 (formato dos dados) pode ser escrito em paralelo. O ADR-0005 tem de respeitar a regra das colisões em `StaticBody2D` |
+| **Ordering Note** | O ADR-0005 tem de respeitar a regra das colisões em `StaticBody2D` |

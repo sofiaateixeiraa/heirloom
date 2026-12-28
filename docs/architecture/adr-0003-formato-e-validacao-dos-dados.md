@@ -10,7 +10,7 @@
 As regras e os valores do jogo ficam em ficheiros de dados, e um erro num deles
 não se pode espalhar pelos sistemas. Decidi usar ficheiros `.tres` com classes
 `[GlobalClass]`, lidos e validados todos no primeiro passo do arranque. Se um
-dos quatro ficheiros essenciais for recusado, a partida não começa.
+dos cinco ficheiros essenciais for recusado, a partida não começa.
 
 ## Contexto
 
@@ -62,7 +62,10 @@ não guarda os que são iguais ao valor por omissão.
 A validação está separada da leitura. O `ValidadorDeDados` é uma classe C# sem
 `Node`, que recebe os recursos já lidos e devolve os dados aceites, os erros e
 os avisos. Os testes criam os recursos no código e dão-lhos diretamente. Quem
-escreve na consola é o `DadosDeJogo`.
+escreve na consola é o `DadosDeJogo`. O resultado entra no `DadosDeJogo` pelo
+método `Usar`, que o `Carregar` chama no fim. Um teste chama o `Usar`
+diretamente, com o resultado do validador, e depois passa o `DadosDeJogo` ao
+`Iniciar` do sistema que quer testar.
 
 ### Diagrama
 
@@ -86,8 +89,8 @@ DadosDeJogo.Carregar() ----> ValidadorDeDados.Validar(recursos)
 | `tabela_de_consequencias.tres` | Sim | As mudanças ativas e as linhas: objeto, mudança, época e divisão | Estado do mundo |
 | `destinos.tres` | Sim | Por fotografia: divisão, época, ponto de chegada e mudança | Viagem no tempo |
 | `objetos.tres` | Sim | Por objeto que se apanha: nome interno, nome, descrição, ícone e tipo | Inventário |
-| `divisoes.tres` | Sim | Por divisão: cena, pontos de chegada e os objetos em cada época e versão | Divisões |
-| `interacao.tres` | Não | Por objeto e época: ação, frases e pergunta da confirmação. Tem também as frases gerais, como "Tenho de chegar mais perto.", e os textos das confirmações do regresso e da saída | Interação, viagem no tempo e interface |
+| `divisoes.tres` | Sim | A divisão e o ponto de início e, por divisão: cena, pontos de chegada e os objetos em cada época e versão | Divisões |
+| `interacao.tres` | Sim | Por objeto e época: ação, frases e pergunta da confirmação. Tem também as frases gerais, como "Tenho de chegar mais perto.", e os textos das confirmações do regresso e da saída. Sem ele não seria possível apanhar a fotografia nem começar a viagem | Interação, viagem no tempo e interface |
 | `valores.tres` | Não | Velocidade, alcance, tempos da etiqueta, fades e tempos do feedback | Movimento, interação, viagem no tempo e feedback |
 | `epocas.tres` | Não | Por época: ano, cor e ícone | Feedback e interface |
 | `introducao.tres` | Não | As folhas de ajuda, por ordem, com o texto e os tempos | Introdução |
@@ -106,15 +109,16 @@ ADR-0005. Aqui fica só decidido que é um `.tres` e que passa por esta validaç
 | Caso | O que acontece |
 | ---- | ---- |
 | Um ficheiro essencial falta, não abre, tem a classe errada ou uma lista obrigatória vazia | O ficheiro é recusado e a partida não começa |
-| Um ficheiro essencial aponta para um ícone ou uma cena que já não existe | O Godot não o abre, por isso aplica-se a regra da linha anterior |
+| Um ficheiro essencial aponta para um ícone, uma cena, um desenho ou uma textura que já não existe | O Godot não o abre, por isso aplica-se a regra da linha anterior |
 | A tabela tem um objeto que depende de duas mudanças | A tabela é recusada, o erro diz o objeto e a partida não começa |
 | A tabela tem uma mudança fora de 1 a 4, uma época que não existe, um nome vazio, uma linha vazia ou duas linhas iguais para o mesmo objeto e época | A tabela é recusada e a partida não começa |
 | Uma mudança ativa não tem exatamente uma linha no passado | A tabela é recusada e a partida não começa, porque não se sabe a época da mudança |
 | Uma mudança ativa não tem linhas no presente | Fica um erro registado e o jogo continua, como diz o `feedback-de-consequencias.md` |
-| Falta a sala ou o ponto de início dela | As divisões são recusadas e a partida não começa, porque todas as partidas começam lá |
+| Falta a divisão inicial ou o ponto de início dela | As divisões são recusadas e a partida não começa, porque todas as partidas começam lá |
 | Outra divisão tem dados inválidos | Só essa divisão é recusada, com um erro registado. A porta dela fica fechada |
 | Um objeto não tem nome, descrição, ícone ou tipo, ou repete um nome interno | Só esse objeto é recusado, com um erro registado, e não se pode apanhar |
 | Um destino tem uma época diferente da mudança, ou uma fotografia, divisão, ponto ou mudança que não existe | Só esse destino é recusado, com um erro registado. A fotografia não começa a viagem |
+| Um objeto da tabela de consequências não está no `interacao.tres` | Fica um erro registado com o nome do objeto e a partida começa. Esse objeto não responde ao rato |
 | Um número está fora do intervalo do GDD | Usa-se o limite mais próximo e fica um aviso registado com o valor lido e o usado. Um número esquecido vale -1 e segue a mesma regra |
 | Uma das outras listas tem um elemento vazio | Só esse elemento é ignorado, com um erro registado |
 | Falta um texto, um ano, uma cor, um ícone de época ou um desenho | Fica um erro registado e o jogo segue sem esse elemento, como diz o GDD de cada sistema |
@@ -149,12 +153,14 @@ public partial class Destino : Resource
 | Contrato | O que garante |
 | ---- | ---- |
 | `DadosDeJogo.Carregar()` | É chamado uma só vez, pelo Jogo. Devolve `false` se um ficheiro essencial foi recusado |
+| `DadosDeJogo.Usar(resultado)` | Guarda os dados aceites, escreve os erros e os avisos na consola e devolve `false` se um ficheiro essencial foi recusado. Não lê ficheiros. Os dados aceites ficam disponíveis mesmo quando devolve `false`, para um teste poder dar só os que o sistema usa |
 | `ValidadorDeDados.Validar(recursos)` | Não lê ficheiros, não escreve na consola e não altera o que recebe. Devolve os dados aceites, os erros e os avisos |
 | Dados expostos pelo `DadosDeJogo` | Já validados, só para leitura e iguais durante toda a execução. As listas são `IReadOnlyList` |
 
 ### Regras de implementação
 
 - Só o `DadosDeJogo` deve ler ficheiros de `assets/data/`, e só dentro do `Carregar`.
+- No jogo, só o `Carregar` deve chamar `Usar`. Fora dele, só os testes, e uma só vez por cada `DadosDeJogo`.
 - Se o `Carregar` devolver `false`, o Jogo nunca deve chamar o `Iniciar` de nenhum sistema nem `NovaPartida`.
 - A mensagem de erro deve ser um nó simples de `Jogo.tscn`, sem usar o `estilo.tres`, que também pode ter falhado.
 - Cada campo obrigatório deve ter um valor por omissão inválido. Um valor de partida do GDD nunca deve ficar escrito na classe, só no ficheiro.
@@ -162,8 +168,8 @@ public partial class Destino : Resource
 - As listas devem ser copiadas para coleções do .NET e expostas como `IReadOnlyList`. Um `Godot.Collections.Array` exposto deixa acrescentar elementos.
 - Um valor corrigido deve ficar numa instância nova, nunca no recurso que o Godot guardou em memória.
 - As épocas e os tipos devem ser confirmados com `Enum.IsDefined`, porque o Godot aceita qualquer número.
-- O validador deve contar com elementos `null` nas listas e com nomes `null` ou vazios. Um `StringName` por preencher é `null` em C#, e uma exceção a meio do `Carregar` impedia a mensagem de erro.
-- As referências entre ficheiros devem ser confirmadas depois de todos serem lidos, por esta ordem: objetos, divisões, tabela e destinos.
+- O validador deve contar com elementos `null` nas listas e com nomes `null` ou vazios. Um `StringName` por preencher é `null` em C#, e uma exceção a meio do `Carregar` impediria a mensagem de erro.
+- As referências entre ficheiros devem ser confirmadas depois de todos serem lidos, por esta ordem: objetos, divisões, tabela, destinos e interação.
 - A leitura deve usar `ResourceLoader.Load(caminho) as Tipo` e testar `null`. A forma genérica lança uma exceção quando o tipo é outro.
 - Os caminhos devem ser constantes. O código nunca deve ler um `.tres` com `FileAccess` nem percorrer a pasta, porque a exportação converte por omissão os ficheiros para binário.
 - Cada classe deve ter um ficheiro com o mesmo nome, em maiúsculas e minúsculas. Os ficheiros de dados usam minúsculas e `_`.
@@ -209,7 +215,7 @@ public partial class Destino : Resource
 ### Desvantagens
 
 - O Godot aceita dados errados sem avisar, por isso toda a validação é código meu, e cada campo novo precisa da sua regra.
-- Um ícone ou uma cena em falta faz falhar o ficheiro inteiro. Nos quatro essenciais, isso impede a partida.
+- Um ícone, uma cena ou um PNG apagado faz falhar o ficheiro inteiro. Nos cinco essenciais, isso impede a partida.
 - As cenas de todas as divisões são lidas no arranque, porque o `divisoes.tres` aponta para elas.
 - Mudar o nome de uma propriedade numa classe faz perder o valor dela nos ficheiros. O valor por omissão inválido faz com que isso se note.
 - As alterações a um `.tres` leem-se pior no Git do que as de um JSON.
@@ -222,7 +228,7 @@ public partial class Destino : Resource
 - Os dados funcionarem no editor e falharem no jogo exportado. Mitigação: abrir a versão exportada para Windows logo que haja a primeira.
 - Um sistema alterar um dado partilhado. Mitigação: `private set`, listas só de leitura e a revisão do código.
 
-## Requisitos do jogo
+## GDD Requirements Addressed
 
 | Documento | Requisito | Como esta decisão o cumpre |
 | ---- | ---- | ---- |
@@ -253,11 +259,13 @@ não existe, o ficheiro dele ainda não é pedido.
 
 - Os ficheiros do MVP carregam sem erros nem avisos.
 - Uma tabela com um objeto em duas mudanças é recusada, e o erro diz o nome do objeto.
+- Um teste cria uma tabela com as quatro mudanças ativas, dá-a ao `DadosDeJogo` com `Usar` e o estado do mundo responde que as quatro estão ativas, sem ler nenhum ficheiro.
 - Um destino para 1994 com a mudança 1 é recusado, e os outros destinos ficam.
 - Um fade de 0 ou de 5 s passa a 0,2 ou 1,0 s, com um aviso, e o recurso lido não muda.
 - Uma classe de dados criada sem valores é sempre assinalada pelo validador.
 - Com dois erros em ficheiros diferentes, ficam os dois registados.
 - Sem um dos ficheiros essenciais, aparece a mensagem, nenhum `Iniciar` é chamado e `PartidaNova` não sai.
+- Com a lista de objetos do `interacao.tres` vazia, a partida não começa.
 - Sem o `epocas.tres`, o jogo abre, não mostra o ano e fica um erro registado.
 - As mudanças da tabela existem como `IdEscolha` em `database/dados_iniciais.sql`, com as opções 1 e 2.
 - Uma tabela com uma linha vazia é recusada com um erro, sem exceção.
@@ -303,6 +311,6 @@ Accepted
 | Field | Value |
 | ---- | ---- |
 | **Depends On** | ADR-0002 (Accepted), que põe os dados no primeiro passo do arranque |
-| **Enables** | ADR-0005 (versões das divisões por época), que define o desenho dentro do `divisoes.tres` |
+| **Enables** | ADR-0004 (entrada, foco, pausa e camadas de desenho), que usa os tempos e a mensagem de erro, e ADR-0005 (versões das divisões por época), que define o desenho dentro do `divisoes.tres` |
 | **Blocks** | As histórias e os épicos de todos os sistemas do MVP, quando existirem, porque todos recebem os dados no `Iniciar` |
-| **Ordering Note** | O ADR-0004 pode ser escrito em paralelo. Este ADR não muda a ordem do arranque, só a interrompe a seguir ao passo 1 quando os dados são recusados |
+| **Ordering Note** | Este ADR não muda a ordem do arranque, só a interrompe a seguir ao passo 1 quando os dados são recusados |

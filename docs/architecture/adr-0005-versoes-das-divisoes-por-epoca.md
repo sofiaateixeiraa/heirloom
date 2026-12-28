@@ -39,6 +39,8 @@ dele para este ADR.
 - Um objeto que não existe numa época não é um erro, mas um desenho em falta é.
 - Quando uma mudança se fixa, os objetos trocam nesse momento, sem a divisão voltar a carregar.
 - A interação recebe o lugar e o tamanho de cada objeto.
+- Cada porta diz onde está, em que parede fica e a que divisão e ponto de chegada leva.
+- A interação sabe que objeto está à frente debaixo do rato e consegue contorná-lo.
 
 ## Decisão
 
@@ -92,9 +94,10 @@ Sala (Node2D, ordenação por Y, na posição 0, 0)
 
 | Classe | Campos | O que descreve |
 | ---- | ---- | ---- |
-| `DadosDasDivisoes` | `Tiles`, `Divisoes` | O ficheiro inteiro |
+| `DadosDasDivisoes` | `Conjunto`, `Tiles`, `Divisoes`, `DivisaoInicial`, `PontoInicial` | O ficheiro inteiro. `Conjunto` aponta para o `TileSet` da casa, para o validador conhecer as fontes. `DivisaoInicial` e `PontoInicial` dizem onde começa cada partida. No MVP são `sala` e `inicio` |
 | `TexturaDosTiles` | `Epoca`, `Fonte`, `Textura` | A imagem que uma fonte do `TileSet` usa numa época. Vale para a casa toda |
-| `DadosDaDivisao` | `Nome`, `Cena`, `Pontos`, `Objetos` | Uma divisão. Os pontos de chegada têm nome e lugar, e são os mesmos em todas as épocas |
+| `DadosDaDivisao` | `Nome`, `Cena`, `Pontos`, `Portas`, `Objetos` | Uma divisão. Os pontos de chegada têm nome e lugar, e são os mesmos em todas as épocas |
+| `PortaDaDivisao` | `Nome`, `Area`, `Parede`, `Destino`, `Ponto` | Uma porta. `Area` é a faixa de chão encostada à porta, e `Parede` é o lado para onde se anda para a passar. É igual em todas as épocas |
 | `ObjetoDaDivisao` | `Nome`, `Especie`, `Marcado`, `Aparencias` | Um objeto. `Marcado` diz se a versão dele se pergunta ao estado do mundo |
 | `AparenciaDoObjeto` | `Epoca`, `Versao`, `Presenca`, `Desenho`, `Lugar`, `Altura` | Como o objeto aparece numa época e numa versão |
 
@@ -145,14 +148,22 @@ Estas regras juntam-se às do ADR-0003, e o validador confirma-as no arranque.
 | A linha diz `NaoExiste` | O objeto não aparece e não há erro |
 | Um `Movel` tem `NaoExiste` ou lugares diferentes entre linhas | Vale o lugar da linha original do presente, o objeto existe sempre e fica um erro registado |
 | Duas linhas têm a mesma época e versão | Vale a primeira e fica um erro registado |
-| Uma época, versão, presença ou espécie não existe, ou um lugar está fora dos 640x352 px da divisão | A linha, ou o objeto, conta como em falta e fica um erro registado |
+| Uma época, versão, presença ou espécie não existe | A linha, ou o objeto, conta como em falta e fica um erro registado |
+| Uma linha com `Existe` tem um lugar fora dos 640x352 px da divisão ou uma altura negativa | A linha conta como em falta e fica um erro registado. Numa linha com `NaoExiste`, o desenho, o lugar e a altura não se confirmam |
 | `Marcado` não coincide com a tabela de consequências | Vale o que diz a tabela e fica um erro registado |
+| Falta o `Conjunto` | O ficheiro é recusado e a partida não começa |
+| Falta a `DivisaoInicial` ou o `PontoInicial`, a divisão não existe ou não tem esse ponto | O ficheiro é recusado e a partida não começa |
+| O campo de um desenho aponta para um PNG que já não existe | O Godot não abre o `divisoes.tres`, por isso o ficheiro é recusado, como no ADR-0003. As regras do desenho em falta só valem para um campo vazio |
+| Uma porta não tem nome, área, parede ou destino | A porta é ignorada, por isso fica fechada, e fica um erro registado |
+| O destino de uma porta é uma divisão que não está nos dados | A porta fica fechada e não há erro |
+| O destino existe, mas não tem o ponto de chegada da porta | A porta fica fechada e fica um erro registado |
 
 ### Contratos
 
 ```csharp
 public enum Presenca { Existe = 0, NaoExiste = 1 }
 public enum Especie { Movel = 0, Solto = 1, Tapete = 2 }
+public enum Parede { Cima = 0, Baixo = 1, Esquerda = 2, Direita = 3 }
 
 [GlobalClass]
 public partial class AparenciaDoObjeto : Resource
@@ -167,12 +178,30 @@ public partial class AparenciaDoObjeto : Resource
     public AparenciaDoObjeto() { }            // o Godot precisa deste
     // e um construtor com todos os campos, para os testes
 }
+
+[GlobalClass]
+public partial class PortaDaDivisao : Resource
+{
+    [Export] public StringName Nome { get; private set; }
+    [Export] public Rect2I Area { get; private set; } = new(-1, -1, 0, 0);
+    [Export] public Parede Parede { get; private set; } = (Parede)(-1);
+    [Export] public StringName Destino { get; private set; }
+    [Export] public StringName Ponto { get; private set; }
+
+    public PortaDaDivisao() { }               // o Godot precisa deste
+    // e um construtor com todos os campos, para os testes
+}
 ```
 
 | Contrato | O que garante |
 | ---- | ---- |
 | `Divisoes.AreaDe(objeto)` | O retângulo do desenho que está à vista, já com a versão certa. É `null` se o objeto não existe nessa época, não tem desenho ou já foi apanhado |
 | `Divisoes.PontoDeChegada(ponto)` | O mesmo lugar em todas as épocas |
+| `Divisoes.PontoInicial()` | O lugar onde a Inês começa. O movimento usa-o quando `DivisaoPronta` chega com `reinicio` a `true` |
+| `Divisoes.PontosDeChegada()` | Os lugares de todos os pontos da divisão aberta, pela ordem dos dados. O movimento usa o primeiro que estiver livre |
+| `Divisoes.PortaEm(pes)` | A primeira porta cuja área toca no retângulo dos pés, ou `null`. Não diz se está aberta. Para isso, o movimento pergunta `Existe(porta.Destino)` |
+| `Divisoes.ObjetoEm(ponto, candidatos)` | O candidato que se desenha à frente nesse ponto, ou `null`. Ganha o maior `ZIndex`, depois a base mais abaixo e por fim o último da lista. Só contam os objetos à vista |
+| `Divisoes.DefinirContorno(objeto, material)` | Põe o material no objeto, ou retira-o com `null`. É ignorado se o objeto não está à vista |
 | `DivisaoPronta` | Sai com as texturas, as versões e os objetos apanhados já aplicados |
 | Troca com a divisão aberta | Acaba dentro da chamada de `MudancaFixada`. Não emite `DivisaoPronta` nem mexe nas colisões |
 
@@ -196,7 +225,10 @@ A área calcula-se com o lugar, a altura e o tamanho do desenho:
 - Um objeto que não existe, sem desenho ou já apanhado deve ficar com `Visible` a `false`, e não ser libertado, porque pode aparecer quando uma mudança se fixa.
 - Ao receber `MudancaFixada`, as divisões devem usar a época com que a divisão aberta foi carregada, e não a do estado do mundo, que já pode ser a do destino.
 - As divisões nunca devem perguntar a versão de um objeto sem `Marcado`.
-- As divisões nunca devem usar o `Material` dos objetos. Fica livre para o contorno da interação.
+- As divisões só devem mexer no `Material` dos objetos quando a interação chama `DefinirContorno`. O shader e o momento em que aparece são da interação, que nunca recebe o `Sprite2D`.
+- O `Conjunto` deve ser o mesmo `TileSet` que as cenas usam. O validador só lê as fontes dele, e a troca da textura pelas divisões é a única exceção à regra de não alterar os dados.
+- Uma porta que o validador fecha por falta do ponto deve ficar com o destino vazio, numa instância nova.
+- A área de uma porta não é uma colisão. A parede por trás dela continua a ser uma forma em `StaticBody2D`.
 - O validador só deve comparar o `Marcado` e as linhas alteradas com a tabela de consequências depois de a tabela estar validada. O resto do `divisoes.tres` confirma-se antes, pela ordem do ADR-0003.
 - Nenhum dado deve descrever colisões. A cena deve ter uma forma com o nome de cada `Movel`.
 - Os objetos devem apontar para os PNG da época a que a linha diz respeito, e nunca para os originais.
@@ -258,13 +290,16 @@ A área calcula-se com o lugar, a altura e o tamanho do desenho:
 - Haver um `Movel` nos dados sem forma na cena, ou o contrário. Mitigação: um teste de integração compara os nomes.
 - A troca da textura demorar mais numa máquina mais lenta. Mitigação: nas viagens o ecrã está tapado, e numa porta a época não muda, por isso a textura já é a certa e não se escreve outra vez.
 - Alguém pôr um tapete como `Solto`, e ele tapar a Inês. No teste aconteceu com `ZIndex` 0. Mitigação: a espécie `Tapete` e uma captura de ecrã da sala.
+- O contorno de 1 px ficar cortado na borda do desenho, ou apanhar o desenho vizinho num `AtlasTexture`. Mitigação: testar o contorno com a jarra antes de desenhar os outros objetos. Se falhar, cada desenho leva 1 px transparente à volta, que passa a contar para o tamanho que `AreaDe` devolve.
 
-## Requisitos do jogo
+## GDD Requirements Addressed
 
 | Documento | Requisito | Como esta decisão o cumpre |
 | ---- | ---- | ---- |
 | `divisoes-e-variantes-por-epoca.md` (TR-divisoes-001) | Uma planta por divisão, três versões de desenho e as mesmas colisões | Uma cena por divisão, com um só conjunto de colisões em `StaticBody2D`. As texturas dos tiles e as linhas dos objetos dão o desenho de cada época |
 | `divisoes-e-variantes-por-epoca.md` (TR-divisoes-003) | Trocar objetos com a divisão aberta quando uma mudança se fixa | Ao receber `MudancaFixada`, as divisões mudam o desenho e o lugar dos `Sprite2D` dessa mudança, na mesma chamada |
+| `movimento.md` (TR-movimento-005) | Passar uma porta quando os pés lhe tocam e o jogador anda na direção dela, se o destino existir | `PortaEm` dá a área, a parede e o destino. Sem destino nos dados, a porta fica fechada sem erro |
+| `interacao.md` (TR-interacao-001) | O objeto da frente ganha e tem um contorno amarelo | `ObjetoEm` usa a ordem de desenho e `DefinirContorno` põe o material no objeto |
 
 Esta decisão cumpre também o pedido do ADR-0004 de ter o chão sempre por baixo
 da Inês.
@@ -283,9 +318,9 @@ validador, depois a cena da sala com os tiles e as colisões, depois os objetos
 do presente e de 1962 e por fim a troca quando a mudança 1 se fixa. As linhas de
 1994 entram com essa época.
 
-As portas fazem parte da planta, por isso ficam na cena e são iguais em todas as
-épocas. A forma de dizer a que divisão e a que ponto levam não fica decidida
-aqui. Define-se com a passagem pelas portas.
+O desenho e a parede de cada porta ficam na cena, e a área, a parede e o destino
+ficam no `divisoes.tres`. No MVP, a porta da sala aponta para o `quarto`, que
+ainda não está nos dados, por isso está fechada.
 
 ## Como confirmar que funciona
 
@@ -301,6 +336,13 @@ aqui. Define-se com a passagem pelas portas.
 - Um destino para uma época sem texturas é recusado.
 - A Inês nunca fica por baixo do chão nem de um tapete, e fica à frente ou atrás da mesa e da jarra ao mesmo tempo.
 - Depois de duas idas e voltas, as texturas são outra vez as do presente.
+- Na sala do MVP, `PortaEm` devolve a porta quando os pés lhe tocam, `Existe` responde que não e não há erro.
+- Com o rato onde a jarra tapa a mesa, `ObjetoEm` devolve a jarra.
+- O contorno vê-se inteiro num PNG próprio e num `AtlasTexture`, sem partes do desenho vizinho.
+- Uma linha com `NaoExiste` e os outros campos por preencher não dá erro. Uma linha com `Existe` e a altura por preencher dá.
+- Sem o `Conjunto`, a partida não começa.
+- Sem a `DivisaoInicial`, ou com um `PontoInicial` que ela não tem, a partida não começa.
+- O `TileSet` de cada cena é o `Conjunto` dos dados.
 
 ## Referências
 

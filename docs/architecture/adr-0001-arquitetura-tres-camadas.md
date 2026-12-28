@@ -198,7 +198,7 @@ caso de a internet ou o serviço falharem.
 - Uma resposta chegar depois de a cena mudar e mexer num nó que já não existe. Mitigação: cancelar os pedidos e confirmar que o nó ainda existe.
 - O pedido funcionar no editor e falhar no jogo exportado. Mitigação: testar também a versão exportada para Windows.
 
-## Requisitos do jogo
+## GDD Requirements Addressed
 
 | Documento | Requisito | Como esta decisão o cumpre |
 | ---- | ---- | ---- |
@@ -242,7 +242,7 @@ A API é feita em paralelo durante janeiro, como diz o conceito.
 - Código-fonte do Godot 4.7: `GodotSynchronizationContext.cs`, que faz o código depois do `await` voltar à thread principal
 - Documentação da Microsoft: [regras de uso do HttpClient](https://learn.microsoft.com/en-us/dotnet/fundamentals/networking/http/httpclient-guidelines) e [limite de pedidos no ASP.NET Core](https://learn.microsoft.com/en-us/aspnet/core/performance/rate-limit)
 - Documentação do MonsterASP.NET: [diferenças entre o plano gratuito e o pago](https://help.monsterasp.net/getting-started/first-steps/free-vs-premium), [ativar o HTTPS](https://help.monsterasp.net/domains-https/https/lets-encrypt) e [termos de utilização](https://www.monsterasp.net/Terms)
-- Não há outros ADR
+- `docs/architecture/adr-0003-formato-e-validacao-dos-dados.md`, que diz onde ficam os números das escolhas e das opções no jogo
 
 ## Status
 

@@ -31,11 +31,12 @@ pista.
 ### Princípio 2. As consequências são objetos
 
 Uma mudança no passado aparece no presente como um objeto que muda de estado ou
-que surge. No protótipo toda a gente reparou na jarra colada, mas ninguém deu
-pela mancha de humidade que desapareceu, por isso algo que apenas desaparece não
-chega. Como 3 dos 5 jogadores do teste precisaram de uma pista, no primeiro
-regresso ao presente a protagonista fica parada a olhar para a divisão. Ao
-examinar um objeto alterado, diz uma frase curta e cheia de dúvida.
+que surge. No protótipo toda a gente reparou na jarra, que passou de colada a
+inteira, mas ninguém deu pela mancha de humidade que desapareceu, por isso algo
+que apenas desaparece não chega. Como 3 dos 5 jogadores do teste precisaram de
+uma pista, no primeiro regresso ao presente a protagonista fica parada a olhar
+para a divisão. Ao examinar um objeto alterado, diz uma frase curta e cheia de
+dúvida.
 
 É assim que se cumpre o pilar 1, Cada mudança deixa marca. Na dúvida, uma
 consequência é sempre um objeto que muda de estado ou aparece, e nunca um que só
@@ -129,13 +130,15 @@ arredondamento dos cantos batem com os do pack base.
 | ---- | ---- | ---- |
 | Apoio | Paredes, chão, móveis sem interação | Pouco contraste interno, encostados às paredes |
 | Interativo | Gavetas, cartas, objetos a examinar | Mais contraste de claro e escuro, chão livre à volta quando possível, contorno quando está ao alcance |
-| Alterado | Jarra colada, objeto novo no presente | Silhueta nova ou com uma marca partida ou diagonal, e poucos pixels da cor da época que causou a mudança |
+| Alterado | Jarra inteira, objeto novo no presente | Silhueta nova ou com uma marca partida ou diagonal, e poucos pixels da cor da época que causou a mudança |
 | Fotografia | As fotografias que levam a outra época | Retângulo com moldura clara, a única forma assim na casa. As fotografias de família têm moldura escura, para não se confundirem com elas |
 
 Como a casa é feita de horizontais, verticais e cantos suaves, uma linha diagonal
 ou partida salta à vista sem precisar de texto. Por isso os objetos alterados
-levam sempre uma marca deste tipo, como uma racha, um remendo ou uma peça a mais.
-Isto serve o pilar 3, Curiosidade que vira culpa, porque mesmo uma mudança boa deixa marca.
+levam uma marca deste tipo, como uma racha, um remendo ou uma peça a mais, ou
+mudam de silhueta. A jarra é o caso contrário: a original é que está colada, e a
+alterada nota-se por estar inteira e pelos pixels da cor de 1962. Isto serve o
+pilar 3, Curiosidade que vira culpa, porque mesmo uma mudança boa deixa um sinal.
 
 As fotografias de cada época têm um formato próprio. As de 1962 têm a borda
 recortada típica da altura, e as de 1994 têm cantos redondos e a data impressa
@@ -187,7 +190,7 @@ todas as épocas. Assim destaca-se em qualquer divisão, e no presente é a úni
 
 | Uso | Cor | Reforço sem cor |
 | ---- | ---- | ---- |
-| Alcance de interação | Contorno de 1 px em #fff0a0 | Pulsa devagar e o cursor muda para uma lupa |
+| Alcance de interação | Contorno de 1 px em #fff0a0 | Pulsa devagar e o cursor muda para uma lupa ou uma mão, conforme a ação |
 | Objeto alterado no presente | Poucos pixels da cor da época que o causou | Silhueta nova ou marcada e a frase da protagonista |
 | Flash de 1962 | #e8c890, claro e pouco saturado | Ícone da fotografia de borda recortada |
 | Flash de 1994 | #e0603a, médio e saturado | Ícone da fotografia de cantos redondos |
@@ -305,6 +308,7 @@ Figma tem de respeitar esta secção.
 | Janela padrão | 1280x720 (escala ×2) |
 | Ecrã cheio | 1920x1080 (escala ×3) |
 | Tamanho máximo de uma divisão | 20x11 tiles, para caber num ecrã |
+| Faixa por baixo da divisão | 8 px em #3a2c35, porque 11 tiles têm 352 px e o ecrã 360 |
 
 A escala é sempre inteira, para os pixels ficarem todos do mesmo tamanho. O jogo é
 desenhado a 640x360 e depois ampliado (modo `viewport`). Cada divisão cabe num
@@ -380,9 +384,8 @@ secção 4).
 | Modo de escala | `viewport`, com escala inteira |
 
 Os `.import` atuais já estão sem mipmaps e em `Lossless`. O filtro `Nearest` e as
-definições da janela ainda não estão no projeto. Os nomes exatos destas
-definições no Godot 4.7 têm de ser confirmados no editor quando forem
-configuradas.
+definições da janela ainda não estão no projeto. Os nomes destas definições no
+Godot 4.7 estão no ADR-0004.
 
 ### Orçamento
 

@@ -26,7 +26,7 @@ As divisões e variantes por época são o sistema que põe no ecrã a divisão 
 5. Carregar segue esta ordem: ler a época no estado do mundo, montar a planta, aplicar o desenho da época, perguntar a versão de cada objeto marcado, retirar os objetos já apanhados e avisar que a divisão está pronta, com a divisão, a época e se o carregamento foi pedido por uma partida nova. A divisão nunca se vê a meio.
 6. As divisões não leem as flags. Recebem "original" ou "alterada" e escolhem o desenho da sua época.
 7. Se uma mudança se fixa com a divisão aberta, os objetos trocam nesse momento.
-8. Em qualquer época, passa-se entre divisões pelas portas, a andar contra elas, e a época mantém-se. A troca não usa o fade da viagem. A porta de uma divisão que ainda não existe está fechada: não abre e não há erro. Antes de pedir o carregamento, o movimento pergunta às divisões se o destino existe e, se não existe, não faz o pedido.
+8. Em qualquer época, passa-se entre divisões pelas portas, a andar contra elas, e a época mantém-se. A troca não usa o fade da viagem. A porta de uma divisão que ainda não existe está fechada: não abre e não há erro. No MVP, a porta da sala dá para o quarto, que ainda não existe, por isso está fechada. As outras ligações entre divisões escolhem-se no vertical slice. Antes de pedir o carregamento, o movimento pergunta às divisões se o destino existe e, se não existe, não faz o pedido.
 9. A visita conta quando a Inês entra, por uma fotografia ou por uma porta, na divisão da mudança do destino da viagem. As outras divisões não contam. Quem a marca é a viagem no tempo. Numa chegada por fotografia, marca-a antes de a divisão carregar, pela ordem da regra 5 do GDD da viagem. Numa entrada por uma porta, marca-a a partir do aviso de divisão pronta.
 10. A caixa com as fotografias está na sala, em cima da mesa da jarra e ao lado dela, para o primeiro clique ser perto da jarra. Tanto a caixa como as fotografias de viagem só existem no presente. Um objeto apanhado deixa de aparecer nesse momento e não volta a aparecer nessa partida.
 11. Os objetos que a história não situava ficam assim: fotografia da Teresa e do Rui na sala, ferramentas do Artur no escritório, marcas da altura na porta da cozinha e caderno da Amélia no quarto. As fotografias de família e a carta emoldurada da mudança 2 têm moldura escura. A moldura clara fica só para as fotografias de viagem, que continuam a ser a única forma assim na casa.
@@ -56,15 +56,16 @@ As divisões e variantes por época são o sistema que põe no ecrã a divisão 
 ## Casos limite
 
 - Se a divisão ou o ponto de chegada pedidos não existem nos dados: nada carrega, a Inês fica onde está e fica um erro registado. As divisões respondem se existem antes de a viagem escrever no estado do mundo.
-- Se falta o desenho da versão alterada numa época: mostra-se a original e fica um erro registado.
-- Se falta o desenho original de um objeto que os dados dizem existir nessa época: o objeto não aparece, a colisão mantém-se e fica um erro registado.
+- Se o desenho da versão alterada numa época está por preencher nos dados: mostra-se a original e fica um erro registado.
+- Se está por preencher o desenho original de um objeto que os dados dizem existir nessa época: o objeto não aparece, a colisão mantém-se e fica um erro registado.
+- Se os dados apontam para um ficheiro de desenho que já não existe: os dados são recusados e a partida não começa.
 - Se os dados dizem que um objeto não existe numa época: não aparece e não há erro.
 - Se um objeto da divisão não está marcado nos dados: é decoração e não se pergunta a versão dele.
 - Se o aviso de mudança é de um objeto de outra divisão: é ignorado. A versão certa é lida quando essa divisão carregar.
-- Se um valor muda durante o carregamento: as versões são confirmadas antes do aviso de divisão pronta.
+- Se um valor muda entre o aviso de reinício e o carregamento da sala: a sala lê o estado do mundo quando carrega, por isso mostra o valor novo.
 - Se a época do pedido é diferente da do estado do mundo: carrega a do estado do mundo e fica um erro registado.
 - Se chega um pedido para carregar enquanto outro decorre: é recusado e quem pede fica a saber. A viagem confirma que pode carregar antes de escrever no estado do mundo.
-- Se começa uma partida nova: o aviso de reinício do estado do mundo faz a sala voltar a carregar no presente, com a caixa e as fotografias no lugar. A sala só começa a carregar no frame seguinte ao aviso, para o inventário já estar vazio. Se houver um carregamento a decorrer, recomeça no presente, e o carregamento interrompido não emite o aviso de divisão pronta.
+- Se começa uma partida nova: o aviso de reinício do estado do mundo faz a sala voltar a carregar no presente, com a caixa e as fotografias no lugar. A sala só começa a carregar depois de todos os sistemas receberem o aviso, para o inventário já estar vazio. Se já houver um carregamento por fazer, continua a ser um só, no presente, com um só aviso de divisão pronta.
 - Se a Inês passa por portas no passado e depois regressa: aparece no presente na divisão onde estava, no mesmo sítio. Como as colisões são iguais nas três épocas, os móveis nunca ocupam esse sítio. Só uma personagem o pode ocupar, e as personagens não são deste sistema.
 - Se entra por uma porta numa divisão cuja mudança não é a do destino: a visita não conta.
 
@@ -108,7 +109,7 @@ As divisões e variantes por época são o sistema que põe no ecrã a divisão 
 4. Dado a mudança 1 por decidir ou manteve, quando a sala carrega no presente, então a jarra está colada e a fotografia mostra a Teresa e o Rui. Dado mudou, a jarra está inteira e a fotografia mostra só o Rui. Teste: integração, com captura de cada versão.
 5. Dado a sala em 1962 e a mudança 1 por decidir, quando a mudança se fixa como mudou, então a jarra troca sem a divisão voltar a carregar. Teste: integração.
 6. Dado um pedido de carregamento, quando a divisão avisa que está pronta, então a época e as versões já estão aplicadas, e há um só aviso, com a divisão, a época e se o carregamento foi pedido por uma partida nova. Teste: automático.
-7. Dado um valor que muda durante o carregamento, quando chega o aviso de divisão pronta, então o objeto mostra o valor novo. Teste: automático.
+7. Dado uma partida nova com a sala ainda por carregar, quando um valor muda antes do aviso de divisão pronta, então o objeto mostra o valor novo. Teste: automático.
 8. Dado uma divisão ou um ponto de chegada que não existe, quando é pedido, então a resposta é que não existe, a divisão atual mantém-se e fica um erro registado. Teste: automático.
 9. Dado um objeto sem o desenho alterado numa época, quando a versão pedida é alterada, então mostra-se o original e fica um erro registado. Sem o desenho original, o objeto não aparece, a colisão mantém-se e fica um erro registado. Um objeto que os dados dizem não existir não aparece e não fica nenhum erro. Teste: automático.
 10. Dado um carregamento a decorrer, quando chega outro pedido, então é recusado, quem pede recebe a recusa e o carregamento em curso continua. Teste: automático.
@@ -136,6 +137,6 @@ Os objetos das outras divisões (regra 11) só se podem testar quando essas divi
 | Onde se guarda o candeeiro aceso ou apagado na sala de 1962? O MVP não o acende (decidido a 2026-12-27) | GDD da introdução | No vertical slice |
 | Quem impede fazer uma mudança sem a visita marcada? | GDD da interação | No vertical slice |
 | Quem põe as personagens nas divisões do passado? | GDD do diálogo | No vertical slice |
-| Que exemplo de objeto alterado deve dar o guia de arte? Hoje dá a jarra colada, mas no estado do mundo colada é a original | Guia de arte | Antes de desenhar a jarra |
+| Que exemplo de objeto alterado deve dar o guia de arte? | Decidido no guia de arte: a jarra inteira, porque no estado do mundo a colada é a original | Decidido a 2026-12-28 |
 | Que divisões entram no vertical slice? Proposta: sala e quarto, por causa da mudança 2 | Planeamento | Antes do vertical slice |
-| Como se garante que quem exporta o jogo tem o pack Graduation Cat, se ele não está no repositório? | Decidido: o README explica como fazer o download do pack | Decidido a 2026-12-28 |
+| Como se garante que quem exporta o jogo tem o pack Graduation Cat, se ele não está no repositório? | Decidido: as versões por época estão no repositório, e só o pack original fica de fora | Decidido a 2026-12-28 |

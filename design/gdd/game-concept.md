@@ -279,10 +279,10 @@ que foi ela a causa. A história completa está em
 
 - Se dá para usar um addon de diálogo com C#. O protótipo não tinha diálogos, por isso fica decidido quando se fizer o sistema de diálogos.
 - Quantas fotografias há por divisão. O protótipo só tinha uma divisão com uma fotografia, por isso continua em aberto até ao vertical slice.
-- Que pack usar como base da casa e com que resolução de sprites. Fica decidido na identidade visual, agora que a perspetiva é a vista de cima.
 
 A perspetiva ficou decidida no protótipo: vista de cima, que funciona bem com o
-movimento por WASD.
+movimento por WASD. O pack base e a resolução ficaram decididos na identidade
+visual: Graduation Cat, em tiles de 32x32.
 
 ## MVP
 
