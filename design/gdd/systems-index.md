@@ -75,15 +75,15 @@ desligar o flash. Os reforços sem cor, como ícones, marcadores e contornos, n�
 são uma definição e estão sempre ativos. Os finais tratam da última escolha e
 dos 2 ou 3 finais.
 
-A gravação guarda e carrega a partida, e também o ID anónimo do jogador. A base
-de dados é em SQL Server e guarda a escolha, a opção e o ID anónimo. A API é uma
-ASP.NET Core Web API que recebe as escolhas do jogo e as guarda na base de
-dados. As estatísticas de escolhas são a parte do jogo que envia as escolhas e
-mostra as percentagens no fim de cada capítulo. Sem ligação aparece
-"estatísticas indisponíveis" e o jogo continua, e as escolhas ficam num ficheiro
-local até poderem ser enviadas. O áudio tem um tema por época, som ambiente e
-efeitos de interação. A cache local em SQLite troca esse ficheiro por uma base de
-dados, e só a faço se sobrar tempo.
+A gravação guarda e carrega a partida. O ID anónimo do jogador fica num ficheiro
+à parte, a cargo do cliente da API. A base de dados é em SQL Server e guarda a
+escolha, a opção e o ID anónimo. A API é uma ASP.NET Core Web API que recebe as
+escolhas do jogo e as guarda na base de dados. As estatísticas de escolhas são a
+parte do jogo que envia as escolhas e mostra as percentagens no fim de cada
+capítulo. Sem ligação aparece "estatísticas indisponíveis" e o jogo continua, e
+as escolhas ficam num ficheiro local até poderem ser enviadas. O áudio tem um
+tema por época, som ambiente e efeitos de interação. A cache local em SQLite
+troca esse ficheiro por uma base de dados, e só a faço se sobrar tempo.
 
 Um capítulo segue uma mudança principal, do mistério até à consequência. São 4
 capítulos e um final, descritos em `design/narrative/historia.md`.
@@ -141,21 +141,21 @@ fotografia.
 | 2 | Viagem no tempo | MVP | Feature | M |
 | 3 | Divisões e variantes por época | MVP | Core | M |
 | 4 | Inventário | MVP | Core | S |
-| 5 | Movimento | MVP | Feature | S |
-| 6 | Interação | MVP | Feature | M |
+| 5 | Movimento | MVP | Core | S |
+| 6 | Interação | MVP | Core | M |
 | 7 | Feedback de consequências | MVP | Presentation | M |
 | 8 | Interface e menus | MVP | Presentation | M |
-| 9 | Introdução | MVP | Polish | S |
+| 9 | Introdução | MVP | Presentation | S |
 | 10 | Diálogo | Vertical Slice | Feature | M |
 | 11 | Caderno de pistas | Vertical Slice | Feature | M |
 | 12 | Definições e acessibilidade | Vertical Slice | Foundation | S |
 | 13 | Finais | Alpha | Feature | M |
-| 14 | Gravação | Alpha | Feature | M |
-| 15 | Base de dados | Alpha | Foundation | S |
-| 16 | API | Alpha | Core | M |
+| 14 | Gravação | Alpha | Foundation | M |
+| 15 | Base de dados | Alpha | Fora do jogo | S |
+| 16 | API | Alpha | Fora do jogo | M |
 | 17 | Estatísticas de escolhas | Alpha | Feature | M |
 | 18 | Áudio | Full Vision | Presentation | S |
-| 19 | Cache local SQLite | Full Vision | Polish | S |
+| 19 | Cache local SQLite | Full Vision | Foundation | S |
 
 O esforço é só para escrever o GDD: S é uma sessão de trabalho, M são 2 ou 3 e L
 são 4 ou mais.
@@ -191,4 +191,4 @@ com o que o MVP usa, e cada um é completado quando o sistema for implementado.
 - [x] Escrever o GDD do estado do mundo
 - [x] Escrever o GDD da viagem no tempo
 - [ ] Escrever e rever os restantes GDD do MVP
-- [ ] Definir a arquitetura quando os GDD do MVP estiverem prontos
+- [x] Definir a arquitetura quando os GDD do MVP estiverem prontos

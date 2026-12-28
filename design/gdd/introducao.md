@@ -9,7 +9,7 @@
 
 A introdução ensina a mexer na casa e a viajar no tempo com folhas curtas que só aparecem quando o jogador precisa delas. Nunca explica o que mudou, para que seja ele a ligar a consequência ao que fez. Sem ela, quem não está habituado aos comandos pode perder essa ligação.
 
-Camada: Polish. Prioridade: MVP. Depende de: movimento, interação, viagem no tempo, estado do mundo e, de forma suave, interface e menus.
+Camada: Presentation. Prioridade: MVP. Depende de: movimento, interação, viagem no tempo, estado do mundo e, de forma suave, interface e menus.
 
 ## Visão geral
 

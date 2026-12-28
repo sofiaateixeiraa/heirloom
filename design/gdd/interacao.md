@@ -9,7 +9,7 @@
 
 A interação deixa o jogador examinar, apanhar e usar com o rato os objetos que a Inês tem perto, e é por ela que se fazem as mudanças no passado. É a forma de descobrir o que a casa guarda. Sem ela, só se podia andar pela casa.
 
-Camada: Feature. Prioridade: MVP. Depende de: movimento, divisões e variantes por época, inventário e estado do mundo.
+Camada: Core. Prioridade: MVP. Depende de: movimento, divisões e variantes por época, inventário e estado do mundo.
 
 ## Visão geral
 

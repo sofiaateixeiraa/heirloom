@@ -9,7 +9,7 @@
 
 O movimento deixa o jogador andar com a Inês pela casa com WASD ou as setas, com colisões iguais nas três épocas e a câmara fixa. É a forma de explorar a casa e chegar perto do que mudou. Sem ele, o jogo seria um cenário onde só se clicava.
 
-Camada: Feature. Prioridade: MVP. Depende de: divisões e variantes por época e, de forma suave, inventário.
+Camada: Core. Prioridade: MVP. Depende de: divisões e variantes por época e, de forma suave, inventário.
 
 ## Visão geral
 

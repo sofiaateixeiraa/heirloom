@@ -2,7 +2,7 @@
 
 > **Estado**: Aceite\
 > **Criado**: 2026-12-20\
-> **Atualizado**: 2026-12-21\
+> **Atualizado**: 2026-12-28\
 > **Conceito**: `design/gdd/game-concept.md`
 
 ## Resumo
@@ -263,7 +263,7 @@ Accepted
 | **Engine** | Godot 4.7.2 (C#, .NET 8) |
 | **Domain** | Networking |
 | **Layer** | Foundation |
-| **Knowledge Risk** | HIGH, porque o 4.7 é posterior ao que o modelo conhece (VERSION.md). O módulo de rede da referência não lista alterações, mas só cobre o multiplayer do Godot (ENet e RPC), que este jogo não usa |
+| **Knowledge Risk** | HIGH, porque o 4.7 é recente e várias APIs mudaram desde o 4.3 (VERSION.md). O módulo de rede da referência não lista alterações, mas só cobre o multiplayer do Godot (ENet e RPC), que este jogo não usa |
 | **References Consulted** | `docs/engine-reference/godot/VERSION.md`, `breaking-changes.md`, `deprecated-apis.md` e `modules/networking.md`. Fora da referência, a documentação do Godot, o código-fonte do 4.7 e a documentação da Microsoft (ligações em Referências) |
 | **Post-Cutoff APIs Used** | Nenhuma. O `HttpClient` faz parte do .NET 8. A referência do projeto não cobre pedidos HTTP em C#, por isso foi confirmado na documentação oficial, e os guias de migração do 4.5, 4.6 e 4.7 não indicam alterações que o afetem |
 | **Verification Required** | Chamar uma API local a partir do jogo em C# sem bloquear a imagem. Confirmar que funciona no jogo exportado para Windows. Ver o que acontece com a API desligada e com a API lenta |
