@@ -83,8 +83,8 @@ A área dos pés tem 16x8 px, para caber com folga nos caminhos de 32 px.
 - Se começa uma partida nova: os bloqueios mantêm-se até quem os pediu os libertar, e ela é colocada no ponto de chegada de início.
 - Se o destino da porta não existe ou o pedido é recusado: a Inês fica onde está, e só se volta a tentar depois de o jogador soltar a tecla ou de os pés deixarem a porta.
 - Se a Inês chega a uma porta na diagonal: passa se uma das duas teclas for na direção da porta.
-- Se chega um bloqueio durante a mudança de divisão: a mudança acaba e ela fica bloqueada na divisão nova.
-- Se começa uma partida nova durante a mudança de divisão: a passagem pela porta é abandonada e, quando a sala fica pronta, a Inês vai para o ponto de chegada de início e não para o da porta.
+- Se um sistema pede um bloqueio ao receber o aviso de divisão pronta: a mudança acaba e ela fica bloqueada na divisão nova.
+- Se a Inês chega a uma porta com a sala de uma partida nova ainda por carregar: o pedido é recusado e, quando a sala fica pronta, ela vai para o ponto de chegada de início e não para o da porta.
 - Se pedem para colocar a Inês num sítio fora do chão ou em cima de um móvel: vai para o primeiro ponto de chegada livre da divisão e fica um erro registado.
 - Se a velocidade no ficheiro de dados está fora de 80 a 160 px/s: usa o limite mais próximo e fica um aviso registado.
 
@@ -146,9 +146,9 @@ A área dos pés tem 16x8 px, para caber com folga nos caminhos de 32 px.
 17. Dado um bloqueio ativo, quando começa uma partida nova, então o bloqueio mantém-se e a Inês está no ponto de chegada de início. Teste: automático.
 18. Dado a Inês parada, quando começa a andar, então há um só aviso de que começou. Teste: automático.
 19. Vertical Slice. Dado duas divisões ligadas, quando a Inês passa a porta a direito ou na diagonal em 1962, então aparece no ponto de chegada da porta, de costas para ela, em 1962, sem voltar logo para trás. Teste: integração.
-20. Vertical Slice. Dado um bloqueio que chega durante a mudança de divisão, então a mudança acaba e a Inês fica parada na divisão nova. Teste: automático.
+20. Vertical Slice. Dado um sistema que pede um bloqueio ao receber o aviso de divisão pronta, quando a Inês passa uma porta, então a mudança acaba e a Inês fica parada na divisão nova. Teste: automático.
 21. Vertical Slice. Dado um pedido de divisão recusado, quando a Inês passa a porta, então fica onde estava, pode voltar a andar e o pedido só se repete depois de o jogador soltar a tecla ou de os pés deixarem a porta. Teste: automático.
-22. Vertical Slice. Dado uma partida nova durante a mudança de divisão, quando a sala fica pronta, então a Inês está no ponto de chegada de início, virada para baixo. Teste: automático.
+22. Vertical Slice. Dado uma partida nova com a sala ainda por carregar, quando a Inês chega a uma porta, então o pedido é recusado e, quando a sala fica pronta, ela está no ponto de chegada de início, virada para baixo. Teste: automático.
 
 ## Questões em aberto
 

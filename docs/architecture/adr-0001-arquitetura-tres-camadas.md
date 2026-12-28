@@ -193,12 +193,12 @@ caso de a internet ou o serviço falharem.
 - Dados falsos nas percentagens. Mitigação: a API valida tudo, limita os pedidos e só conta a primeira partida de cada jogador. Aceito este risco porque é um projeto de curso.
 - O ficheiro dos pedidos por enviar perder-se ou ficar estragado. Mitigação: o jogo começa um novo e continua, e só se perdem as escolhas que lá estavam.
 - O servidor estar desligado na defesa. Mitigação: ligá-lo antes e ter dados de exemplo carregados.
-- O catálogo da base de dados e o do jogo ficarem diferentes. Mitigação: os números das escolhas e das opções estão num ficheiro de dados do jogo, e só se mudam juntamente com `database/dados_iniciais.sql`.
+- O catálogo da base de dados e o do jogo ficarem diferentes. Mitigação: os números das escolhas estão num ficheiro de dados do jogo e os das opções no enum `ValorMudanca` (ADR-0003). Só se mudam juntamente com `database/dados_iniciais.sql`.
 - O ID é persistente. Mitigação: não se guarda mais nada que identifique a pessoa, e apagar um jogador apaga as suas partidas e respostas.
 - Uma resposta chegar depois de a cena mudar e mexer num nó que já não existe. Mitigação: cancelar os pedidos e confirmar que o nó ainda existe.
 - O pedido funcionar no editor e falhar no jogo exportado. Mitigação: testar também a versão exportada para Windows.
 
-## Requisitos do jogo
+## GDD Requirements Addressed
 
 | Documento | Requisito | Como esta decisão o cumpre |
 | ---- | ---- | ---- |
@@ -242,7 +242,7 @@ A API é feita em paralelo durante janeiro, como diz o conceito.
 - Código-fonte do Godot 4.7: `GodotSynchronizationContext.cs`, que faz o código depois do `await` voltar à thread principal
 - Documentação da Microsoft: [regras de uso do HttpClient](https://learn.microsoft.com/en-us/dotnet/fundamentals/networking/http/httpclient-guidelines) e [limite de pedidos no ASP.NET Core](https://learn.microsoft.com/en-us/aspnet/core/performance/rate-limit)
 - Documentação do MonsterASP.NET: [diferenças entre o plano gratuito e o pago](https://help.monsterasp.net/getting-started/first-steps/free-vs-premium), [ativar o HTTPS](https://help.monsterasp.net/domains-https/https/lets-encrypt) e [termos de utilização](https://www.monsterasp.net/Terms)
-- Não há outros ADR
+- `docs/architecture/adr-0003-formato-e-validacao-dos-dados.md`, que diz onde ficam os números das escolhas e das opções no jogo
 
 ## Status
 

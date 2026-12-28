@@ -1,6 +1,6 @@
 # Arquitetura do Heirloom
 
-> **Estado**: Rascunho\
+> **Estado**: Aceite\
 > **Criado**: 2026-12-28\
 > **Atualizado**: 2026-12-28
 
@@ -19,7 +19,7 @@ baixo dela, e o estado do mundo e os outros sistemas nunca saem da árvore.
 | Versão | 1 |
 | Motor | Godot 4.7.2 com C# (.NET 8) |
 | GDD cobertos | `estado-do-mundo.md`, `viagem-no-tempo.md`, `divisoes-e-variantes-por-epoca.md`, `inventario.md`, `movimento.md`, `interacao.md`, `feedback-de-consequencias.md`, `interface-e-menus.md`, `introducao.md`, mais `game-concept.md` e `systems-index.md` |
-| ADR referidos | ADR-0001 |
+| ADR referidos | ADR-0001, ADR-0002, ADR-0003, ADR-0004, ADR-0005 |
 | Workflow | `standard`: só os ADR críticos são obrigatórios |
 
 ## Riscos do motor
@@ -32,9 +32,9 @@ código.
 | Domínio | Risco | O que muda para este jogo | Sistemas afetados |
 | ---- | ---- | ---- | ---- |
 | UI | Alto | No 4.6 o foco do rato e o do teclado separaram-se. As folhas não dependem de `grab_focus`, o marcador da seleção é do próprio sistema e segue o rato e as setas | Interface, inventário, interação |
-| Input | Alto | No 4.7 o rato e o teclado deixaram de ter o dispositivo `0`. Os eventos identificam-se pelo tipo. As teclas de andar usam a posição física, a confirmar num teclado AZERTY | Movimento, inventário, interface |
+| Input | Alto | No 4.7 o rato e o teclado deixaram de ter o dispositivo `0`. Os eventos identificam-se pelo tipo. As teclas de andar usam a posição física, já vista num teste e a confirmar num teclado AZERTY | Movimento, inventário, interface |
 | Core | Alto | `ChangeSceneToFile` liberta a cena no fim do frame, e `Duplicate(true)` deixou de copiar recursos externos no 4.5. O JSON devolve os inteiros como decimais | Estado do mundo, divisões, dados de jogo, gravação |
-| Rendering 2D | Alto | No 4.7 as linhas de `CanvasItem` deixaram de ter antialiasing. O contorno amarelo é um shader ou um sprite, nunca uma linha desenhada | Interação |
+| Rendering 2D | Alto | No 4.7 as linhas de `CanvasItem` deixaram de ter antialiasing. O contorno amarelo é um shader posto no objeto (ADR-0005), nunca uma linha desenhada | Interação |
 | Physics 2D | Baixo | Sem alterações para 2D depois do 4.3 | Movimento |
 | Rede | Baixo | Usa o `HttpClient` do .NET, fora do motor (ADR-0001) | Cliente da API |
 
@@ -94,7 +94,7 @@ nó próprio, pelo sistema das divisões. Não se usa `ChangeSceneToFile`.
 Esta solução foi escolhida em vez dos autoloads por duas razões:
 
 - Não há singletons. O Jogo passa a cada sistema as referências de que ele precisa, como pedem as normas de código, e os testes podem criar cada sistema sozinho.
-- O arranque fica garantido pelo próprio Godot. O `_Ready` dos filhos corre antes do `_Ready` do pai, por isso, quando o Jogo pede a partida nova, todos os sistemas já estão à escuta. É isto que o estado do mundo exige para o aviso de reinício. Com autoloads, o aviso teria de esperar pela cena principal.
+- O arranque tem uma ordem fixa. O `_Ready` dos filhos corre antes do `_Ready` do pai, por isso os sistemas já existem quando o Jogo os liga. O Jogo só pede a partida nova depois de chamar o `Iniciar` de todos, e nesse momento já estão à escuta. É isto que o estado do mundo exige para o aviso de reinício. Com autoloads, o aviso teria de esperar pela cena principal.
 
 A alternativa de escrever o estado em classes C# sem `Node`, com eventos de C#,
 foi rejeitada porque os GDD contam com sinais do Godot. O estado do mundo é um
@@ -113,7 +113,7 @@ cada um desses sistemas tem a sua instância. O dono continua a ser o sistema.
 | ---- | ---- | ---- | ---- | ---- |
 | Jogo | A árvore de `Jogo.tscn`, a ligação entre sistemas e a ordem do arranque | Nada | Todos os sistemas | `Node._Ready`, `ProcessMode` |
 | Estado do mundo | A época, o valor das 4 mudanças, as visitas, os exames, os marcos e a tabela de consequências carregada | Perguntas, operações de escrita e um sinal por cada alteração | Dados de jogo | `Node`, `[Signal]` |
-| Dados de jogo | Carregar e validar a tabela, os destinos, os objetos, as divisões, os tempos, as folhas, os anos e o tema | Os dados validados, só para leitura | Nada | `ResourceLoader`, `Resource` ⚠️ |
+| Dados de jogo | Carregar e validar a tabela, os destinos, os objetos, as divisões, os tempos, as frases, as folhas, os anos e o tema | Os dados validados, só para leitura | Nada | `ResourceLoader`, `Resource` ⚠️ |
 | Gravação (Alpha) | O ficheiro do save em `user://` e a lista de quem guarda dados | `IGuardavel`, guardar e carregar | Os `IGuardavel` | `FileAccess`, `Json` ⚠️ |
 | Definições (VS) | As opções, em `user://` | Os valores e um sinal de alteração | Nada | `ConfigFile` |
 | Cliente da API (Alpha) | O `HttpClient`, o ficheiro dos pedidos por enviar e o do ID anónimo | `IClienteApi` | Nada | `System.Net.Http`, `FileAccess` |
@@ -126,7 +126,7 @@ um jogo novo.
 
 | Módulo | É dono de | Expõe | Consome | APIs do motor |
 | ---- | ---- | ---- | ---- | ---- |
-| Divisões | A divisão aberta, o estado do carregamento e as versões aplicadas | Se uma divisão existe, carregar, pontos de chegada, área de cada objeto e o sinal de divisão pronta | Estado do mundo, inventário, dados | `PackedScene.Instantiate`, `TileMapLayer`, `Sprite2D`, `CallDeferred` |
+| Divisões | A divisão aberta, o estado do carregamento e as versões aplicadas | Se uma divisão existe, carregar, pontos de chegada, portas, área de cada objeto, o objeto da frente num ponto, o contorno e o sinal de divisão pronta | Estado do mundo, inventário, dados | `PackedScene.Instantiate`, `TileMapLayer` (só o desenho), `TileSetAtlasSource` (a textura da época), `StaticBody2D` (as colisões), `Sprite2D`, `SceneTree.ProcessFrame` |
 | Movimento | O corpo da Inês, a posição, a direção e os bloqueios do andar | Posição, colocar, se um sítio está livre, bloquear e libertar, e o sinal de começou a andar | Divisões, inventário, dados | `CharacterBody2D.MoveAndSlide`, `Input.GetVector` ⚠️, `PhysicsDirectSpaceState2D`, `YSortEnabled` |
 | Inventário | A lista, os bloqueios e a folha do inventário | Apanhar, se já foi apanhado, se está aberto, bloquear e libertar, e os sinais de apanhado, usado e aberto | Estado do mundo, dados | `_Input`, `SetInputAsHandled`, `Control` ⚠️, `Tween` |
 | Interação | Os objetos examinados por época, a etiqueta da frase, a janela de confirmação e os bloqueios dos cliques | Pedir uma frase, pedir confirmação, bloquear e libertar, e os sinais de examinado, apanhado e mudado | Movimento, divisões, inventário, estado do mundo, dados | `Input.SetCustomMouseCursor`, `ShaderMaterial` ⚠️, `Control` ⚠️ |
@@ -173,11 +173,11 @@ nada, só ouve os avisos deles.
 
 ```text
 ⚠️ Control (foco e seleção nas folhas): Godot 4.6, foco duplo, ALTO
-   Confirmado em: modules/ui.md. Comportamento: POR CONFIRMAR
+   Confirmado em: modules/ui.md e num teste no 4.7.2. As folhas não usam foco (ADR-0004)
 ⚠️ Input.GetVector com teclas físicas: Godot 4.7, IDs de dispositivo, ALTO
-   Confirmado em: modules/input.md. Comportamento: POR CONFIRMAR (AZERTY)
+   Confirmado em: modules/input.md e num teste no 4.7.2. Falta um teclado AZERTY (ADR-0004)
 ⚠️ Contorno amarelo: Godot 4.7, linhas de CanvasItem sem antialiasing, ALTO
-   Confirmado em: breaking-changes.md. Usar um shader ou um sprite
+   Confirmado em: breaking-changes.md. O contorno é um shader (ADR-0005)
 ⚠️ Resource dos dados: Godot 4.5, Duplicate(true), ALTO
    Confirmado em: modules/core.md. Os dados nunca se alteram em execução
 ⚠️ Json no save: os inteiros voltam como decimais
@@ -197,7 +197,8 @@ nada, só ouve os avisos deles.
 ```text
 Godot abre Jogo.tscn (os filhos fazem _Ready sem dependências)
 Jogo._Ready:
-  1. Dados.Carregar()            valida tudo e, se uma tabela é recusada, regista o erro
+  1. Dados.Carregar()            valida tudo e, se um ficheiro essencial é recusado,
+                                 mostra a mensagem de erro e para aqui (ADR-0003)
   2. Estado.Iniciar(dados)
   3. Inventario.Iniciar(estado, dados)
   4. Divisoes.Iniciar(estado, inventario, dados)
@@ -207,7 +208,8 @@ Jogo._Ready:
   8. Interface, Feedback e Introducao .Iniciar(...)
   9. Estado.NovaPartida()  -> sinal PartidaNova, com todos já à escuta
        Inventario esvazia
-       Divisoes, no frame seguinte, carrega a sala no presente -> DivisaoPronta
+       Divisoes, no ProcessFrame seguinte, carrega a sala no presente
+         -> DivisaoPronta(sala, Presente, reinicio = true)
        Movimento coloca a Inês no ponto de início
        Viagem emite ReinicioConcluido -> Introducao começa a contar
 ```
@@ -223,6 +225,7 @@ _Process: a interação atualiza o contorno e o cursor, o feedback e a introduç
 Desenho por CanvasLayer, de baixo para cima:
   0 casa (YSort)  1 flash e ano  2 folhas da introdução  3 etiqueta da frase
   4 inventário  5 pausa  6 confirmação  7 cobertura do papel da viagem
+  8 mensagem de erro, só se os dados forem recusados no arranque
 ```
 
 A ordem da entrada resolve quem fica com cada tecla. O inventário trata o I e o
@@ -236,6 +239,10 @@ A pausa usa `SceneTree.Paused`. A casa, o feedback e a introdução ficam
 confirmação da saída funciona com o jogo parado. Os `Tween` criados por um nó
 param com ele. Quando a janela perde o foco, o jogo não entra em pausa: só a
 Inês e os tempos da introdução é que param.
+
+As regras completas estão no ADR-0004: quem fica com cada tecla em cada
+situação, o modo de cada sistema na pausa e o nó `Casa`, que junta a Inês e a
+divisão aberta para a ordenação por Y funcionar.
 
 ### Uma ida ao passado
 
@@ -315,11 +322,14 @@ public partial class EstadoDoMundo : Node, IGuardavel
     public Epoca Epoca { get; }
     public ValorMudanca ValorDe(int mudanca);
     public bool EstaAtiva(int mudanca);
-    public bool ExameMarcado(int mudanca);
-    public bool MarcoAtingido(Marco marco);
+    public bool TemVisita(int mudanca);
+    public bool TemExame(int mudanca);
+    public bool TemMarco(Marco marco);
     public Versao VersaoDe(StringName objeto, Epoca epoca);
     public int MudancaDe(StringName objeto);        // 0 se o objeto não depende de nenhuma
     public Epoca EpocaDaMudanca(int mudanca);
+    public StringName DivisaoDaMudanca(int mudanca);  // a do passado, onde a mudança se faz
+    public bool TemConsequencia(int mudanca, StringName divisao); // há objetos dela no presente
 
     public bool DefinirEpoca(Epoca epoca);          // só a viagem
     public bool MarcarVisita(int mudanca);          // só a viagem
@@ -332,13 +342,18 @@ public partial class EstadoDoMundo : Node, IGuardavel
 
 public partial class Divisoes : Node, IGuardavel
 {
-    [Signal] public delegate void DivisaoProntaEventHandler(StringName divisao, Epoca epoca);
+    [Signal] public delegate void DivisaoProntaEventHandler(StringName divisao, Epoca epoca, bool reinicio);
     public StringName DivisaoAtual { get; }
     public bool Existe(StringName divisao);
     public bool PodeCarregar(StringName divisao);   // existe e não há carregamento a decorrer
     public bool Carregar(StringName divisao, Epoca epoca);
     public Vector2? PontoDeChegada(StringName ponto);
+    public Vector2 PontoInicial();   // o de início da partida, só na divisão inicial
     public Rect2? AreaDe(StringName objeto);
+    public IReadOnlyList<Vector2> PontosDeChegada();   // pela ordem dos dados
+    public PortaDaDivisao PortaEm(Rect2 pes);           // null se não há porta
+    public StringName ObjetoEm(Vector2 ponto, IReadOnlyCollection<StringName> candidatos);
+    public void DefinirContorno(StringName objeto, Material material); // só a interação
 }
 
 public partial class Movimento : Node
@@ -406,6 +421,7 @@ public interface IClienteApi                        // Alpha, ADR-0001
 - Quem pede um bloqueio liberta-o com o mesmo nome. Os nomes são constantes numa classe `Bloqueadores`: `viagem`, `feedback`, `pausa` e `interacao`.
 - A viagem chama `Divisoes.PodeCarregar` antes de escrever no estado do mundo.
 - Ninguém altera os dados de jogo em execução.
+- Um método nunca deve ter o nome de um sinal da mesma classe, porque o Godot cria um evento com esse nome e o código não compila.
 
 ### O que cada módulo garante
 
@@ -421,46 +437,48 @@ criadas depois do 4.3.
 
 ## Requisitos técnicos e rastreabilidade
 
-Os requisitos foram tirados dos 9 GDD do MVP e do conceito. Os IDs são
-provisórios até à revisão da arquitetura.
+Os requisitos foram tirados dos 9 GDD do MVP e do conceito. Os IDs são fixos, e
+um requisito novo recebe sempre um número novo.
 
 | ID | GDD | Requisito | Domínio | Cobertura |
 | ---- | ---- | ---- | ---- | ---- |
-| TR-mundo-001 | `estado-do-mundo.md` | Época, 4 mudanças com 3 valores, visitas, exames e marcos, que sobrevivem à troca de divisão | Core | ADR-0002, por escrever |
-| TR-mundo-002 | `estado-do-mundo.md` | Tabela de consequências num ficheiro de dados, recusada ao carregar se um objeto depender de duas mudanças | Core | ADR-0003, por escrever |
+| TR-mundo-001 | `estado-do-mundo.md` | Época, 4 mudanças com 3 valores, visitas, exames e marcos, que sobrevivem à troca de divisão | Core | ADR-0002 |
+| TR-mundo-002 | `estado-do-mundo.md` | Tabela de consequências num ficheiro de dados, recusada ao carregar se um objeto depender de duas mudanças | Core | ADR-0003 |
 | TR-mundo-003 | `estado-do-mundo.md` | Um aviso por cada valor alterado, um só aviso de reinício e nenhum aviso num pedido recusado | Core | Esta arquitetura (fronteiras) |
-| TR-mundo-004 | `estado-do-mundo.md` | O aviso de reinício só sai depois de todos os sistemas estarem à escuta | Core | ADR-0002, por escrever |
+| TR-mundo-004 | `estado-do-mundo.md` | O aviso de reinício só sai depois de todos os sistemas estarem à escuta | Core | ADR-0002 |
 | TR-mundo-005 | `estado-do-mundo.md` | Cópia e restauração atómicas do estado, com inteiros validados (Alpha) | Gravação | ADR-0006, por escrever |
-| TR-mundo-006 | `estado-do-mundo.md` | O número de cada mudança é o `IdEscolha` do catálogo da base de dados | Dados | ADR-0001 (parcial) e ADR-0003 |
-| TR-viagem-001 | `viagem-no-tempo.md` | Destinos num ficheiro de dados, validados contra o estado do mundo | Core | ADR-0003, por escrever |
+| TR-mundo-006 | `estado-do-mundo.md` | O número de cada mudança é o `IdEscolha` do catálogo da base de dados | Dados | ADR-0001 e ADR-0003 |
+| TR-viagem-001 | `viagem-no-tempo.md` | Destinos num ficheiro de dados, validados contra o estado do mundo | Core | ADR-0003 |
 | TR-viagem-002 | `viagem-no-tempo.md` | Máquina de estados com a sequência ordenada de bloqueios, fade, escrita, carregamento e avisos | Core | Esta arquitetura (fluxo) |
 | TR-viagem-003 | `viagem-no-tempo.md` | Fade pela cor do papel por cima da casa, entre 0,2 e 1,0 s | Rendering | Esta arquitetura (camadas de desenho) |
-| TR-viagem-004 | `viagem-no-tempo.md` | Uma partida nova a meio de uma viagem cancela tudo e dá um só reinício concluído | Core | ADR-0002, por escrever |
-| TR-divisoes-001 | `divisoes-e-variantes-por-epoca.md` | Uma planta por divisão, três versões de desenho e as mesmas colisões | Rendering, Physics | ADR-0005, por escrever |
-| TR-divisoes-002 | `divisoes-e-variantes-por-epoca.md` | Carregar sem se ver a meio, recusar um segundo pedido e avisar quando está pronta | Core | ADR-0002, por escrever |
-| TR-divisoes-003 | `divisoes-e-variantes-por-epoca.md` | Trocar objetos com a divisão aberta quando uma mudança se fixa | Rendering | ADR-0005, por escrever |
-| TR-divisoes-004 | `divisoes-e-variantes-por-epoca.md` | No reinício, carregar a sala no frame seguinte ao aviso | Core | ADR-0002, por escrever |
-| TR-inventario-001 | `inventario.md` | Lista ordenada e dados dos objetos num ficheiro | Core | ADR-0003, por escrever |
+| TR-viagem-004 | `viagem-no-tempo.md` | Uma partida nova a meio de uma viagem cancela tudo e dá um só reinício concluído | Core | ADR-0002 |
+| TR-divisoes-001 | `divisoes-e-variantes-por-epoca.md` | Uma planta por divisão, três versões de desenho e as mesmas colisões | Rendering, Physics | ADR-0005 |
+| TR-divisoes-002 | `divisoes-e-variantes-por-epoca.md` | Carregar sem se ver a meio, recusar um segundo pedido e avisar quando está pronta | Core | ADR-0002 |
+| TR-divisoes-003 | `divisoes-e-variantes-por-epoca.md` | Trocar objetos com a divisão aberta quando uma mudança se fixa | Rendering | ADR-0005 |
+| TR-divisoes-004 | `divisoes-e-variantes-por-epoca.md` | No reinício, carregar a sala só depois de todos receberem o aviso | Core | ADR-0002 |
+| TR-inventario-001 | `inventario.md` | Lista ordenada e dados dos objetos num ficheiro | Core | ADR-0003 |
 | TR-inventario-002 | `inventario.md` | Bloqueios com nome, contados uma vez por nome | Core | Esta arquitetura (`ConjuntoDeBloqueios`) |
-| TR-inventario-003 | `inventario.md` | I e Tab tratadas antes da navegação de foco do Godot | Input, UI | ADR-0004, por escrever |
+| TR-inventario-003 | `inventario.md` | I e Tab tratadas antes da navegação de foco do Godot | Input, UI | ADR-0004 |
 | TR-inventario-004 | `inventario.md` | O aviso de uso só sai depois de a folha fechar e é cancelado por um bloqueio ou um reinício | UI | Esta arquitetura (fronteiras) |
-| TR-movimento-001 | `movimento.md` | 8 direções pela posição física das teclas, velocidade dos dados e passo de 1/60 s | Input, Physics | ADR-0004, por escrever |
+| TR-movimento-001 | `movimento.md` | 8 direções pela posição física das teclas, velocidade dos dados e passo de 1/60 s | Input, Physics | ADR-0004 |
 | TR-movimento-002 | `movimento.md` | Colisão só nos pés (16x8 px), deslizar e ordenar por Y | Physics, Rendering | Esta arquitetura (donos) |
-| TR-movimento-003 | `movimento.md` | Bloqueios com nome, tecla mantida volta a andar e perda de foco para a Inês | Input | ADR-0004, por escrever |
+| TR-movimento-003 | `movimento.md` | Bloqueios com nome, tecla mantida volta a andar e perda de foco para a Inês | Input | ADR-0004 |
 | TR-movimento-004 | `movimento.md` | Responder se um sítio está livre e colocar a Inês | Physics | Esta arquitetura (fronteiras) |
-| TR-interacao-001 | `interacao.md` | Alcance até à área do objeto, o objeto da frente ganha, contorno amarelo e cursor por ação | Input, Rendering | Esta arquitetura (riscos do motor) |
-| TR-interacao-002 | `interacao.md` | Janela de confirmação partilhada, que consome as suas teclas e funciona com o jogo parado | UI | ADR-0004, por escrever |
+| TR-movimento-005 | `movimento.md` | Passar uma porta com destino, e uma porta sem destino fica fechada sem erro | Physics, Core | ADR-0005 |
+| TR-interacao-001 | `interacao.md` | Alcance até à área do objeto, o objeto da frente ganha, contorno amarelo e cursor por ação | Input, Rendering | ADR-0004, ADR-0005 e esta arquitetura (riscos do motor) |
+| TR-interacao-002 | `interacao.md` | Janela de confirmação partilhada, que consome as suas teclas e funciona com o jogo parado | UI | ADR-0004 |
 | TR-interacao-003 | `interacao.md` | Etiqueta da frase com tempo mínimo calculado | UI | Esta arquitetura (donos) |
 | TR-interacao-004 | `interacao.md` | Avisos de examinado, apanhado e mudado sem conhecer quem ouve | Core | Esta arquitetura (comunicação) |
 | TR-feedback-001 | `feedback-de-consequencias.md` | Ano, cena parada e flash com tempos dos dados, que param com a pausa | UI, Rendering | Esta arquitetura (um frame) |
 | TR-feedback-002 | `feedback-de-consequencias.md` | Guardar a ordem dos avisos de mudança e as mudanças assinaladas (Alpha) | Core | ADR-0006, por escrever |
 | TR-interface-001 | `interface-e-menus.md` | Tema partilhado com paleta, letra, marcador e duração, lido por todos | UI | Esta arquitetura (donos) |
-| TR-interface-002 | `interface-e-menus.md` | A pausa para o tempo do jogo, e as folhas e a confirmação continuam a funcionar | Core, UI | ADR-0004, por escrever |
-| TR-interface-003 | `interface-e-menus.md` | Ordem de desenho: casa, flash e ano, folhas da introdução, etiqueta, inventário, pausa e confirmação | Rendering | ADR-0004, por escrever |
+| TR-interface-002 | `interface-e-menus.md` | A pausa para o tempo do jogo, e as folhas e a confirmação continuam a funcionar | Core, UI | ADR-0004 |
+| TR-interface-003 | `interface-e-menus.md` | Ordem de desenho: casa, flash e ano, folhas da introdução, etiqueta, inventário, pausa e confirmação | Rendering | ADR-0004 |
+| TR-interface-004 | `interface-e-menus.md` | Resolução base de 640x360 com escala inteira | Rendering | ADR-0004 |
 | TR-introducao-001 | `introducao.md` | Folhas de ajuda dirigidas por avisos e tempos que só contam fora das viagens e da pausa | Core | Esta arquitetura (comunicação) |
 | TR-conceito-001 | `game-concept.md` | Enviar as escolhas à API sem bloquear e sem precisar de ligação | Networking | ADR-0001 |
 
-Resultado: 14 requisitos cobertos, 1 parcial e 18 à espera de 5 ADR. Nenhum GDD
+Resultado: 33 requisitos cobertos e 2 à espera de 1 ADR. Nenhum GDD
 ficou sem requisitos.
 
 ## Auditoria dos ADR
@@ -468,31 +486,31 @@ ficou sem requisitos.
 | ADR | Compatibilidade com o motor | Versão | Ligação aos GDD | Conflitos | Válido |
 | ---- | ---- | ---- | ---- | ---- | ---- |
 | ADR-0001: Arquitetura de três camadas | Sim | Sim (4.7.2) | Parcial: só o conceito e o índice, porque os GDD do MVP vieram depois | Nenhum. O ID anónimo fica num ficheiro à parte, como o ADR diz | Sim |
+| ADR-0002: Cena raiz fixa, arranque e troca de divisões | Sim | Sim (4.7.2) | Sim: estado do mundo, divisões e viagem no tempo | Nenhum | Sim |
+| ADR-0003: Formato dos ficheiros de dados e validação ao carregar | Sim | Sim (4.7.2) | Sim: estado do mundo, viagem no tempo e inventário | Nenhum | Sim |
+| ADR-0004: Entrada, foco, pausa e camadas de desenho | Sim | Sim (4.7.2) | Sim: inventário, movimento, interação e interface | Nenhum. Põe a Inês e a divisão aberta debaixo da `Casa`, como o ADR-0002 deixou em aberto | Sim |
+| ADR-0005: Versões das divisões por época | Sim | Sim (4.7.2) | Sim: divisões, movimento e interação | Nenhum. Define a forma do `divisoes.tres`, como o ADR-0003 deixou em aberto | Sim |
 
 ## ADR que faltam
 
 No workflow `standard` só os ADR críticos são obrigatórios. Os da Foundation e
-do Core escrevem-se antes do código.
+do Core escrevem-se antes do código. O ADR-0002, o ADR-0003, o ADR-0004 e o
+ADR-0005 já estão escritos.
 
 ### Antes de começar o código
 
-| ADR | Decisão | Cobre |
-| ---- | ---- | ---- |
-| ADR-0002 | Cena raiz fixa, arranque e troca de divisões, com sinais diretos e sem barramento de eventos | TR-mundo-001, TR-mundo-004, TR-divisoes-002, TR-divisoes-004, TR-viagem-004 |
-| ADR-0003 | Formato dos ficheiros de dados e validação ao carregar, `Resource` `.tres` com `[GlobalClass]` ou JSON. A recomendação é `.tres` | TR-mundo-002, TR-mundo-006, TR-viagem-001, TR-inventario-001 |
-| ADR-0004 | Entrada, foco, pausa e camadas de desenho | TR-inventario-003, TR-movimento-001, TR-movimento-003, TR-interacao-002, TR-interface-002, TR-interface-003 |
+Não falta nenhum.
 
 ### Antes do sistema correspondente
 
 | ADR | Decisão | Cobre | Quando |
 | ---- | ---- | ---- | ---- |
-| ADR-0005 | Versões das divisões por época: trocar a textura do tileset ou usar um shader para a recolorir | TR-divisoes-001, TR-divisoes-003 | Antes das divisões, no MVP |
 | ADR-0006 | Gravação e formato do save | TR-mundo-005, TR-feedback-002 | Alpha |
 | ADR-0007 | Addon de diálogo com C# ou sistema próprio | GDD do diálogo | Vertical slice |
 
 ### Pode ficar para a implementação
 
-- O contorno amarelo, com um shader ou um sprite.
+- O shader do contorno amarelo. O ADR-0005 já decide como é posto no objeto.
 - O fade da viagem e o flash do feedback.
 - A cache SQLite, que só entra na Full Vision.
 
@@ -508,16 +526,20 @@ do Core escrevem-se antes do código.
 
 | Questão | Onde se decide | Quando |
 | ---- | ---- | ---- |
-| Os dados ficam em `.tres` ou em JSON? | ADR-0003 | Antes do código |
-| As versões por época trocam a textura ou usam um shader? | ADR-0005 | Antes das divisões |
 | As teclas físicas funcionam num teclado AZERTY no 4.7? | Implementação do movimento | No MVP |
+| O que aparece nos 8 px que sobram por baixo da divisão, que tem 352 px de altura num ecrã de 360? | Decidido no ADR-0004: a cor de fundo do projeto, #3a2c35 | Decidido a 2026-12-28 |
+| O cursor do rato aumenta com a escala do jogo? | Decidido no ADR-0004: não, por isso a interação amplia as imagens | Decidido a 2026-12-28 |
 | Com duas divisões no passado, o regresso fixa só a mudança do destino? | GDD da viagem e do estado do mundo | No vertical slice |
+| Para que lado fica virada a Inês ao entrar por uma porta, se as duas portas não estiverem em paredes opostas? | ADR-0005 | No vertical slice |
+| Que aviso sai ao carregar um save, para o inventário não esvaziar e a sala não voltar ao presente? | ADR-0006 | No Alpha |
+| O save guarda também o ID da partida, a posição da Inês, os objetos examinados e o estado da introdução? | ADR-0006 | No Alpha |
+| Como é que o `IClienteApi` regista o início e o fim de uma partida, como pede o ADR-0001? | Implementação do Cliente da API | No Alpha |
 | Onde se guarda a escolha final? | GDD dos finais | No Alpha |
 
 ## Referências
 
 - `design/gdd/systems-index.md` e os 9 GDD do MVP em `design/gdd/`
-- `docs/architecture/adr-0001-arquitetura-tres-camadas.md`
+- `docs/architecture/adr-0001-arquitetura-tres-camadas.md`, `docs/architecture/adr-0002-cena-raiz-e-troca-de-divisoes.md`, `docs/architecture/adr-0003-formato-e-validacao-dos-dados.md`, `docs/architecture/adr-0004-entrada-foco-pausa-e-camadas.md` e `docs/architecture/adr-0005-versoes-das-divisoes-por-epoca.md`
 - `docs/engine-reference/godot/` (`VERSION.md`, `breaking-changes.md`, `deprecated-apis.md`, `current-best-practices.md` e os módulos `core`, `scripting`, `input`, `ui` e `physics`)
 
 ## Document Status
@@ -528,7 +550,7 @@ do Core escrevem-se antes do código.
 | Last Updated | 2026-12-28 |
 | Engine | Godot 4.7.2 (C#, .NET 8) |
 | GDDs Covered | estado-do-mundo, viagem-no-tempo, divisoes-e-variantes-por-epoca, inventario, movimento, interacao, feedback-de-consequencias, interface-e-menus, introducao |
-| ADRs Referenced | ADR-0001 |
+| ADRs Referenced | ADR-0001, ADR-0002, ADR-0003, ADR-0004, ADR-0005 |
 
 ## Required ADRs
 
