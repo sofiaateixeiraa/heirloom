@@ -19,7 +19,7 @@ baixo dela, e o estado do mundo e os outros sistemas nunca saem da árvore.
 | Versão | 1 |
 | Motor | Godot 4.7.2 com C# (.NET 8) |
 | GDD cobertos | `estado-do-mundo.md`, `viagem-no-tempo.md`, `divisoes-e-variantes-por-epoca.md`, `inventario.md`, `movimento.md`, `interacao.md`, `feedback-de-consequencias.md`, `interface-e-menus.md`, `introducao.md`, mais `game-concept.md` e `systems-index.md` |
-| ADR referidos | ADR-0001, ADR-0002 |
+| ADR referidos | ADR-0001, ADR-0002, ADR-0003 |
 | Workflow | `standard`: só os ADR críticos são obrigatórios |
 
 ## Riscos do motor
@@ -113,7 +113,7 @@ cada um desses sistemas tem a sua instância. O dono continua a ser o sistema.
 | ---- | ---- | ---- | ---- | ---- |
 | Jogo | A árvore de `Jogo.tscn`, a ligação entre sistemas e a ordem do arranque | Nada | Todos os sistemas | `Node._Ready`, `ProcessMode` |
 | Estado do mundo | A época, o valor das 4 mudanças, as visitas, os exames, os marcos e a tabela de consequências carregada | Perguntas, operações de escrita e um sinal por cada alteração | Dados de jogo | `Node`, `[Signal]` |
-| Dados de jogo | Carregar e validar a tabela, os destinos, os objetos, as divisões, os tempos, as folhas, os anos e o tema | Os dados validados, só para leitura | Nada | `ResourceLoader`, `Resource` ⚠️ |
+| Dados de jogo | Carregar e validar a tabela, os destinos, os objetos, as divisões, os tempos, as frases, as folhas, os anos e o tema | Os dados validados, só para leitura | Nada | `ResourceLoader`, `Resource` ⚠️ |
 | Gravação (Alpha) | O ficheiro do save em `user://` e a lista de quem guarda dados | `IGuardavel`, guardar e carregar | Os `IGuardavel` | `FileAccess`, `Json` ⚠️ |
 | Definições (VS) | As opções, em `user://` | Os valores e um sinal de alteração | Nada | `ConfigFile` |
 | Cliente da API (Alpha) | O `HttpClient`, o ficheiro dos pedidos por enviar e o do ID anónimo | `IClienteApi` | Nada | `System.Net.Http`, `FileAccess` |
@@ -197,7 +197,8 @@ nada, só ouve os avisos deles.
 ```text
 Godot abre Jogo.tscn (os filhos fazem _Ready sem dependências)
 Jogo._Ready:
-  1. Dados.Carregar()            valida tudo e, se uma tabela é recusada, regista o erro
+  1. Dados.Carregar()            valida tudo e, se um ficheiro essencial é recusado,
+                                 mostra a mensagem de erro e para aqui (ADR-0003)
   2. Estado.Iniciar(dados)
   3. Inventario.Iniciar(estado, dados)
   4. Divisoes.Iniciar(estado, inventario, dados)
@@ -321,6 +322,8 @@ public partial class EstadoDoMundo : Node, IGuardavel
     public Versao VersaoDe(StringName objeto, Epoca epoca);
     public int MudancaDe(StringName objeto);        // 0 se o objeto não depende de nenhuma
     public Epoca EpocaDaMudanca(int mudanca);
+    public StringName DivisaoDaMudanca(int mudanca);  // a do passado, onde a mudança se faz
+    public bool TemConsequencia(int mudanca, StringName divisao); // há objetos dela no presente
 
     public bool DefinirEpoca(Epoca epoca);          // só a viagem
     public bool MarcarVisita(int mudanca);          // só a viagem
@@ -428,12 +431,12 @@ provisórios até à revisão da arquitetura.
 | ID | GDD | Requisito | Domínio | Cobertura |
 | ---- | ---- | ---- | ---- | ---- |
 | TR-mundo-001 | `estado-do-mundo.md` | Época, 4 mudanças com 3 valores, visitas, exames e marcos, que sobrevivem à troca de divisão | Core | ADR-0002 |
-| TR-mundo-002 | `estado-do-mundo.md` | Tabela de consequências num ficheiro de dados, recusada ao carregar se um objeto depender de duas mudanças | Core | ADR-0003, por escrever |
+| TR-mundo-002 | `estado-do-mundo.md` | Tabela de consequências num ficheiro de dados, recusada ao carregar se um objeto depender de duas mudanças | Core | ADR-0003 |
 | TR-mundo-003 | `estado-do-mundo.md` | Um aviso por cada valor alterado, um só aviso de reinício e nenhum aviso num pedido recusado | Core | Esta arquitetura (fronteiras) |
 | TR-mundo-004 | `estado-do-mundo.md` | O aviso de reinício só sai depois de todos os sistemas estarem à escuta | Core | ADR-0002 |
 | TR-mundo-005 | `estado-do-mundo.md` | Cópia e restauração atómicas do estado, com inteiros validados (Alpha) | Gravação | ADR-0006, por escrever |
-| TR-mundo-006 | `estado-do-mundo.md` | O número de cada mudança é o `IdEscolha` do catálogo da base de dados | Dados | ADR-0001 (parcial) e ADR-0003 |
-| TR-viagem-001 | `viagem-no-tempo.md` | Destinos num ficheiro de dados, validados contra o estado do mundo | Core | ADR-0003, por escrever |
+| TR-mundo-006 | `estado-do-mundo.md` | O número de cada mudança é o `IdEscolha` do catálogo da base de dados | Dados | ADR-0001 e ADR-0003 |
+| TR-viagem-001 | `viagem-no-tempo.md` | Destinos num ficheiro de dados, validados contra o estado do mundo | Core | ADR-0003 |
 | TR-viagem-002 | `viagem-no-tempo.md` | Máquina de estados com a sequência ordenada de bloqueios, fade, escrita, carregamento e avisos | Core | Esta arquitetura (fluxo) |
 | TR-viagem-003 | `viagem-no-tempo.md` | Fade pela cor do papel por cima da casa, entre 0,2 e 1,0 s | Rendering | Esta arquitetura (camadas de desenho) |
 | TR-viagem-004 | `viagem-no-tempo.md` | Uma partida nova a meio de uma viagem cancela tudo e dá um só reinício concluído | Core | ADR-0002 |
@@ -441,7 +444,7 @@ provisórios até à revisão da arquitetura.
 | TR-divisoes-002 | `divisoes-e-variantes-por-epoca.md` | Carregar sem se ver a meio, recusar um segundo pedido e avisar quando está pronta | Core | ADR-0002 |
 | TR-divisoes-003 | `divisoes-e-variantes-por-epoca.md` | Trocar objetos com a divisão aberta quando uma mudança se fixa | Rendering | ADR-0005, por escrever |
 | TR-divisoes-004 | `divisoes-e-variantes-por-epoca.md` | No reinício, carregar a sala no frame seguinte ao aviso | Core | ADR-0002 |
-| TR-inventario-001 | `inventario.md` | Lista ordenada e dados dos objetos num ficheiro | Core | ADR-0003, por escrever |
+| TR-inventario-001 | `inventario.md` | Lista ordenada e dados dos objetos num ficheiro | Core | ADR-0003 |
 | TR-inventario-002 | `inventario.md` | Bloqueios com nome, contados uma vez por nome | Core | Esta arquitetura (`ConjuntoDeBloqueios`) |
 | TR-inventario-003 | `inventario.md` | I e Tab tratadas antes da navegação de foco do Godot | Input, UI | ADR-0004, por escrever |
 | TR-inventario-004 | `inventario.md` | O aviso de uso só sai depois de a folha fechar e é cancelado por um bloqueio ou um reinício | UI | Esta arquitetura (fronteiras) |
@@ -461,7 +464,7 @@ provisórios até à revisão da arquitetura.
 | TR-introducao-001 | `introducao.md` | Folhas de ajuda dirigidas por avisos e tempos que só contam fora das viagens e da pausa | Core | Esta arquitetura (comunicação) |
 | TR-conceito-001 | `game-concept.md` | Enviar as escolhas à API sem bloquear e sem precisar de ligação | Networking | ADR-0001 |
 
-Resultado: 19 requisitos cobertos, 1 parcial e 13 à espera de 4 ADR. Nenhum GDD
+Resultado: 23 requisitos cobertos e 10 à espera de 3 ADR. Nenhum GDD
 ficou sem requisitos.
 
 ## Auditoria dos ADR
@@ -470,17 +473,18 @@ ficou sem requisitos.
 | ---- | ---- | ---- | ---- | ---- | ---- |
 | ADR-0001: Arquitetura de três camadas | Sim | Sim (4.7.2) | Parcial: só o conceito e o índice, porque os GDD do MVP vieram depois | Nenhum. O ID anónimo fica num ficheiro à parte, como o ADR diz | Sim |
 | ADR-0002: Cena raiz fixa, arranque e troca de divisões | Sim | Sim (4.7.2) | Sim: estado do mundo, divisões e viagem no tempo | Nenhum | Sim |
+| ADR-0003: Formato dos ficheiros de dados e validação ao carregar | Sim | Sim (4.7.2) | Sim: estado do mundo, viagem no tempo e inventário | Nenhum | Sim |
 
 ## ADR que faltam
 
 No workflow `standard` só os ADR críticos são obrigatórios. Os da Foundation e
-do Core escrevem-se antes do código. O ADR-0002 já está escrito.
+do Core escrevem-se antes do código. O ADR-0002 e o ADR-0003 já estão
+escritos.
 
 ### Antes de começar o código
 
 | ADR | Decisão | Cobre |
 | ---- | ---- | ---- |
-| ADR-0003 | Formato dos ficheiros de dados e validação ao carregar, `Resource` `.tres` com `[GlobalClass]` ou JSON. A recomendação é `.tres` | TR-mundo-002, TR-mundo-006, TR-viagem-001, TR-inventario-001 |
 | ADR-0004 | Entrada, foco, pausa e camadas de desenho | TR-inventario-003, TR-movimento-001, TR-movimento-003, TR-interacao-002, TR-interface-002, TR-interface-003 |
 
 ### Antes do sistema correspondente
@@ -509,7 +513,6 @@ do Core escrevem-se antes do código. O ADR-0002 já está escrito.
 
 | Questão | Onde se decide | Quando |
 | ---- | ---- | ---- |
-| Os dados ficam em `.tres` ou em JSON? | ADR-0003 | Antes do código |
 | As versões por época trocam a textura ou usam um shader? | ADR-0005 | Antes das divisões |
 | As teclas físicas funcionam num teclado AZERTY no 4.7? | Implementação do movimento | No MVP |
 | Com duas divisões no passado, o regresso fixa só a mudança do destino? | GDD da viagem e do estado do mundo | No vertical slice |
@@ -518,7 +521,7 @@ do Core escrevem-se antes do código. O ADR-0002 já está escrito.
 ## Referências
 
 - `design/gdd/systems-index.md` e os 9 GDD do MVP em `design/gdd/`
-- `docs/architecture/adr-0001-arquitetura-tres-camadas.md`
+- `docs/architecture/adr-0001-arquitetura-tres-camadas.md`, `docs/architecture/adr-0002-cena-raiz-e-troca-de-divisoes.md` e `docs/architecture/adr-0003-formato-e-validacao-dos-dados.md`
 - `docs/engine-reference/godot/` (`VERSION.md`, `breaking-changes.md`, `deprecated-apis.md`, `current-best-practices.md` e os módulos `core`, `scripting`, `input`, `ui` e `physics`)
 
 ## Document Status
@@ -529,7 +532,7 @@ do Core escrevem-se antes do código. O ADR-0002 já está escrito.
 | Last Updated | 2026-12-28 |
 | Engine | Godot 4.7.2 (C#, .NET 8) |
 | GDDs Covered | estado-do-mundo, viagem-no-tempo, divisoes-e-variantes-por-epoca, inventario, movimento, interacao, feedback-de-consequencias, interface-e-menus, introducao |
-| ADRs Referenced | ADR-0001, ADR-0002 |
+| ADRs Referenced | ADR-0001, ADR-0002, ADR-0003 |
 
 ## Required ADRs
 

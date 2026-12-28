@@ -202,7 +202,7 @@ Abrir o jogo segue o mesmo caminho, a partir do passo 9 do arranque.
 
 ## Riscos
 
-- A troca numa porta não caber num frame. Mitigação: medir quando houver duas divisões, no vertical slice. Se não couber, as cenas das divisões passam a ser carregadas no arranque e na porta só se instanciam.
+- A troca numa porta não caber num frame. Mitigação: medir quando houver duas divisões, no vertical slice. As cenas já são lidas no arranque (ADR-0003), por isso na porta só se instanciam. Se mesmo assim não couber, as divisões passam a ser instanciadas no arranque e ficam fora da árvore até serem precisas.
 - Um sistema ligar-se a um sinal fora do `Iniciar` e perder o primeiro aviso. Mitigação: um teste de arranque que confirma que todos receberam `PartidaNova`.
 - Um nó de uma divisão ligar-se a um sistema permanente e ser chamado depois de libertado. Mitigação: a regra de implementação e a revisão do código.
 - As colisões e o desenho de uma divisão ficarem desencontrados. Mitigação: ver a divisão com as formas de colisão visíveis antes de a dar por terminada.
