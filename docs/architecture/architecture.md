@@ -19,7 +19,7 @@ baixo dela, e o estado do mundo e os outros sistemas nunca saem da árvore.
 | Versão | 1 |
 | Motor | Godot 4.7.2 com C# (.NET 8) |
 | GDD cobertos | `estado-do-mundo.md`, `viagem-no-tempo.md`, `divisoes-e-variantes-por-epoca.md`, `inventario.md`, `movimento.md`, `interacao.md`, `feedback-de-consequencias.md`, `interface-e-menus.md`, `introducao.md`, mais `game-concept.md` e `systems-index.md` |
-| ADR referidos | ADR-0001, ADR-0002, ADR-0003 |
+| ADR referidos | ADR-0001, ADR-0002, ADR-0003, ADR-0004 |
 | Workflow | `standard`: só os ADR críticos são obrigatórios |
 
 ## Riscos do motor
@@ -32,7 +32,7 @@ código.
 | Domínio | Risco | O que muda para este jogo | Sistemas afetados |
 | ---- | ---- | ---- | ---- |
 | UI | Alto | No 4.6 o foco do rato e o do teclado separaram-se. As folhas não dependem de `grab_focus`, o marcador da seleção é do próprio sistema e segue o rato e as setas | Interface, inventário, interação |
-| Input | Alto | No 4.7 o rato e o teclado deixaram de ter o dispositivo `0`. Os eventos identificam-se pelo tipo. As teclas de andar usam a posição física, a confirmar num teclado AZERTY | Movimento, inventário, interface |
+| Input | Alto | No 4.7 o rato e o teclado deixaram de ter o dispositivo `0`. Os eventos identificam-se pelo tipo. As teclas de andar usam a posição física, já vista num teste e a confirmar num teclado AZERTY | Movimento, inventário, interface |
 | Core | Alto | `ChangeSceneToFile` liberta a cena no fim do frame, e `Duplicate(true)` deixou de copiar recursos externos no 4.5. O JSON devolve os inteiros como decimais | Estado do mundo, divisões, dados de jogo, gravação |
 | Rendering 2D | Alto | No 4.7 as linhas de `CanvasItem` deixaram de ter antialiasing. O contorno amarelo é um shader ou um sprite, nunca uma linha desenhada | Interação |
 | Physics 2D | Baixo | Sem alterações para 2D depois do 4.3 | Movimento |
@@ -173,9 +173,9 @@ nada, só ouve os avisos deles.
 
 ```text
 ⚠️ Control (foco e seleção nas folhas): Godot 4.6, foco duplo, ALTO
-   Confirmado em: modules/ui.md. Comportamento: POR CONFIRMAR
+   Confirmado em: modules/ui.md e num teste no 4.7.2. As folhas não usam foco (ADR-0004)
 ⚠️ Input.GetVector com teclas físicas: Godot 4.7, IDs de dispositivo, ALTO
-   Confirmado em: modules/input.md. Comportamento: POR CONFIRMAR (AZERTY)
+   Confirmado em: modules/input.md e num teste no 4.7.2. Falta um teclado AZERTY (ADR-0004)
 ⚠️ Contorno amarelo: Godot 4.7, linhas de CanvasItem sem antialiasing, ALTO
    Confirmado em: breaking-changes.md. Usar um shader ou um sprite
 ⚠️ Resource dos dados: Godot 4.5, Duplicate(true), ALTO
@@ -225,6 +225,7 @@ _Process: a interação atualiza o contorno e o cursor, o feedback e a introduç
 Desenho por CanvasLayer, de baixo para cima:
   0 casa (YSort)  1 flash e ano  2 folhas da introdução  3 etiqueta da frase
   4 inventário  5 pausa  6 confirmação  7 cobertura do papel da viagem
+  8 mensagem de erro, só se os dados forem recusados no arranque
 ```
 
 A ordem da entrada resolve quem fica com cada tecla. O inventário trata o I e o
@@ -238,6 +239,10 @@ A pausa usa `SceneTree.Paused`. A casa, o feedback e a introdução ficam
 confirmação da saída funciona com o jogo parado. Os `Tween` criados por um nó
 param com ele. Quando a janela perde o foco, o jogo não entra em pausa: só a
 Inês e os tempos da introdução é que param.
+
+As regras completas estão no ADR-0004: quem fica com cada tecla em cada
+situação, o modo de cada sistema na pausa e o nó `Casa`, que junta a Inês e a
+divisão aberta para a ordenação por Y funcionar.
 
 ### Uma ida ao passado
 
@@ -446,25 +451,25 @@ provisórios até à revisão da arquitetura.
 | TR-divisoes-004 | `divisoes-e-variantes-por-epoca.md` | No reinício, carregar a sala no frame seguinte ao aviso | Core | ADR-0002 |
 | TR-inventario-001 | `inventario.md` | Lista ordenada e dados dos objetos num ficheiro | Core | ADR-0003 |
 | TR-inventario-002 | `inventario.md` | Bloqueios com nome, contados uma vez por nome | Core | Esta arquitetura (`ConjuntoDeBloqueios`) |
-| TR-inventario-003 | `inventario.md` | I e Tab tratadas antes da navegação de foco do Godot | Input, UI | ADR-0004, por escrever |
+| TR-inventario-003 | `inventario.md` | I e Tab tratadas antes da navegação de foco do Godot | Input, UI | ADR-0004 |
 | TR-inventario-004 | `inventario.md` | O aviso de uso só sai depois de a folha fechar e é cancelado por um bloqueio ou um reinício | UI | Esta arquitetura (fronteiras) |
-| TR-movimento-001 | `movimento.md` | 8 direções pela posição física das teclas, velocidade dos dados e passo de 1/60 s | Input, Physics | ADR-0004, por escrever |
+| TR-movimento-001 | `movimento.md` | 8 direções pela posição física das teclas, velocidade dos dados e passo de 1/60 s | Input, Physics | ADR-0004 |
 | TR-movimento-002 | `movimento.md` | Colisão só nos pés (16x8 px), deslizar e ordenar por Y | Physics, Rendering | Esta arquitetura (donos) |
-| TR-movimento-003 | `movimento.md` | Bloqueios com nome, tecla mantida volta a andar e perda de foco para a Inês | Input | ADR-0004, por escrever |
+| TR-movimento-003 | `movimento.md` | Bloqueios com nome, tecla mantida volta a andar e perda de foco para a Inês | Input | ADR-0004 |
 | TR-movimento-004 | `movimento.md` | Responder se um sítio está livre e colocar a Inês | Physics | Esta arquitetura (fronteiras) |
 | TR-interacao-001 | `interacao.md` | Alcance até à área do objeto, o objeto da frente ganha, contorno amarelo e cursor por ação | Input, Rendering | Esta arquitetura (riscos do motor) |
-| TR-interacao-002 | `interacao.md` | Janela de confirmação partilhada, que consome as suas teclas e funciona com o jogo parado | UI | ADR-0004, por escrever |
+| TR-interacao-002 | `interacao.md` | Janela de confirmação partilhada, que consome as suas teclas e funciona com o jogo parado | UI | ADR-0004 |
 | TR-interacao-003 | `interacao.md` | Etiqueta da frase com tempo mínimo calculado | UI | Esta arquitetura (donos) |
 | TR-interacao-004 | `interacao.md` | Avisos de examinado, apanhado e mudado sem conhecer quem ouve | Core | Esta arquitetura (comunicação) |
 | TR-feedback-001 | `feedback-de-consequencias.md` | Ano, cena parada e flash com tempos dos dados, que param com a pausa | UI, Rendering | Esta arquitetura (um frame) |
 | TR-feedback-002 | `feedback-de-consequencias.md` | Guardar a ordem dos avisos de mudança e as mudanças assinaladas (Alpha) | Core | ADR-0006, por escrever |
 | TR-interface-001 | `interface-e-menus.md` | Tema partilhado com paleta, letra, marcador e duração, lido por todos | UI | Esta arquitetura (donos) |
-| TR-interface-002 | `interface-e-menus.md` | A pausa para o tempo do jogo, e as folhas e a confirmação continuam a funcionar | Core, UI | ADR-0004, por escrever |
-| TR-interface-003 | `interface-e-menus.md` | Ordem de desenho: casa, flash e ano, folhas da introdução, etiqueta, inventário, pausa e confirmação | Rendering | ADR-0004, por escrever |
+| TR-interface-002 | `interface-e-menus.md` | A pausa para o tempo do jogo, e as folhas e a confirmação continuam a funcionar | Core, UI | ADR-0004 |
+| TR-interface-003 | `interface-e-menus.md` | Ordem de desenho: casa, flash e ano, folhas da introdução, etiqueta, inventário, pausa e confirmação | Rendering | ADR-0004 |
 | TR-introducao-001 | `introducao.md` | Folhas de ajuda dirigidas por avisos e tempos que só contam fora das viagens e da pausa | Core | Esta arquitetura (comunicação) |
 | TR-conceito-001 | `game-concept.md` | Enviar as escolhas à API sem bloquear e sem precisar de ligação | Networking | ADR-0001 |
 
-Resultado: 23 requisitos cobertos e 10 à espera de 3 ADR. Nenhum GDD
+Resultado: 29 requisitos cobertos e 4 à espera de 2 ADR. Nenhum GDD
 ficou sem requisitos.
 
 ## Auditoria dos ADR
@@ -474,18 +479,17 @@ ficou sem requisitos.
 | ADR-0001: Arquitetura de três camadas | Sim | Sim (4.7.2) | Parcial: só o conceito e o índice, porque os GDD do MVP vieram depois | Nenhum. O ID anónimo fica num ficheiro à parte, como o ADR diz | Sim |
 | ADR-0002: Cena raiz fixa, arranque e troca de divisões | Sim | Sim (4.7.2) | Sim: estado do mundo, divisões e viagem no tempo | Nenhum | Sim |
 | ADR-0003: Formato dos ficheiros de dados e validação ao carregar | Sim | Sim (4.7.2) | Sim: estado do mundo, viagem no tempo e inventário | Nenhum | Sim |
+| ADR-0004: Entrada, foco, pausa e camadas de desenho | Sim | Sim (4.7.2) | Sim: inventário, movimento, interação e interface | Nenhum. Põe a Inês e a divisão aberta debaixo da `Casa`, como o ADR-0002 deixou em aberto | Sim |
 
 ## ADR que faltam
 
 No workflow `standard` só os ADR críticos são obrigatórios. Os da Foundation e
-do Core escrevem-se antes do código. O ADR-0002 e o ADR-0003 já estão
-escritos.
+do Core escrevem-se antes do código. O ADR-0002, o ADR-0003 e o ADR-0004 já
+estão escritos.
 
 ### Antes de começar o código
 
-| ADR | Decisão | Cobre |
-| ---- | ---- | ---- |
-| ADR-0004 | Entrada, foco, pausa e camadas de desenho | TR-inventario-003, TR-movimento-001, TR-movimento-003, TR-interacao-002, TR-interface-002, TR-interface-003 |
+Não falta nenhum.
 
 ### Antes do sistema correspondente
 
@@ -521,7 +525,7 @@ escritos.
 ## Referências
 
 - `design/gdd/systems-index.md` e os 9 GDD do MVP em `design/gdd/`
-- `docs/architecture/adr-0001-arquitetura-tres-camadas.md`, `docs/architecture/adr-0002-cena-raiz-e-troca-de-divisoes.md` e `docs/architecture/adr-0003-formato-e-validacao-dos-dados.md`
+- `docs/architecture/adr-0001-arquitetura-tres-camadas.md`, `docs/architecture/adr-0002-cena-raiz-e-troca-de-divisoes.md`, `docs/architecture/adr-0003-formato-e-validacao-dos-dados.md` e `docs/architecture/adr-0004-entrada-foco-pausa-e-camadas.md`
 - `docs/engine-reference/godot/` (`VERSION.md`, `breaking-changes.md`, `deprecated-apis.md`, `current-best-practices.md` e os módulos `core`, `scripting`, `input`, `ui` e `physics`)
 
 ## Document Status
@@ -532,7 +536,7 @@ escritos.
 | Last Updated | 2026-12-28 |
 | Engine | Godot 4.7.2 (C#, .NET 8) |
 | GDDs Covered | estado-do-mundo, viagem-no-tempo, divisoes-e-variantes-por-epoca, inventario, movimento, interacao, feedback-de-consequencias, interface-e-menus, introducao |
-| ADRs Referenced | ADR-0001, ADR-0002, ADR-0003 |
+| ADRs Referenced | ADR-0001, ADR-0002, ADR-0003, ADR-0004 |
 
 ## Required ADRs
 
