@@ -19,7 +19,7 @@ baixo dela, e o estado do mundo e os outros sistemas nunca saem da árvore.
 | Versão | 1 |
 | Motor | Godot 4.7.2 com C# (.NET 8) |
 | GDD cobertos | `estado-do-mundo.md`, `viagem-no-tempo.md`, `divisoes-e-variantes-por-epoca.md`, `inventario.md`, `movimento.md`, `interacao.md`, `feedback-de-consequencias.md`, `interface-e-menus.md`, `introducao.md`, mais `game-concept.md` e `systems-index.md` |
-| ADR referidos | ADR-0001, ADR-0002, ADR-0003, ADR-0004 |
+| ADR referidos | ADR-0001, ADR-0002, ADR-0003, ADR-0004, ADR-0005 |
 | Workflow | `standard`: só os ADR críticos são obrigatórios |
 
 ## Riscos do motor
@@ -126,7 +126,7 @@ um jogo novo.
 
 | Módulo | É dono de | Expõe | Consome | APIs do motor |
 | ---- | ---- | ---- | ---- | ---- |
-| Divisões | A divisão aberta, o estado do carregamento e as versões aplicadas | Se uma divisão existe, carregar, pontos de chegada, área de cada objeto e o sinal de divisão pronta | Estado do mundo, inventário, dados | `PackedScene.Instantiate`, `TileMapLayer` (só o desenho), `StaticBody2D` (as colisões), `Sprite2D`, `SceneTree.ProcessFrame` |
+| Divisões | A divisão aberta, o estado do carregamento e as versões aplicadas | Se uma divisão existe, carregar, pontos de chegada, área de cada objeto e o sinal de divisão pronta | Estado do mundo, inventário, dados | `PackedScene.Instantiate`, `TileMapLayer` (só o desenho), `TileSetAtlasSource` (a textura da época), `StaticBody2D` (as colisões), `Sprite2D`, `SceneTree.ProcessFrame` |
 | Movimento | O corpo da Inês, a posição, a direção e os bloqueios do andar | Posição, colocar, se um sítio está livre, bloquear e libertar, e o sinal de começou a andar | Divisões, inventário, dados | `CharacterBody2D.MoveAndSlide`, `Input.GetVector` ⚠️, `PhysicsDirectSpaceState2D`, `YSortEnabled` |
 | Inventário | A lista, os bloqueios e a folha do inventário | Apanhar, se já foi apanhado, se está aberto, bloquear e libertar, e os sinais de apanhado, usado e aberto | Estado do mundo, dados | `_Input`, `SetInputAsHandled`, `Control` ⚠️, `Tween` |
 | Interação | Os objetos examinados por época, a etiqueta da frase, a janela de confirmação e os bloqueios dos cliques | Pedir uma frase, pedir confirmação, bloquear e libertar, e os sinais de examinado, apanhado e mudado | Movimento, divisões, inventário, estado do mundo, dados | `Input.SetCustomMouseCursor`, `ShaderMaterial` ⚠️, `Control` ⚠️ |
@@ -445,9 +445,9 @@ provisórios até à revisão da arquitetura.
 | TR-viagem-002 | `viagem-no-tempo.md` | Máquina de estados com a sequência ordenada de bloqueios, fade, escrita, carregamento e avisos | Core | Esta arquitetura (fluxo) |
 | TR-viagem-003 | `viagem-no-tempo.md` | Fade pela cor do papel por cima da casa, entre 0,2 e 1,0 s | Rendering | Esta arquitetura (camadas de desenho) |
 | TR-viagem-004 | `viagem-no-tempo.md` | Uma partida nova a meio de uma viagem cancela tudo e dá um só reinício concluído | Core | ADR-0002 |
-| TR-divisoes-001 | `divisoes-e-variantes-por-epoca.md` | Uma planta por divisão, três versões de desenho e as mesmas colisões | Rendering, Physics | ADR-0005, por escrever |
+| TR-divisoes-001 | `divisoes-e-variantes-por-epoca.md` | Uma planta por divisão, três versões de desenho e as mesmas colisões | Rendering, Physics | ADR-0005 |
 | TR-divisoes-002 | `divisoes-e-variantes-por-epoca.md` | Carregar sem se ver a meio, recusar um segundo pedido e avisar quando está pronta | Core | ADR-0002 |
-| TR-divisoes-003 | `divisoes-e-variantes-por-epoca.md` | Trocar objetos com a divisão aberta quando uma mudança se fixa | Rendering | ADR-0005, por escrever |
+| TR-divisoes-003 | `divisoes-e-variantes-por-epoca.md` | Trocar objetos com a divisão aberta quando uma mudança se fixa | Rendering | ADR-0005 |
 | TR-divisoes-004 | `divisoes-e-variantes-por-epoca.md` | No reinício, carregar a sala no frame seguinte ao aviso | Core | ADR-0002 |
 | TR-inventario-001 | `inventario.md` | Lista ordenada e dados dos objetos num ficheiro | Core | ADR-0003 |
 | TR-inventario-002 | `inventario.md` | Bloqueios com nome, contados uma vez por nome | Core | Esta arquitetura (`ConjuntoDeBloqueios`) |
@@ -469,7 +469,7 @@ provisórios até à revisão da arquitetura.
 | TR-introducao-001 | `introducao.md` | Folhas de ajuda dirigidas por avisos e tempos que só contam fora das viagens e da pausa | Core | Esta arquitetura (comunicação) |
 | TR-conceito-001 | `game-concept.md` | Enviar as escolhas à API sem bloquear e sem precisar de ligação | Networking | ADR-0001 |
 
-Resultado: 29 requisitos cobertos e 4 à espera de 2 ADR. Nenhum GDD
+Resultado: 31 requisitos cobertos e 2 à espera de 1 ADR. Nenhum GDD
 ficou sem requisitos.
 
 ## Auditoria dos ADR
@@ -480,12 +480,13 @@ ficou sem requisitos.
 | ADR-0002: Cena raiz fixa, arranque e troca de divisões | Sim | Sim (4.7.2) | Sim: estado do mundo, divisões e viagem no tempo | Nenhum | Sim |
 | ADR-0003: Formato dos ficheiros de dados e validação ao carregar | Sim | Sim (4.7.2) | Sim: estado do mundo, viagem no tempo e inventário | Nenhum | Sim |
 | ADR-0004: Entrada, foco, pausa e camadas de desenho | Sim | Sim (4.7.2) | Sim: inventário, movimento, interação e interface | Nenhum. Põe a Inês e a divisão aberta debaixo da `Casa`, como o ADR-0002 deixou em aberto | Sim |
+| ADR-0005: Versões das divisões por época | Sim | Sim (4.7.2) | Sim: divisões | Nenhum. Define a forma do `divisoes.tres`, como o ADR-0003 deixou em aberto | Sim |
 
 ## ADR que faltam
 
 No workflow `standard` só os ADR críticos são obrigatórios. Os da Foundation e
-do Core escrevem-se antes do código. O ADR-0002, o ADR-0003 e o ADR-0004 já
-estão escritos.
+do Core escrevem-se antes do código. O ADR-0002, o ADR-0003, o ADR-0004 e o
+ADR-0005 já estão escritos.
 
 ### Antes de começar o código
 
@@ -495,7 +496,6 @@ Não falta nenhum.
 
 | ADR | Decisão | Cobre | Quando |
 | ---- | ---- | ---- | ---- |
-| ADR-0005 | Versões das divisões por época: trocar a textura do tileset ou usar um shader para a recolorir | TR-divisoes-001, TR-divisoes-003 | Antes das divisões, no MVP |
 | ADR-0006 | Gravação e formato do save | TR-mundo-005, TR-feedback-002 | Alpha |
 | ADR-0007 | Addon de diálogo com C# ou sistema próprio | GDD do diálogo | Vertical slice |
 
@@ -517,15 +517,15 @@ Não falta nenhum.
 
 | Questão | Onde se decide | Quando |
 | ---- | ---- | ---- |
-| As versões por época trocam a textura ou usam um shader? | ADR-0005 | Antes das divisões |
 | As teclas físicas funcionam num teclado AZERTY no 4.7? | Implementação do movimento | No MVP |
+| Como é que uma porta diz a que divisão e a que ponto de chegada leva? | Implementação do movimento | No MVP |
 | Com duas divisões no passado, o regresso fixa só a mudança do destino? | GDD da viagem e do estado do mundo | No vertical slice |
 | Onde se guarda a escolha final? | GDD dos finais | No Alpha |
 
 ## Referências
 
 - `design/gdd/systems-index.md` e os 9 GDD do MVP em `design/gdd/`
-- `docs/architecture/adr-0001-arquitetura-tres-camadas.md`, `docs/architecture/adr-0002-cena-raiz-e-troca-de-divisoes.md`, `docs/architecture/adr-0003-formato-e-validacao-dos-dados.md` e `docs/architecture/adr-0004-entrada-foco-pausa-e-camadas.md`
+- `docs/architecture/adr-0001-arquitetura-tres-camadas.md`, `docs/architecture/adr-0002-cena-raiz-e-troca-de-divisoes.md`, `docs/architecture/adr-0003-formato-e-validacao-dos-dados.md`, `docs/architecture/adr-0004-entrada-foco-pausa-e-camadas.md` e `docs/architecture/adr-0005-versoes-das-divisoes-por-epoca.md`
 - `docs/engine-reference/godot/` (`VERSION.md`, `breaking-changes.md`, `deprecated-apis.md`, `current-best-practices.md` e os módulos `core`, `scripting`, `input`, `ui` e `physics`)
 
 ## Document Status
@@ -536,7 +536,7 @@ Não falta nenhum.
 | Last Updated | 2026-12-28 |
 | Engine | Godot 4.7.2 (C#, .NET 8) |
 | GDDs Covered | estado-do-mundo, viagem-no-tempo, divisoes-e-variantes-por-epoca, inventario, movimento, interacao, feedback-de-consequencias, interface-e-menus, introducao |
-| ADRs Referenced | ADR-0001, ADR-0002, ADR-0003, ADR-0004 |
+| ADRs Referenced | ADR-0001, ADR-0002, ADR-0003, ADR-0004, ADR-0005 |
 
 ## Required ADRs
 
