@@ -2,7 +2,7 @@
 
 > **Estado**: Rascunho\
 > **Criado**: 2026-12-19\
-> **Atualizado**: 2026-12-27\
+> **Atualizado**: 2026-12-28\
 > **Conceito**: `design/gdd/game-concept.md`
 
 ## Resumo
@@ -36,7 +36,7 @@ A numeração segue a ordem em que vou escrever os GDD.
 | 11 | Caderno de pistas | Progression | Vertical Slice | Not Started | - | Interação, Diálogo, Estado do mundo |
 | 12 | Definições e acessibilidade | Meta | Vertical Slice | Not Started | - | - |
 | 13 | Finais | Narrative | Alpha | Not Started | - | Estado do mundo, Diálogo |
-| 14 | Gravação | Persistence | Alpha | Not Started | - | Estado do mundo, Divisões e variantes por época, Inventário, Caderno de pistas |
+| 14 | Gravação | Persistence | Alpha | Not Started | - | Estado do mundo, Divisões e variantes por época, Inventário, Caderno de pistas, Feedback de consequências |
 | 15 | Base de dados | Persistence | Alpha | Not Started | - | - |
 | 16 | API | Meta | Alpha | Not Started | - | Base de dados, Estado do mundo |
 | 17 | Estatísticas de escolhas | Meta | Alpha | Not Started | - | API, Estado do mundo, Finais, Gravação |
@@ -105,8 +105,10 @@ Se o tempo apertar, o diálogo volta para o Alpha.
 ## Dependências
 
 Catorze sistemas dependem do estado do mundo, por isso é o primeiro que vou
-desenhar. O segundo de que mais sistemas dependem é a interação, de que precisam
-a viagem, o diálogo, o caderno, o feedback, a interface, o áudio e a introdução.
+desenhar. A seguir vêm a interação e o inventário, com sete cada um. Da
+interação precisam a viagem, o diálogo, o caderno, o feedback, a interface, o
+áudio e a introdução. Do inventário precisam a viagem, as divisões, o movimento,
+a interação, o feedback, a interface e a gravação.
 
 A época atual fica guardada no estado do mundo. A viagem no tempo altera-a e as
 divisões leem-na para saber que versão carregar. Desta forma as divisões não

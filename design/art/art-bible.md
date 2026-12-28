@@ -2,7 +2,7 @@
 
 > **Estado**: Rascunho\
 > **Criado**: 2026-12-14\
-> **Atualizado**: 2026-12-27\
+> **Atualizado**: 2026-12-28\
 > **Conceito**: `design/gdd/game-concept.md`
 
 ## 1. Identidade visual
@@ -130,7 +130,7 @@ arredondamento dos cantos batem com os do pack base.
 | Apoio | Paredes, chão, móveis sem interação | Pouco contraste interno, encostados às paredes |
 | Interativo | Gavetas, cartas, objetos a examinar | Mais contraste de claro e escuro, chão livre à volta quando possível, contorno quando está ao alcance |
 | Alterado | Jarra colada, objeto novo no presente | Silhueta nova ou com uma marca partida ou diagonal, e poucos pixels da cor da época que causou a mudança |
-| Fotografia | As fotografias que levam a outra época | Retângulo com moldura clara, a única forma assim na casa |
+| Fotografia | As fotografias que levam a outra época | Retângulo com moldura clara, a única forma assim na casa. As fotografias de família têm moldura escura, para não se confundirem com elas |
 
 Como a casa é feita de horizontais, verticais e cantos suaves, uma linha diagonal
 ou partida salta à vista sem precisar de texto. Por isso os objetos alterados

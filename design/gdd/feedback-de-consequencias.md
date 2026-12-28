@@ -2,7 +2,7 @@
 
 > **Estado**: Desenhado\
 > **Criado**: 2026-12-27\
-> **Atualizado**: 2026-12-27\
+> **Atualizado**: 2026-12-28\
 > **Pilares**: 1 (Cada mudança deixa marca) e 3 (Curiosidade que vira culpa)
 
 ## Resumo
@@ -25,7 +25,7 @@ O feedback de consequências é o que ajuda o jogador a reparar no que mudou. Qu
 4. A Inês vê a divisão quando a viagem avisa a chegada ou, se entrar por uma porta, quando a divisão fica pronta. Entre o aviso de partida e o de chegada, o feedback ignora o aviso de divisão pronta, porque o ecrã ainda está tapado pela cor do papel. Se começar uma partida nova entretanto, o feedback deixa de o ignorar. O aviso de chegada sai com o ecrã já visível e antes de a viagem libertar os comandos, por isso não há intervalo entre os dois bloqueios.
 5. Na primeira consequência da partida, o feedback bloqueia o andar, a interação e o inventário. A cena fica parada, sem efeitos, enquanto a Inês olha para a sala. No fim vem o flash e, quando ele acaba, os bloqueios saem.
 6. Nas consequências seguintes há só o flash, sem pausa nem bloqueios.
-7. O flash é único, curto e pouco opaco, na cor da época que causou a mudança, com o ícone da fotografia dessa época. As mudanças 1 e 2 são de 1962 e as 3 e 4 de 1994, e a época de cada uma fica num ficheiro de dados. Se houver duas consequências novas na mesma divisão, há um só flash, da que foi feita por último. O estado do mundo não guarda essa ordem, por isso o feedback regista a ordem em que chegam os avisos de mudança.
+7. O flash é único, curto e pouco opaco, na cor da época que causou a mudança, com o ícone da fotografia dessa época. As mudanças 1 e 2 são de 1962 e as 3 e 4 de 1994, e o feedback lê a época de cada uma no estado do mundo. Se houver duas consequências novas na mesma divisão, há um só flash, da que foi feita por último. O estado do mundo não guarda essa ordem, por isso o feedback regista a ordem em que chegam os avisos de mudança.
 8. Cada mudança só é assinalada uma vez por partida. O feedback lembra quais já assinalou e esquece tudo numa partida nova.
 9. O feedback não diz o que mudou: não há texto, seta nem contorno sobre o objeto. A frase de dúvida continua a ser da interação.
 10. A opção de desligar o flash (definições, provisório) tira só a cor. A pausa e o ícone mantêm-se.
@@ -47,7 +47,7 @@ O ano corre à parte e pode estar no ecrã em qualquer destes estados.
 | ---- | ---- | ---- |
 | Viagem no tempo | Avisos de partida e de chegada, com época e divisão | Nada |
 | Divisões e variantes por época | Aviso de divisão pronta | Nada |
-| Estado do mundo | Valor de cada mudança, avisos de mudança e de partida nova, e a tabela de consequências | Nada |
+| Estado do mundo | Valor de cada mudança, avisos de mudança e de partida nova, a tabela de consequências e a época de cada mudança | Nada |
 | Movimento, interação e inventário | Nada | Pedido de bloqueio e de libertação |
 | Definições e acessibilidade (provisório) | Se o flash está desligado | Nada |
 
@@ -102,7 +102,7 @@ Os 3 s do ano vêm do guia de arte. Os outros valores ainda não foram testados.
 | Depende de | Tipo | O que o feedback precisa | GDD |
 | ---- | ---- | ---- | ---- |
 | Viagem no tempo | Dura | Os avisos de partida e de chegada | `viagem-no-tempo.md` |
-| Estado do mundo | Dura | O valor de cada mudança, os avisos e a tabela de consequências | `estado-do-mundo.md` |
+| Estado do mundo | Dura | O valor de cada mudança, os avisos, a tabela de consequências e a época de cada mudança | `estado-do-mundo.md` |
 | Divisões e variantes por época | Dura | O aviso de divisão pronta | `divisoes-e-variantes-por-epoca.md` |
 | Movimento | Dura | Bloquear e libertar o andar | `movimento.md` |
 | Interação | Dura | Bloquear e libertar os cliques | `interacao.md` |
@@ -165,7 +165,7 @@ Os 3 s do ano vêm do guia de arte. Os outros valores ainda não foram testados.
 15. Dado uma partida nova a meio da pausa, então os bloqueios saem, não há flash e a mudança pode voltar a ser assinalada. Teste: automático.
 16. Dado um ano, uma cor ou um ícone em falta nos dados, então o jogo continua e fica um erro registado. Teste: automático.
 17. Dado a primeira consequência, quando o flash acaba e os bloqueios saem, aos 2,4 s, então uma tecla WASD que continue carregada faz a Inês andar logo. No fim da pausa, aos 2 s, ela ainda não anda. Teste: integração.
-18. Dado o teste do MVP com pelo menos 5 pessoas que nunca jogaram, então pelo menos 3 em cada 4 dizem por palavras suas o que mudou e que foi por causa do que fizeram no passado, até 2 minutos depois de regressar, sem ajuda nem perguntas que o sugiram. Teste: com jogadores.
+18. Dado o teste do MVP com pelo menos 5 pessoas que nunca jogaram, observadas em silêncio e sem ajuda, então, quando cada pessoa regressa pela primeira vez depois de mudar a jarra, contam-se 2 minutos e no fim pergunta-se "O que mudou na sala? Porquê?" e depois "O que foi confuso?", como no protótipo. Dica é tudo o que quem conduz o teste diz ou mostra, e as folhas da introdução não contam. A sessão acaba quando a pessoa diz que terminou ou ao fim de 15 minutos. Passa se pelo menos 75% das pessoas que mudaram a jarra, arredondado para cima (3 de 4, 4 de 5), dizem por palavras suas que a jarra ou a fotografia mudou e que foi por causa do que fizeram em 1962, sem dica, e se pelo menos metade de todas as pessoas, arredondado para cima, mudou a jarra. Se menos de metade a mudar, o teste falha e regista-se porquê. Quem não mudou a jarra fica registado à parte. Guardam-se as respostas palavra por palavra, as folhas vistas e as dicas dadas. Teste: com jogadores.
 19. Dado um flash no ecrã e outro à espera, quando começa outra viagem, então o flash e o ícone desaparecem logo e só a mudança que estava à espera é assinalada mais tarde. Teste: automático.
 20. Dado a cor ou o ícone em falta na primeira consequência, então não há flash nem ícone e os bloqueios duram 2,4 s. Teste: automático.
 21. Dado uma partida nova entre o aviso de partida e o de chegada, quando a Inês vê depois uma consequência nova ao passar uma porta, então é assinalada. Teste: automático.

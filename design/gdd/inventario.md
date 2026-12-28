@@ -2,7 +2,7 @@
 
 > **Estado**: Desenhado\
 > **Criado**: 2026-12-27\
-> **Atualizado**: 2026-12-27\
+> **Atualizado**: 2026-12-28\
 > **Pilares**: 4 (Pequeno e completo)
 
 ## Resumo
@@ -91,7 +91,7 @@ O inventário é o sistema que guarda o que a Inês apanha na casa, sobretudo as
 
 ## Sensação
 
-- Calmo, como tirar uma coisa do bolso. A folha desliza ao abrir e ao fechar em 0,15 a 0,2 s, sem saltos nem ressaltos. A duração fica no ficheiro de dados e começa em 0,15 s. Um valor fora do intervalo passa ao limite mais próximo e fica um aviso registado.
+- Calmo, como tirar uma coisa do bolso. A folha desliza ao abrir e ao fechar em 0,15 a 0,2 s, sem saltos nem ressaltos. A duração é a das folhas da interface, que começa em 0,15 s.
 - Começa a abrir até 100 ms depois da tecla.
 
 ## Interface
@@ -107,7 +107,7 @@ O inventário é o sistema que guarda o que a Inês apanha na casa, sobretudo as
 | Aviso de partida nova | `design/gdd/estado-do-mundo.md` | Aviso de reinício | Contrato |
 | Objetos apanhados | `design/gdd/divisoes-e-variantes-por-epoca.md` | Regras 5 e 10 | Dados |
 | Uso da fotografia e bloqueio | `design/gdd/viagem-no-tempo.md` | Regras 3, 4, 5 e 7 | Contrato |
-| Bloqueio e estilo das folhas | `design/gdd/interface-e-menus.md` | Pedido de bloqueio | Contrato |
+| Bloqueio e tema das folhas | `design/gdd/interface-e-menus.md` | Pedido de bloqueio e regra 1 | Contrato |
 | Apanhar um objeto | `design/gdd/interacao.md` | Pedido de apanhar | Contrato |
 | Bloqueio do andar | `design/gdd/movimento.md` | Aviso de aberto ou fechado | Contrato |
 | Folha, ícones e animação | `design/art/art-bible.md` | Secção 7 | Dados |
@@ -131,7 +131,7 @@ O inventário é o sistema que guarda o que a Inês apanha na casa, sobretudo as
 15. Dado o inventário com a fotografia, quando o rato passa por cima do objeto ou se escolhe com as setas, então vê-se o marcador e a descrição nos dois casos e o objeto não é usado. Teste: captura de ecrã em `production/qa/evidence/`.
 16. Dado o inventário aberto, quando chega um pedido de bloqueio, então fecha e não há aviso de uso. Teste: automático.
 17. Dado 20 objetos de teste, quando o inventário abre, então o primeiro está selecionado, e, quando se desce até ao último com as setas, ele fica à vista. Teste: integração, com captura de ecrã em `production/qa/evidence/`.
-18. Dado a duração no ficheiro de dados, quando se carrega em I, então a animação começa sem atraso programado e fica configurada com essa duração, verificada ao avançar o tempo de forma simulada. Um valor de 0 ou 1 s passa a 0,15 ou 0,2 s e fica um aviso registado. Teste: automático.
+18. Dado a duração das folhas da interface, quando se carrega em I, então a animação começa sem atraso programado e dura esse valor, verificado ao avançar o tempo de forma simulada. O limite do valor é testado no critério 2 da interface. Teste: automático.
 19. Dado um objeto de teste sem sistema que o receba, quando é usado, então o inventário fecha, a lista não muda e nada mais acontece. Teste: automático.
 20. Dado um objeto usado e a folha a fechar, quando chega um bloqueio ou começa uma partida nova, então não há aviso de uso. Teste: automático.
 21. Dado a folha a fechar depois de um uso, quando se carrega em Esc, então a pausa não abre. Dado a folha a abrir, quando se carrega em I, Tab ou Esc, então fecha sem usar nada. Teste: integração.

@@ -2,7 +2,7 @@
 
 > **Estado**: Desenhado\
 > **Criado**: 2026-12-27\
-> **Atualizado**: 2026-12-27\
+> **Atualizado**: 2026-12-28\
 > **Pilares**: 2 (A casa conta a história)
 
 ## Resumo
@@ -119,7 +119,7 @@ A área dos pés tem 16x8 px, para caber com folga nos caminhos de 32 px.
 | Este documento refere | Documento alvo | Elemento específico | Natureza |
 | ---- | ---- | ---- | ---- |
 | Colisões, portas, pontos de chegada e carregamento | `design/gdd/divisoes-e-variantes-por-epoca.md` | Regras 2, 3, 8 e 12 | Contrato |
-| Bloqueio e posição na viagem | `design/gdd/viagem-no-tempo.md` | Regras 5, 6 e 7 | Contrato |
+| Bloqueio e posição na viagem | `design/gdd/viagem-no-tempo.md` | Regras 5, 6 e 10 | Contrato |
 | Inventário aberto | `design/gdd/inventario.md` | Regras 6 e 7 | Contrato |
 | Bloqueio no diálogo, pausa e confirmações | `design/gdd/interface-e-menus.md` | Pedido de bloqueio | Contrato |
 | Posição | `design/gdd/interacao.md` | Alcance dos objetos | Dados |

@@ -2,7 +2,7 @@
 
 > **Estado**: Rascunho\
 > **Criado**: 2026-12-08\
-> **Atualizado**: 2026-12-27
+> **Atualizado**: 2026-12-28
 
 Sobre o título: um *heirloom* é um objeto de família que passa de geração em
 geração. Aqui são as fotografias da avó, e com elas passa também a culpa.
@@ -172,6 +172,10 @@ aprofunda-se a que existe.
 Há tensões de propósito entre os pilares. O 1 puxa contra o 4, porque cada
 consequência visível custa arte. O 2 puxa contra o 3, porque a culpa precisa de
 alguns momentos ditos às claras.
+
+Numa primeira partida, mudar parece sempre mais interessante, porque manter não
+deixa marca no presente. Aceito que seja assim, porque o peso de manter vem dos
+finais, de jogar outra vez e do ecrã das percentagens.
 
 ### O que o jogo não é
 

@@ -2,7 +2,7 @@
 
 > **Estado**: Desenhado\
 > **Criado**: 2026-12-27\
-> **Atualizado**: 2026-12-27\
+> **Atualizado**: 2026-12-28\
 > **Pilares**: 1 (Cada mudança deixa marca) e 4 (Pequeno e completo)
 
 ## Resumo
@@ -28,9 +28,9 @@ As divisões e variantes por época são o sistema que põe no ecrã a divisão 
 7. Se uma mudança se fixa com a divisão aberta, os objetos trocam nesse momento.
 8. Em qualquer época, passa-se entre divisões pelas portas, a andar contra elas, e a época mantém-se. A troca não usa o fade da viagem. A porta de uma divisão que ainda não existe está fechada: não abre e não há erro. Antes de pedir o carregamento, o movimento pergunta às divisões se o destino existe e, se não existe, não faz o pedido.
 9. A visita conta quando a Inês entra, por uma fotografia ou por uma porta, na divisão da mudança do destino da viagem. As outras divisões não contam. Quem a marca é a viagem no tempo. Numa chegada por fotografia, marca-a antes de a divisão carregar, pela ordem da regra 5 do GDD da viagem. Numa entrada por uma porta, marca-a a partir do aviso de divisão pronta.
-10. A caixa com as fotografias está na sala, e tanto a caixa como as fotografias de viagem só existem no presente. Um objeto apanhado deixa de aparecer nesse momento e não volta a aparecer nessa partida.
-11. Os objetos que a história não situava ficam assim: fotografia da Teresa e do Rui na sala, ferramentas do Artur no escritório, marcas da altura na porta da cozinha e caderno da Amélia no quarto.
-12. O pedido de carregamento diz a divisão e a época, e não coloca a Inês. O sítio é decidido por quem pede: a viagem dá ao movimento um ponto de chegada ou o sítio onde a Inês estava, e, quando ela passa uma porta, é o próprio movimento que a coloca. A época que vale é a do estado do mundo. No início do jogo e numa partida nova, ninguém faz o pedido: as divisões carregam a sala no presente e dão ao movimento o ponto de chegada de início.
+10. A caixa com as fotografias está na sala, em cima da mesa da jarra e ao lado dela, para o primeiro clique ser perto da jarra. Tanto a caixa como as fotografias de viagem só existem no presente. Um objeto apanhado deixa de aparecer nesse momento e não volta a aparecer nessa partida.
+11. Os objetos que a história não situava ficam assim: fotografia da Teresa e do Rui na sala, ferramentas do Artur no escritório, marcas da altura na porta da cozinha e caderno da Amélia no quarto. As fotografias de família e a carta emoldurada da mudança 2 têm moldura escura. A moldura clara fica só para as fotografias de viagem, que continuam a ser a única forma assim na casa.
+12. O pedido de carregamento diz a divisão e a época, e não coloca a Inês. O sítio é decidido por quem pede: a viagem dá ao movimento um ponto de chegada ou o sítio onde a Inês estava, e, quando ela passa uma porta, é o próprio movimento que a coloca. A época que vale é a do estado do mundo. Numa partida nova, incluindo a que começa quando o jogo abre, ninguém faz o pedido: ao receber o aviso de reinício, as divisões carregam a sala no presente e dão ao movimento o ponto de chegada de início.
 
 ### Estados e transições
 
@@ -45,7 +45,7 @@ As divisões e variantes por época são o sistema que põe no ecrã a divisão 
 
 | Sistema | As divisões recebem | As divisões dão |
 | ---- | ---- | ---- |
-| Estado do mundo | Época, versão de cada objeto e avisos de mudança | Nada |
+| Estado do mundo | Época, versão de cada objeto, avisos de mudança e aviso de partida nova | Nada |
 | Viagem no tempo | Divisão e época a carregar | Se pode carregar, aviso de divisão pronta e posição dos pontos de chegada |
 | Movimento | Pergunta se o destino de uma porta existe e pedido de carregamento quando a Inês a passa | Colisões, posições, o destino de cada porta, se ele existe e aviso de divisão pronta |
 | Interação | Nada | Lugar e tamanho dos objetos, época e aviso de divisão pronta |
@@ -64,7 +64,7 @@ As divisões e variantes por época são o sistema que põe no ecrã a divisão 
 - Se um valor muda durante o carregamento: as versões são confirmadas antes do aviso de divisão pronta.
 - Se a época do pedido é diferente da do estado do mundo: carrega a do estado do mundo e fica um erro registado.
 - Se chega um pedido para carregar enquanto outro decorre: é recusado e quem pede fica a saber. A viagem confirma que pode carregar antes de escrever no estado do mundo.
-- Se começa uma partida nova: o aviso de reinício do estado do mundo faz a sala voltar a carregar no presente, com a caixa e as fotografias no lugar. A sala só começa a carregar no frame seguinte ao aviso, para o inventário já estar vazio. Se houver um carregamento a decorrer, recomeça no presente.
+- Se começa uma partida nova: o aviso de reinício do estado do mundo faz a sala voltar a carregar no presente, com a caixa e as fotografias no lugar. A sala só começa a carregar no frame seguinte ao aviso, para o inventário já estar vazio. Se houver um carregamento a decorrer, recomeça no presente, e o carregamento interrompido não emite o aviso de divisão pronta.
 - Se a Inês passa por portas no passado e depois regressa: aparece no presente na divisão onde estava, no mesmo sítio. Como as colisões são iguais nas três épocas, os móveis nunca ocupam esse sítio. Só uma personagem o pode ocupar, e as personagens não são deste sistema.
 - Se entra por uma porta numa divisão cuja mudança não é a do destino: a visita não conta.
 
@@ -72,7 +72,7 @@ As divisões e variantes por época são o sistema que põe no ecrã a divisão 
 
 | Depende de | Tipo | O que as divisões precisam | GDD |
 | ---- | ---- | ---- | ---- |
-| Estado do mundo | Dura | Época, versão de cada objeto e avisos de mudança | `estado-do-mundo.md` |
+| Estado do mundo | Dura | Época, versão de cada objeto, avisos de mudança e aviso de partida nova | `estado-do-mundo.md` |
 | Inventário | Suave | Saber que objetos já foram apanhados e quando um é apanhado. Sem ele, a fotografia continua à vista | `inventario.md` |
 
 | Dependem delas | Tipo | O que usam | GDD |
@@ -122,6 +122,8 @@ As divisões e variantes por época são o sistema que põe no ecrã a divisão 
 18. Vertical Slice. Dado duas divisões ligadas por uma porta, quando a Inês a passa em 1962, então a outra divisão carrega em 1962 sem o fade pela cor do papel. Uma porta para uma divisão sem dados não abre. Teste: integração.
 19. Vertical Slice. Dado um destino com a mudança 2, quando a Inês entra por uma porta na divisão da mudança 1, então a visita não conta. Quando entra na divisão da mudança 2, a visita conta. Teste: automático.
 20. Vertical Slice. Dado a Inês numa divisão do passado a que chegou por uma porta, quando regressa, então aparece na mesma divisão e no mesmo sítio no presente. Teste: integração.
+21. Dado a sala do MVP no presente, então há um sítio livre no chão de onde a caixa e a jarra estão as duas ao alcance da interação. Teste: automático.
+22. Dado a sala do MVP no presente, então a fotografia da Teresa e do Rui tem moldura escura e a fotografia de viagem é o único retângulo de moldura clara à vista. Teste: captura de ecrã em `production/qa/evidence/`.
 
 Os objetos das outras divisões (regra 11) só se podem testar quando essas divisões existirem: a segunda no vertical slice e as outras duas no Alpha.
 
