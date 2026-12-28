@@ -138,4 +138,4 @@ Os objetos das outras divisões (regra 11) só se podem testar quando essas divi
 | Quem põe as personagens nas divisões do passado? | GDD do diálogo | No vertical slice |
 | Que exemplo de objeto alterado deve dar o guia de arte? Hoje dá a jarra colada, mas no estado do mundo colada é a original | Guia de arte | Antes de desenhar a jarra |
 | Que divisões entram no vertical slice? Proposta: sala e quarto, por causa da mudança 2 | Planeamento | Antes do vertical slice |
-| Como se garante que quem exporta o jogo tem o pack Graduation Cat, se ele não está no repositório? | Arquitetura | Na arquitetura |
+| Como se garante que quem exporta o jogo tem o pack Graduation Cat, se ele não está no repositório? | Decidido: o README explica como fazer o download do pack | Decidido a 2026-12-28 |

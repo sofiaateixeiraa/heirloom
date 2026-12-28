@@ -189,4 +189,4 @@ Ficam sem critério aqui o inventário (os critérios estão no GDD do inventár
 | A janela de confirmação aparece também no regresso sem ter feito a mudança, para evitar um manteve por engano? | Decidido no GDD da viagem no tempo: sim. O desenho da janela fica no GDD da interação | Decidido a 2026-12-27 |
 | Se a Inês puder andar entre divisões no passado (cozinha e escritório em 1994), quem marca a visita? | Decidido no GDD das divisões: a viagem no tempo, e só na divisão da mudança do destino | Decidido a 2026-12-27 |
 | Que marcos há além dos dois do MVP (por exemplo o candeeiro e a pasta)? | GDD do diálogo e capítulos | No vertical slice |
-| Onde vive o estado entre cenas? O Godot liberta a cena ao mudar de cena, por isso tem de ficar fora dela (ver `core.md`) | Arquitetura (#19) | Na arquitetura |
+| Onde vive o estado entre cenas? O Godot liberta a cena ao mudar de cena, por isso tem de ficar fora dela (ver `core.md`) | Decidido na arquitetura: numa cena raiz fixa, `Jogo.tscn`, que nunca sai da árvore. Só a divisão é trocada (`docs/architecture/architecture.md`) | Decidido a 2026-12-28 |
