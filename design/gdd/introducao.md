@@ -2,7 +2,7 @@
 
 > **Estado**: Desenhado\
 > **Criado**: 2026-12-27\
-> **Atualizado**: 2026-12-28\
+> **Atualizado**: 2026-12-29\
 > **Pilares**: 1 (Cada mudança deixa marca) e 2 (A casa conta a história)
 
 ## Resumo
@@ -125,7 +125,7 @@ Nenhum sistema depende da introdução.
 
 ## Imagem e som
 
-- Folhas de papel no estilo comum da interface, iguais em todas as épocas, em baixo ao centro, só com texto.
+- Folhas de papel no estilo comum da interface, iguais em todas as épocas, em baixo ao centro, com o texto e, ao lado, os ícones das teclas e do rato (guia de arte, secção 7). O texto diz sempre tudo, para a folha não depender dos ícones.
 - Ficam por baixo da pausa e das confirmações e continuam visíveis com o inventário aberto.
 - A etiqueta da frase da Inês fica por cima da folha quando se sobrepõem.
 - O MVP não tem som.

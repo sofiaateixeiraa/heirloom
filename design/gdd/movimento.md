@@ -2,7 +2,7 @@
 
 > **Estado**: Desenhado\
 > **Criado**: 2026-12-27\
-> **Atualizado**: 2026-12-28\
+> **Atualizado**: 2026-12-29\
 > **Pilares**: 2 (A casa conta a história)
 
 ## Resumo
@@ -105,7 +105,7 @@ A área dos pés tem 16x8 px, para caber com folga nos caminhos de 32 px.
 
 ## Imagem e som
 
-- A Inês usa frames de 32x32, com as cores originais em todas as épocas, parada e a andar, nas 4 direções. A silhueta segue o guia de arte (secção 3).
+- A Inês usa frames de 32x32, com as mesmas cores em todas as épocas, parada e a andar, nas 4 direções. A silhueta segue o guia de arte (secção 3).
 - A animação de andar para quando ela para.
 - O MVP não tem som. Mais tarde, passos.
 
