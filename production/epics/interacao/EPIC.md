@@ -5,7 +5,7 @@
 > **Architecture Module**: Interação\
 > **Status**: Ready\
 > **Criado**: 2026-12-28\
-> **Atualizado**: 2026-12-28\
+> **Atualizado**: 2026-12-29\
 > **Stories**: Not yet created
 
 ## Visão geral
@@ -37,5 +37,6 @@ sistemas do que aconteceu.
 
 - Todas as histórias estão implementadas, revistas e fechadas
 - Todos os critérios de aceitação de `design/gdd/interacao.md` estão confirmados
+- O critério 17 de `design/gdd/estado-do-mundo.md` está confirmado, com captura de ecrã guardada em `production/qa/evidence/`
 - As histórias de lógica e de integração têm testes a passar em `tests/unit/` ou `tests/integration/`
 - As histórias visuais e de interface têm capturas de ecrã guardadas em `production/qa/evidence/`, e as visuais têm também a minha aprovação
