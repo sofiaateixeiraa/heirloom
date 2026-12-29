@@ -2,7 +2,7 @@
 
 > **Estado**: Rascunho\
 > **Criado**: 2026-12-14\
-> **Atualizado**: 2026-12-28\
+> **Atualizado**: 2026-12-29\
 > **Conceito**: `design/gdd/game-concept.md`
 
 ## 1. Identidade visual
@@ -108,13 +108,15 @@ espaço livre à volta e, nas consequências, por uma marca na própria silhueta
 
 A protagonista tem de ser encontrada num segundo, mesmo numa divisão cheia de
 móveis. Para isso tem uma silhueta fechada, um contorno escuro contínuo e um
-elemento fixo que a define, a escolher quando se desenhar a personagem. Para confirmar, converte-se o ecrã para tons de cinzento e ela tem de continuar a ver-se logo.
+elemento fixo que a define, o rabo de cavalo com a fita branca (ver secção 5).
+Para confirmar, converte-se o ecrã para tons de cinzento e ela tem de continuar a
+ver-se logo.
 
-Cada familiar tem um marcador de forma que nunca muda entre épocas, por exemplo
-uns óculos redondos, um lenço ou a forma do penteado. A idade mostra-se pela
-altura e pela postura dentro da grelha de 32x32. Entre épocas muda no máximo a
-altura e uma peça de roupa, e o marcador e a forma do cabelo ficam iguais, porque
-com tão poucos pixels a cara quase não ajuda a reconhecer alguém.
+Cada familiar tem um marcador de forma que nunca muda entre épocas, a forma do
+cabelo. A idade mostra-se pelo cabelo grisalho e pela postura, dentro da grelha de
+32x32. Entre épocas mudam no máximo a cor do cabelo, a postura e uma peça de
+roupa, e a forma do cabelo fica igual, porque com tão poucos pixels a cara quase
+não ajuda a reconhecer alguém.
 
 ### Geometria do espaço
 
@@ -183,8 +185,9 @@ rosado, e 1994 não mostrou verdes. Por isso os azuis do presente e os verdes de
 vidros. Em 1994 são plantas, tecidos e cortinas claramente verdes, presentes em
 todas as divisões dessa época.
 
-A protagonista fica fora das transformações e usa as cores originais do pack em
-todas as épocas. Assim destaca-se em qualquer divisão, e no presente é a única personagem com cores quentes. É a única exceção ao Princípio 1.
+A protagonista fica fora das transformações e tem cores próprias, iguais em todas
+as épocas: cabelo ruivo escuro e roupa azul (ver secção 5). Assim destaca-se em
+qualquer divisão. É a única exceção ao Princípio 1.
 
 ### Cores com significado
 
@@ -226,7 +229,54 @@ simulador de daltonismo.
 
 ## 5. Personagens
 
-Fica para depois. Escreve-se quando se desenhar a protagonista e a família.
+As personagens são montadas com as peças do pack de personagens do MetroCity, de
+32x32: um corpo, uma roupa e um cabelo, desenhados por esta ordem. Cada peça tem
+6 frames por direção, para baixo, para a direita, para cima e para a esquerda, e
+a sombra é uma imagem à parte.
+
+### Protagonista
+
+A Inês tem o cabelo ruivo escuro apanhado num rabo de cavalo, com uma fita
+branca, e veste roupa azul. O elemento fixo que a define é o rabo de cavalo com a
+fita, que se vê nas quatro direções. O ficheiro é o
+`assets/art/characters/char_ines.png`, igual em todas as épocas.
+
+Testei-a numa sala de cada época. No pior caso, 2% dos pixels dela ficam
+parecidos com o chão, e em tons de cinzento continua a ver-se. O cabelo castanho
+chegava aos 12% em 1962, por isso ficou de fora.
+
+### Família
+
+| Personagem | Época | Roupa | Cabelo, o marcador que não muda |
+| ---- | ---- | ---- | ---- |
+| Amélia | 1962, 22 anos | Vestido rosa empoeirado | Ondulado pelo queixo, castanho |
+| Amélia | 1994, 54 anos | O mesmo vestido, em verde | A mesma forma, grisalho |
+| Artur | 1962, 25 anos | Fato escuro e camisa branca | Curto com risco, quase preto |
+| Artur | 1994, 57 anos | Camisa branca e calças escuras | A mesma forma, grisalho |
+| Henrique | 1962, 20 anos | Camisa branca e calças escuras | Franja caída para o lado, castanho |
+| Rui | 1994, 33 anos | Camisola vermelha e calças de ganga | Curto e liso, castanho |
+| Teresa | 1994, 31 anos | Camisola rosa e saia azul | Liso pelo queixo, castanho |
+
+A família passa pelas transformações da época, menos a pele, que ficava amarelada
+em 1994. O pack só tem uma altura e uma postura, por isso a idade da Amélia e do
+Artur em 1994 mostra-se com o cabelo grisalho e com a postura retocada à mão. Os
+sprites da família fazem-se no vertical slice, com os diálogos.
+
+### Retratos dos diálogos
+
+A Amélia, o Artur, o Henrique, o Rui e a Teresa têm retrato na caixa de diálogo.
+A Inês não tem, porque as frases dela aparecem por cima da cabeça.
+
+| Regra | Valor |
+| ---- | ---- |
+| Tamanho | 64x64, dentro da caixa |
+| Expressões | 3 por personagem: neutra, triste e zangada |
+| Idades | A Amélia tem retratos de 1962 e de 1994. Os outros têm só os de uma época: o Artur e o Henrique de 1962, o Rui e a Teresa de 1994 |
+| Total | 18 retratos |
+
+Os retratos são desenhados de raiz e usam o mesmo cabelo e a mesma roupa do
+sprite. Fazem-se no vertical slice. Se o tempo não chegar, a caixa de diálogo tem
+de funcionar sem eles.
 
 ## 6. Cenários
 
@@ -245,7 +295,7 @@ muita leitura, por isso o texto é o elemento mais importante da interface.
 
 | Elemento | Como é |
 | ---- | ---- |
-| Diálogos | Caixa de papel na parte de baixo do ecrã, com o nome de quem fala por cima do texto e sem retratos. As opções de escolha aparecem na mesma caixa, uma por linha, com um marcador ao lado da selecionada |
+| Diálogos | Caixa de papel na parte de baixo do ecrã, com o retrato de quem fala à esquerda, de 64x64, e o nome por cima do texto. Sem retrato, o texto ocupa a largura toda. As opções de escolha aparecem na mesma caixa, uma por linha, com um marcador ao lado da selecionada |
 | Frases da protagonista | Pequena etiqueta de papel por cima da cabeça dela, sem caixa grande, para se ler como um pensamento. Fica no ecrã até o jogador se afastar ou clicar, com um tempo mínimo que depende do tamanho da frase |
 | Caderno | Ocupa o ecrã todo, como um caderno aberto em duas páginas. Cada pista é um recorte com o ícone da época, e as ligações são linhas azuis, contínuas para pistas confirmadas e tracejadas para suspeitas |
 | Aviso de pista nova | Aviso curto num canto, com o ícone do caderno, quando uma pista fica guardada |
@@ -277,6 +327,17 @@ Os ícones são pixel art de 16x16 na resolução base, com contorno na cor da t
 e preenchimento em poucas cores da paleta da interface. Os ícones de época são
 as duas fotografias, a de borda recortada para 1962 e a de cantos redondos para
 1994.
+
+As teclas (WASD, setas, I e Esc) e o rato vêm de um pack da CraftPix, com as
+cores passadas para a paleta da interface. As teclas têm 16x16. O rato é a exceção
+ao tamanho e tem 48x85, porque se estraga ao reduzir. Os ícones estão em
+`assets/art/packs/craftpix-keyboard-mouse/edited/`, e o pack original fica fora
+do repositório, como explica o `CREDITS.md`.
+
+Há também ícones de comando, de outro pack da CraftPix e com as mesmas cores: o
+comando inteiro, com 107x74, e os botões A, B, X e Y e o analógico, com 16x16.
+Estão em `assets/art/packs/craftpix-gamepads/edited/`. O jogo ainda não funciona
+com comando, por isso estes ícones não aparecem em nenhum ecrã.
 
 As animações são curtas e suaves. As folhas de papel deslizam ou abrem em 0,15 a
 0,2 s, sem saltos nem ressaltos. Nada pisca, a não ser o contorno de interação,
@@ -357,7 +418,7 @@ A versão de cada época tem exatamente o mesmo tamanho e as mesmas posições d
 tiles do original. Assim o mesmo `TileSet` serve para as três épocas e só muda a
 textura.
 
-A protagonista não passa por este processo e usa sempre as cores originais (ver
+A protagonista não passa por este processo e usa sempre as mesmas cores (ver
 secção 4).
 
 ### Regras para misturar packs

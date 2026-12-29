@@ -2,7 +2,7 @@
 
 > **Estado**: Aceite\
 > **Criado**: 2026-12-28\
-> **Atualizado**: 2026-12-28\
+> **Atualizado**: 2026-12-29\
 > **Arquitetura**: `docs/architecture/architecture.md`
 
 ## Resumo
@@ -30,7 +30,7 @@ dele para este ADR.
 - O ADR-0003 obriga a que um campo esquecido seja apanhado pela validação e a que os dados nunca se alterem em execução.
 - O ADR-0004 ordena a `Casa` por Y e pede o chão sempre por baixo da Inês.
 - O guia de arte aplica a paleta de cada época nos PNG e prevê retoques à mão depois da transformação. As três versões têm o mesmo tamanho e as mesmas posições de tiles.
-- A Inês usa as cores originais em todas as épocas.
+- A Inês usa as mesmas cores em todas as épocas.
 
 ### Requisitos
 
@@ -271,7 +271,7 @@ A área calcula-se com o lugar, a altura e o tamanho do desenho:
 - As colisões não podem mudar entre épocas, porque só há um conjunto.
 - Uma época ou um objeto novo entra com linhas nos dados e sem código.
 - O contorno da interação pode usar um shader sem chocar com as cores da época.
-- A Inês mantém as cores originais sem nenhuma exceção no código.
+- A Inês mantém as mesmas cores sem nenhuma exceção no código.
 - Uma linha esquecida distingue-se de um objeto que não existe.
 
 ### Desvantagens
