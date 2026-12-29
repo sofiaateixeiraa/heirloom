@@ -75,7 +75,7 @@ Nada. Este é o primeiro sprint.
 
 | Risco | Probabilidade | Impacto | Mitigação |
 | ---- | ---- | ---- | ---- |
-| O calendário está atrasado. O conceito previa o MVP para o fim de dezembro e o vertical slice para meados de janeiro, e este sprint acaba só com o arranque do jogo | Alta | Alto, porque a entrega é no fim de fevereiro | Começar as histórias antes de dia 8, se a pré-produção acabar mais cedo. No fim do sprint, rever os prazos e o âmbito. O conceito já prevê entregar o Alpha com 3 divisões e 2 finais |
+| O calendário é apertado. Os prazos foram revistos a 29 de dezembro, com o MVP a 4 de fevereiro, e entre o MVP e o Alpha há só duas semanas | Alta | Alto, porque a entrega é no fim de fevereiro | Começar as histórias antes de dia 8, se a pré-produção acabar mais cedo. No fim do sprint, confirmar os prazos e o âmbito. O Alpha já foi reduzido a 3 divisões, 3 mudanças e 2 finais |
 | O gdUnit4 ou o CI com o Godot .NET não funcionarem à primeira | Média | Alto, porque bloqueia a 1-3 e as seguintes | Fazer a #18 antes do sprint e usar a margem, se for preciso |
 | O comando previsto para correr os testes não servir para C# | Média | Médio | Confirmar na #18 e corrigir o comando |
 | As obrigatórias dependem quase todas umas das outras, e um atraso empurra o resto | Média | Alto | Cumprir a ordem da tabela e adiar primeiro as desejáveis |

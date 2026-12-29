@@ -2,7 +2,7 @@
 
 > **Estado**: Aceite\
 > **Criado**: 2026-12-20\
-> **Atualizado**: 2026-12-28\
+> **Atualizado**: 2026-12-29\
 > **Conceito**: `design/gdd/game-concept.md`
 
 ## Resumo
@@ -221,7 +221,7 @@ escolhas, por isso os requisitos vêm do conceito e do índice de sistemas.
 
 Não há código para migrar. A ordem de construção é a base de dados, que já está
 feita, depois a API, depois o cliente no jogo e por fim o ecrã das percentagens.
-A API é feita em paralelo durante janeiro, como diz o conceito.
+A API é feita em paralelo com o jogo, até ao Alpha, como diz o conceito.
 
 ## Como confirmar que funciona
 

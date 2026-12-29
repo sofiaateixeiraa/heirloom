@@ -2,7 +2,7 @@
 
 > **Estado**: Rascunho\
 > **Criado**: 2026-12-08\
-> **Atualizado**: 2026-12-28
+> **Atualizado**: 2026-12-29
 
 Sobre o título: um *heirloom* é um objeto de família que passa de geração em
 geração. Aqui são as fotografias da avó, e com elas passa também a culpa.
@@ -309,15 +309,19 @@ O que fica para depois do MVP:
 
 | Nível | Conteúdo | Funcionalidades | Prazo |
 | ---- | ---- | ---- | ---- |
-| MVP | 1 divisão em 2 épocas | Viagem e 1 mudança | Semana 3 (fim de dezembro) |
-| Vertical Slice | 2 divisões em 3 épocas | 2 mudanças, o caderno de pistas e os primeiros diálogos | Semana 6 (meados de janeiro) |
-| Alpha | 4 divisões em 3 épocas, arte provisória | 3 ou 4 mudanças, 2 ou 3 finais, ecrã de percentagens (a API é feita em paralelo durante janeiro) | Semana 9 (início de fevereiro) |
-| Full Vision | Arte final, som e polimento | Tudo acabado e polido | Semana 12 (fim de fevereiro) |
+| MVP | 1 divisão em 2 épocas | Viagem e 1 mudança | 4 de fevereiro |
+| Vertical Slice | 2 divisões em 3 épocas | 2 mudanças, o caderno de pistas e os primeiros diálogos | 11 de fevereiro |
+| Alpha | 3 divisões em 3 épocas, arte provisória | 3 mudanças, 2 finais, ecrã de percentagens (a API é feita em paralelo, até ao Alpha) | 18 de fevereiro |
+| Full Vision | Arte final, som e polimento | Tudo acabado e polido, com a 4.ª divisão e a 4.ª mudança se sobrar tempo | Fim de fevereiro |
 
-Se o tempo apertar, entrego o Alpha com 3 divisões e 2 finais, que continua a
-ser um jogo completo. Se sobrar tempo, ponho a API e a base de dados online e,
-depois disso, acrescento a cache local em SQLite. Depois do curso ficam mais
-divisões, o jardim e a rua, e mais finais.
+Revi os prazos a 29 de dezembro, porque os primeiros já não se cumpriam. O Alpha
+passou a ter 3 divisões, 3 mudanças e 2 finais, e continua a ser um jogo
+completo. Volto a confirmar os prazos no fim do primeiro sprint, a 21 de
+janeiro.
+
+Se sobrar tempo, faço a 4.ª divisão e a 4.ª mudança, ponho a API e a base de
+dados online e, depois disso, acrescento a cache local em SQLite. Depois do curso
+ficam mais divisões, o jardim e a rua, e mais finais.
 
 ## Próximos passos
 
