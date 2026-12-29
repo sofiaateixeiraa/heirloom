@@ -12,8 +12,8 @@
 ## Context
 
 Todos os sistemas vivem dentro de `Jogo.tscn` e desenham-se numa camada com
-número fixo. Esta história cria o projeto C#, a cena e as definições da janela,
-para as seguintes terem onde entrar.
+número fixo. Esta história cria a cena e as definições da janela, para as
+seguintes terem onde entrar.
 
 - GDD: não tem. O requisito vem de `design/gdd/interface-e-menus.md`
 - Requirement: TR-interface-004 (resolução base de 640x360 com escala inteira)
@@ -42,7 +42,7 @@ Vêm do ADR-0004, só com a parte desta história:
 
 Do ADR-0004 e do ADR-0002:
 
-- Criar o projeto C# (`Heirloom.csproj` e a solução), que ainda não existe. O `project.godot` já tem o nome do assembly, `Heirloom`.
+- O projeto C# (`Heirloom.csproj` e a solução) é criado antes, na issue #18, com o nome do assembly que está no `project.godot`, `Heirloom`.
 - `Jogo.tscn` é a cena principal do projeto.
 - As definições da janela ficam escritas no `project.godot`. Sem elas, o Godot usa 1152x648 e não amplia a imagem.
 - A `Casa` e o nó da divisão aberta são `Node2D` com `YSortEnabled`, sem nenhum `Node` simples pelo meio.
@@ -74,8 +74,6 @@ Do ADR-0004 e do ADR-0002:
 Lista prevista, a corrigir no fim com os ficheiros alterados:
 
 - `project.godot`
-- `Heirloom.csproj`
-- `Heirloom.sln`
 - `src/Jogo/Jogo.tscn`
 - `src/Jogo/Jogo.cs`
 - `src/Jogo/CamadasDeDesenho.cs`
@@ -94,5 +92,5 @@ de aceitação acima.
 
 ## Dependencies
 
-- Depends on: None
+- Depends on: issue #18, que cria o projeto C# e os testes
 - Unlocks: `production/epics/arranque-e-dados/story-002-mapa-das-teclas.md`, `production/epics/arranque-e-dados/story-003-validador-objeto-com-duas-mudancas.md` e `production/epics/arranque-e-dados/story-006-ordem-do-arranque-e-partida-nova.md`
