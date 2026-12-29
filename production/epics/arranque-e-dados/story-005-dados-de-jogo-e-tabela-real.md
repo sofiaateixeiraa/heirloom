@@ -1,0 +1,85 @@
+# Story 005: DadosDeJogo e tabela de consequências real
+
+> **Epic**: Arranque do jogo e dados de jogo\
+> **Status**: Ready\
+> **Layer**: Foundation\
+> **Estimate**: M\
+> **Manifest Version**: N/A\
+> **Criado**: 2026-12-28\
+> **Last Updated**: 2026-12-29\
+> **Type**: Integration
+
+## Context
+
+O validador já sabe recusar uma tabela, mas ninguém a lê. Esta história cria o
+nó que lê os ficheiros de dados, escreve os erros na consola e guarda o que foi
+aceite, e cria a tabela de consequências do MVP.
+
+- GDD: não tem. O requisito vem de `design/gdd/estado-do-mundo.md`
+- Requirement: TR-mundo-002 (tabela de consequências num ficheiro de dados)
+- ADR Governing Implementation: ADR-0003: Formato dos ficheiros de dados e validação ao carregar
+- ADR Decision Summary: o `DadosDeJogo` é o único que lê `assets/data/`. O `Carregar` lê e valida, e o `Usar` guarda o resultado e devolve `false` se um ficheiro essencial foi recusado
+- ADR Version: 2026-12-28
+- Engine: Godot 4.7.2
+- Risk: HIGH
+- Engine Notes: ficheiros em falta e a mesma instância em duas leituras já foram vistos no 4.7.2 em C#. Falta confirmar as classes reais no inspetor e no jogo exportado
+
+### Regras a seguir
+
+Valem as regras de implementação do ADR-0003.
+
+## Acceptance Criteria
+
+Vêm do ADR-0003, só com a parte desta história:
+
+- [ ] A `tabela_de_consequencias.tres` do MVP carrega sem erros nem avisos, e o `Carregar` devolve `true`
+- [ ] Se o ficheiro da tabela faltar ou tiver a classe errada, o resultado é `false`, com um erro na consola e sem exceção
+- [ ] Cada mudança da tabela existe como `IdEscolha` em `database/dados_iniciais.sql`, com as opções 1 e 2 iguais às do enum `ValorMudanca`
+- [ ] Uma pesquisa no código e nas cenas do jogo só encontra `assets/data/` no `DadosDeJogo`
+
+## Implementation Notes
+
+Do ADR-0003:
+
+- O `Carregar` é chamado uma só vez, pelo Jogo, e acaba a chamar o `Usar`. Fora dele, só os testes chamam o `Usar`, uma vez por cada `DadosDeJogo`.
+- Os dados aceites ficam disponíveis mesmo quando o `Usar` devolve `false`.
+- A leitura usa `ResourceLoader.Load(caminho) as Tipo` e testa `null`. A forma genérica lança uma exceção quando o tipo é outro.
+- O caminho é uma constante. O código não usa `FileAccess` nem percorre a pasta, e nenhuma cena aponta para o ficheiro.
+- O `.tres` edita-se no inspetor, depois de compilar o projeto.
+- No MVP só a mudança 1 está ativa. As linhas dela são a jarra e a fotografia da Teresa e do Rui na sala do presente, e a jarra na sala de 1962. As linhas das outras mudanças entram com elas. Os nomes internos são `jarra` e `fotografia_da_teresa_e_do_rui`.
+- O `ValorMudanca` é o do `architecture.md`: `PorDecidir = 0`, `Mudou = 1` e `Manteve = 2`.
+- O teste do catálogo lê o ficheiro SQL. O jogo nunca o lê.
+- Nesta altura, a tabela é o único ficheiro pedido. Os outros entram com o sistema que os lê.
+
+## Out of Scope
+
+- Story 006: chamar o `Carregar` no arranque
+- Story 007: a mensagem de erro para o jogador
+- Épico do estado do mundo: responder às perguntas sobre a tabela, incluindo o teste com as quatro mudanças ativas
+- Jogo exportado: confirmar os dados logo que haja a primeira versão exportada, que tem de incluir `assets/data/`
+
+## Files
+
+Lista prevista, a corrigir no fim com os ficheiros alterados:
+
+- `src/Dados/DadosDeJogo.cs`
+- `src/Dados/ValorMudanca.cs`
+- `src/Jogo/Jogo.tscn`
+- `assets/data/tabela_de_consequencias.tres`
+- `tests/integration/dados/dados_tabela_real_test.cs`
+
+## QA Test Cases
+
+N/A. Não há casos de teste escritos à parte. A história testa-se pelos critérios
+de aceitação acima.
+
+## Test Evidence
+
+- Story Type: Integration
+- Required evidence: `tests/integration/dados/dados_tabela_real_test.cs`, que tem de existir e passar
+- Status: [ ] Por criar
+
+## Dependencies
+
+- Depends on: `production/epics/arranque-e-dados/story-004-validador-restantes-regras-da-tabela.md`
+- Unlocks: `production/epics/arranque-e-dados/story-006-ordem-do-arranque-e-partida-nova.md` e `production/epics/estado-do-mundo/story-001-estado-inicial-epoca-e-partida-nova.md`

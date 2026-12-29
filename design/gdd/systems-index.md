@@ -2,7 +2,7 @@
 
 > **Estado**: Rascunho\
 > **Criado**: 2026-12-19\
-> **Atualizado**: 2026-12-28\
+> **Atualizado**: 2026-12-29\
 > **Conceito**: `design/gdd/game-concept.md`
 
 ## Resumo
@@ -92,15 +92,15 @@ capítulos e um final, descritos em `design/narrative/historia.md`.
 
 | Nível | O que inclui | Prazo |
 | ---- | ---- | ---- |
-| MVP | 1 divisão em 2 épocas, 1 mudança e a introdução aos comandos | Semana 3 (fim de dezembro) |
-| Vertical Slice | 2 divisões em 3 épocas, 2 mudanças, o caderno e os primeiros diálogos | Semana 6 (meados de janeiro) |
-| Alpha | 4 divisões em 3 épocas, 3 ou 4 mudanças, os finais e o ecrã das percentagens, com arte provisória | Semana 9 (início de fevereiro) |
-| Full Vision | Arte final, som e polimento | Semana 12 (fim de fevereiro) |
+| MVP | 1 divisão em 2 épocas, 1 mudança e a introdução aos comandos | 4 de fevereiro |
+| Vertical Slice | 2 divisões em 3 épocas, 2 mudanças, o caderno e os primeiros diálogos | 11 de fevereiro |
+| Alpha | 3 divisões em 3 épocas, 3 mudanças, 2 finais e o ecrã das percentagens, com arte provisória | 18 de fevereiro |
+| Full Vision | Arte final, som e polimento, com a 4.ª divisão e a 4.ª mudança se sobrar tempo | Fim de fevereiro |
 
 O vertical slice só tinha o caderno no conceito, e acrescentei-lhe o diálogo
 porque ainda não sei se os addons de diálogo funcionam com C# e prefiro descobrir
-isso em janeiro. Há também pistas que vêm das conversas. Já atualizei o conceito.
-Se o tempo apertar, o diálogo volta para o Alpha.
+isso antes do Alpha. Há também pistas que vêm das conversas. Já atualizei o
+conceito. Se o tempo apertar, o diálogo volta para o Alpha.
 
 ## Dependências
 
