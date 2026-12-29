@@ -80,5 +80,5 @@ de aceitação acima.
 
 ## Dependencies
 
-- Depends on: `production/epics/arranque-e-dados/story-001-cena-janela-escala-e-camadas.md`. Precisa também do gdUnit4 instalado e da pasta `tests/`, que ainda não existem
+- Depends on: `production/epics/arranque-e-dados/story-001-cena-janela-escala-e-camadas.md`. Precisa também da issue #18, que cria a pasta `tests/` e instala o gdUnit4
 - Unlocks: `production/epics/arranque-e-dados/story-004-validador-restantes-regras-da-tabela.md`

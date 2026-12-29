@@ -37,6 +37,46 @@ Em desenvolvimento, na fase de pré-produção.
 2. Abrir `project.godot` no Godot.
 3. Executar o projeto (F5).
 
+## Como correr os testes
+
+Os testes são em C#, com o [gdUnit4](https://github.com/godot-gdunit-labs/gdUnit4Net).
+Precisam do Godot 4.7.2 .NET, de um .NET SDK e do runtime do .NET 8.
+
+1. Definir a variável de ambiente `GODOT_BIN` com o caminho do executável do Godot. Este comando só vale para a janela do PowerShell em que é corrido:
+
+   ```powershell
+   $env:GODOT_BIN = "C:\caminho\para\Godot_v4.7.2-stable_mono_win64_console.exe"
+   ```
+
+2. Correr todos os testes, na raiz do projeto:
+
+   ```powershell
+   dotnet test Heirloom.sln --settings .runsettings
+   ```
+
+3. Para correr só uma parte, filtrar pelo nome da classe ou do teste:
+
+   ```powershell
+   dotnet test Heirloom.sln --settings .runsettings --filter "FullyQualifiedName~ExemploProjetoTest"
+   ```
+
+O comando termina com o código 0 quando todos os testes passam e com o código 1
+quando algum falha ou quando não encontra nenhum.
+
+| Pasta | Testes |
+| ---- | ---- |
+| `tests/unit/` | Um sistema de cada vez |
+| `tests/integration/` | Vários sistemas em conjunto |
+
+Cada sistema tem a sua subpasta e os ficheiros chamam-se
+`[sistema]_[assunto]_test.cs`, por exemplo
+`tests/unit/dados/dados_objeto_com_duas_mudancas_test.cs`. Um teste que use
+classes do Godot, como `Node` ou `Resource`, leva o atributo
+`[RequireGodotRuntime]`.
+
+Os testes correm também no GitHub, em cada pull request e em cada push para o
+`main`.
+
 ## Comandos
 
 - WASD: andar
