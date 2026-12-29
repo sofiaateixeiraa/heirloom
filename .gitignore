@@ -16,6 +16,10 @@ mono_crash.*.json
 *.user
 *.suo
 
+# Testes (gdUnit4)
+TestResults/
+gdunit4_testadapter_v5/
+
 # API (ASP.NET Core): secrets and local databases
 **/appsettings.Development.json
 **/appsettings.Local.json

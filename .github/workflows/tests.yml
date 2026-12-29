@@ -1,0 +1,55 @@
+name: Testes automáticos
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  GODOT_VERSION: 4.7.2-stable
+  # SHA-512 publicado em SHA512-SUMS.txt, na página da versão do Godot no GitHub
+  GODOT_SHA512: 1855960b27ee3ef5e66e5e228cced69d55637b24334a7411162687dcd077d8f9f645348cdb8eae984bec8135d49ed855a1e3a16476786b8bce60774fd8402d13
+
+jobs:
+  testes:
+    name: Correr os testes
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Obter o código
+        uses: actions/checkout@v7
+
+      # O SDK 10 compila o projeto e os testes correm no runtime do .NET 8
+      - name: Instalar o .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Instalar o Godot .NET
+        run: |
+          nome="Godot_v${GODOT_VERSION}_mono_linux_x86_64"
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/${nome}.zip"
+          echo "${GODOT_SHA512}  godot.zip" | sha512sum --check
+          unzip -q godot.zip
+          echo "GODOT_BIN=$RUNNER_TEMP/${nome}/Godot_v${GODOT_VERSION}_mono_linux.x86_64" >> "$GITHUB_ENV"
+
+      - name: Confirmar a versão do Godot
+        run: '"$GODOT_BIN" --version'
+
+      - name: Correr os testes
+        run: dotnet test Heirloom.sln --settings .runsettings --logger "trx;LogFileName=testes.trx"
+
+      - name: Guardar os resultados
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: resultados-dos-testes
+          path: TestResults/
+          if-no-files-found: ignore
