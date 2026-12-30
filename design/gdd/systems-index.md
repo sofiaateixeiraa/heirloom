@@ -2,7 +2,7 @@
 
 > **Estado**: Rascunho\
 > **Criado**: 2026-12-19\
-> **Atualizado**: 2026-12-29\
+> **Atualizado**: 2026-12-30\
 > **Conceito**: `design/gdd/game-concept.md`
 
 ## Resumo
@@ -66,14 +66,13 @@ A interface e os menus incluem o menu principal, a pausa com o ano da época, a
 caixa de texto e o ecrã das percentagens, e todos funcionam com o rato e com o
 teclado. Os ecrãs do inventário e do caderno são dos próprios sistemas, e a
 interface só define o estilo comum das folhas. No MVP ficam só esse estilo e a
-pausa. O ecrã do inventário ainda não tem desenho no guia de arte, por isso fica
-para o Figma. O diálogo trata das conversas com escolhas que dependem
-das flags. O caderno de pistas regista as pistas, mostra as ligações entre
-épocas e avisa num canto quando uma pista nova fica guardada. As definições e a
-acessibilidade juntam o volume, a escala da janela, o texto maior e a opção para
-desligar o flash. Os reforços sem cor, como ícones, marcadores e contornos, não
-são uma definição e estão sempre ativos. Os finais tratam da última escolha e
-dos 2 ou 3 finais.
+pausa. O desenho do ecrã do inventário está no Figma. O diálogo trata das
+conversas com escolhas que dependem das flags. O caderno de pistas regista as
+pistas, mostra as ligações entre épocas e avisa num canto quando uma pista nova
+fica guardada. As definições e a acessibilidade juntam o volume, a escala da
+janela, o texto maior e a opção para desligar o flash. Os reforços sem cor, como
+ícones, marcadores e contornos, não são uma definição e estão sempre ativos. Os
+finais tratam da última escolha e dos 2 ou 3 finais.
 
 A gravação guarda e carrega a partida. O ID anónimo do jogador fica num ficheiro
 à parte, a cargo do cliente da API. A base de dados é em SQL Server e guarda a

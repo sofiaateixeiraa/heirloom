@@ -2,7 +2,7 @@
 
 > **Estado**: Desenhado\
 > **Criado**: 2026-12-27\
-> **Atualizado**: 2026-12-28\
+> **Atualizado**: 2026-12-30\
 > **Pilares**: 4 (Pequeno e completo)
 
 ## Resumo
@@ -98,7 +98,7 @@ O inventário é o sistema que guarda o que a Inês apanha na casa, sobretudo as
 
 - Uma lista com o ícone e o nome de cada objeto, e a descrição do que está escolhido.
 - Funciona com o rato e com as setas e o Enter. Com o rato, passar por cima seleciona e o clique usa.
-- O desenho do ecrã faz-se no Figma. O ecrã é deste sistema, e o GDD da interface e menus só define o estilo comum das folhas.
+- O desenho do ecrã está no Figma. O ecrã é deste sistema, e o GDD da interface e menus só define o estilo comum das folhas.
 
 ## Referências cruzadas
 
@@ -144,4 +144,4 @@ O inventário é o sistema que guarda o que a Inês apanha na casa, sobretudo as
 | Um objeto apanhado no passado desaparece só dessa época ou de todas? | Decidido no GDD da interação: de todas | Decidido a 2026-12-27 |
 | É preciso um aviso quando um objeto é apanhado? | Teste com jogadores | No teste do MVP |
 | Que outros objetos se apanham nos capítulos seguintes? | Planeamento dos capítulos | No vertical slice |
-| Como é o desenho da folha do inventário? | Figma | Antes de implementar a interface |
+| Como é o desenho da folha do inventário? | Decidido no Figma | Decidido a 2026-12-29 |

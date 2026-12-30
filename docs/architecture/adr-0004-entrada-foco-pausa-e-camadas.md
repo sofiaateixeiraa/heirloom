@@ -2,7 +2,7 @@
 
 > **Estado**: Aceite\
 > **Criado**: 2026-12-28\
-> **Atualizado**: 2026-12-28\
+> **Atualizado**: 2026-12-30\
 > **Arquitetura**: `docs/architecture/architecture.md`
 
 ## Resumo
@@ -312,7 +312,7 @@ isso, a interação amplia as três imagens do cursor pela mesma escala inteira.
 | `interacao.md` (TR-interacao-001) | O cursor muda conforme a ação | A interação amplia as três imagens do cursor pela escala da janela, para terem os pixels do mesmo tamanho que os do jogo. O alcance, o objeto da frente e o contorno não são deste ADR |
 | `interface-e-menus.md` (TR-interface-002) | A pausa para o tempo do jogo, e as folhas e a confirmação continuam a funcionar | `SceneTree.Paused` faz parar o que é `Pausable`. O menu de pausa e a confirmação são `Always` |
 | `interface-e-menus.md` (TR-interface-003) | Ordem de desenho: casa, flash e ano, folhas da introdução, etiqueta, inventário, pausa e confirmação | Camadas 0 a 6, por esta ordem. A cobertura da viagem fica na 7 |
-| `interface-e-menus.md` (TR-interface-004) | Resolução base de 640x360, com o texto a 16 px de altura numa janela de 1280x720 | A imagem é desenhada a 640x360 e ampliada por um número inteiro |
+| `interface-e-menus.md` (TR-interface-004) | Resolução base de 640x360, com as maiúsculas a 18 px de altura numa janela de 1280x720 | A imagem é desenhada a 640x360 e ampliada por um número inteiro |
 
 ## Impacto no desempenho
 

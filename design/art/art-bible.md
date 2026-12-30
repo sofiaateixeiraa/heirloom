@@ -2,7 +2,7 @@
 
 > **Estado**: Rascunho\
 > **Criado**: 2026-12-14\
-> **Atualizado**: 2026-12-29\
+> **Atualizado**: 2026-12-30\
 > **Conceito**: `design/gdd/game-concept.md`
 
 ## 1. Identidade visual
@@ -213,8 +213,10 @@ enquanto a casa muda e evita fazer três versões de cada ecrã.
 | ---- | ---- | ---- |
 | Papel | #efe4d2 | Fundo dos menus, do caderno e das caixas de diálogo |
 | Tinta | #3a2c35 | Texto principal, com um contraste de cerca de 10 para 1 sobre o papel |
-| Tinta clara | #7a6a72 | Texto secundário e opções já escolhidas |
+| Tinta clara | #6f606a | Texto secundário e opções já escolhidas |
 | Azul das ligações | #596e8b | Ligações entre pistas no caderno |
+| Linhas do papel | #d9c9b0 | Linhas e margem das folhas, só para decorar |
+| Papel claro | #faf3e6 | Borda das fotografias e parte clara dos ícones |
 
 No ecrã de estatísticas, as percentagens aparecem sempre em número e a escolha do
 jogador leva um marcador além da cor.
@@ -307,14 +309,34 @@ Princípio 1 continua a valer para a casa, e quem é daltónico ou ainda está
 confuso com a viagem no tempo, como aconteceu no teste do protótipo, também sabe
 onde está.
 
+### Estilo das folhas
+
+As folhas parecem arrancadas do caderno da protagonista e seguem todas as mesmas
+regras.
+
+| Elemento | Como é |
+| ---- | ---- |
+| Folha | Fundo de papel, contorno de 1 px e sombra de 3 px para a direita e para baixo, os dois na cor da tinta |
+| Margem | Furos de 4x4 px à esquerda, de 16 em 16 px, e uma linha vertical fina a seguir |
+| Opções | Uma por linha, sobre as linhas do papel. A selecionada tem uma seta à esquerda e a linha por baixo na cor da tinta |
+| Ordem das opções | Nas confirmações, a primeira é a que não altera nada, e já aparece selecionada |
+| Ano | Escrito à mão, na cor da tinta |
+
 ### Tipografia
 
-Uso uma só família de letra em pixel art, desenhada à mesma escala de pixel do
-jogo, em dois tamanhos: um para títulos e outro para texto. O texto normal tem
-pelo menos 8 px de altura na resolução base, o que dá 16 px numa janela de
-1280x720. Há uma opção nas definições para usar um tamanho maior da mesma letra.
+A letra do jogo é a Pixel Operator, de Jayvee Enaguas, em pixel art e à mesma
+escala de pixel do jogo. Os títulos usam o negrito e o texto usa a normal, os
+dois a 16 px. As maiúsculas ficam com 9 px de altura na resolução base, o que dá
+18 px numa janela de 1280x720.
+
+A letra só fica nítida em múltiplos de 16 px. Por isso, a opção de texto maior
+nas definições usa a mesma letra a 32 px, e em cada linha cabe metade do texto.
 Com essa opção, o caderno mostra menos pistas por página e passa a ter mais
 páginas.
+
+Os ficheiros estão em `assets/fonts/pixel-operator/`, importados sem suavização,
+sem hinting e sem posições entre pixels. A letra não tem os símbolos º e ª, por
+isso os textos do jogo não os usam.
 
 Os títulos do caderno podem usar uma letra com ar de escrita à mão, mas só em
 palavras soltas. Os textos longos ficam sempre na letra normal. As duas letras
@@ -355,6 +377,10 @@ explica a secção 4.
 Os ecrãs da interface desenham-se no Figma, na equipa ISTEC Projects, com a
 resolução base do jogo e a paleta da interface da secção 4. O que se decidir no
 Figma tem de respeitar esta secção.
+
+O ficheiro é o
+[Heirloom - Ecrãs](https://www.figma.com/design/TzUi7R7ii0nWFDKEFFIvRm). Tem os
+ecrãs do MVP, os que chegam depois e a planta de cada divisão em cada época.
 
 ## 8. Normas dos assets
 

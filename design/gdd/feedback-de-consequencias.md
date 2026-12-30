@@ -2,7 +2,7 @@
 
 > **Estado**: Desenhado\
 > **Criado**: 2026-12-27\
-> **Atualizado**: 2026-12-28\
+> **Atualizado**: 2026-12-30\
 > **Pilares**: 1 (Cada mudança deixa marca) e 3 (Curiosidade que vira culpa)
 
 ## Resumo
@@ -65,18 +65,18 @@ Na primeira consequência da partida, o tempo sem comandos é:
 
 | Variável | Tipo | Intervalo | Origem | Descrição |
 | ---- | ---- | ---- | ---- | ---- |
-| `t` | decimal | 0 a 0,8 s | calculado | Tempo desde o início do flash |
+| `t` | decimal | 0 a 0,4 s | calculado | Tempo desde o início do flash |
 | `duracao_ano` | decimal | 2 a 5 s | ficheiro de dados | Tempo do ano no ecrã. Começa em 3 s |
 | `duracao_pausa` | decimal | 1 a 4 s | ficheiro de dados | Cena parada antes do flash. Começa em 2 s |
-| `pico` | decimal | 0,15 a 0,5 | ficheiro de dados | Opacidade máxima. Começa em 0,3 |
-| `subida` | decimal | 0,05 a 0,2 s | ficheiro de dados | Começa em 0,1 s |
-| `descida` | decimal | 0,2 a 0,6 s | ficheiro de dados | Começa em 0,3 s |
+| `pico` | decimal | 0,15 a 0,3 | ficheiro de dados | Opacidade máxima. Começa em 0,3 |
+| `subida` | decimal | 0,05 a 0,1 s | ficheiro de dados | Começa em 0,1 s |
+| `descida` | decimal | 0,2 a 0,3 s | ficheiro de dados | Começa em 0,3 s |
 | `duracao_icone` | decimal | 1 a 3 s | ficheiro de dados | Tempo do ícone da época no ecrã. Começa em 1,5 s |
 | `desvanecer_ano` | decimal | 0,1 a 0,5 s | ficheiro de dados | Entrada e saída do ano. Começa em 0,3 s |
 
-Resultado: com os valores de partida, o flash dura 0,4 s e os comandos ficam bloqueados 2,4 s. Nos extremos dos intervalos, o bloqueio vai de 1,25 a 4,8 s. Exemplo: aos 0,05 s a opacidade é 0,15, aos 0,1 s é 0,3 e aos 0,25 s volta a 0,15.
+Resultado: com os valores de partida, o flash dura 0,4 s e os comandos ficam bloqueados 2,4 s. Nos extremos dos intervalos, o bloqueio vai de 1,25 a 4,4 s. Exemplo: aos 0,05 s a opacidade é 0,15, aos 0,1 s é 0,3 e aos 0,25 s volta a 0,15.
 
-Os 3 s do ano vêm do guia de arte. Os outros valores ainda não foram testados. Um ano com menos de 2 s lê-se mal e com mais de 5 s parece um elemento fixo do ecrã. Uma pausa com menos de 1 s quase não se nota e com mais de 4 s pode parecer que o jogo encravou. A subida nunca é 0, porque a conta dividiria por zero.
+Os 3 s do ano vêm do guia de arte. Os outros valores ainda não foram testados. Um ano com menos de 2 s lê-se mal e com mais de 5 s parece um elemento fixo do ecrã. Uma pausa com menos de 1 s quase não se nota e com mais de 4 s pode parecer que o jogo encravou. A subida nunca é 0, porque a conta dividiria por zero. Os máximos do pico, da subida e da descida são os valores de partida, para o flash nunca passar da opacidade de 0,3 e dos 0,4 s de `design/accessibility-requirements.md`.
 
 ## Casos limite
 
