@@ -4,9 +4,9 @@
 > **Status**: Ready\
 > **Layer**: Foundation\
 > **Estimate**: S\
-> **Manifest Version**: N/A\
+> **Manifest Version**: 2026-12-30\
 > **Criado**: 2026-12-28\
-> **Last Updated**: 2026-12-29\
+> **Last Updated**: 2026-12-30\
 > **Type**: Logic
 
 ## Context
