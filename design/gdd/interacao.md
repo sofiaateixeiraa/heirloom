@@ -2,7 +2,7 @@
 
 > **Estado**: Desenhado\
 > **Criado**: 2026-12-27\
-> **Atualizado**: 2026-12-28\
+> **Atualizado**: 2026-12-30\
 > **Pilares**: 2 (A casa conta a história)
 
 ## Resumo
@@ -143,9 +143,9 @@ Exemplo: "Tinha a certeza de que esta jarra estava partida." tem 49 caracteres, 
 
 ## Interface
 
-- Confirmação de uma mudança: a frase diz o que a Inês vai fazer ("Tiro a jarra da ponta da mesa?"), com "Sim" e "Cancelar".
+- Confirmação de uma mudança: a frase diz o que a Inês vai fazer ("Tiro a jarra da ponta da mesa?"), com "Cancelar", já selecionada, e "Sim".
 - Confirmação do regresso: "Voltar ao presente?", sem revelar o que há para mudar, com "Ficar aqui", já selecionada, e "Voltar", pela ordem do GDD da viagem.
-- Confirmação da saída, pedida pela pausa: "Sair do jogo? O que fizeste não fica guardado.", com "Sair" e "Ficar".
+- Confirmação da saída, pedida pela pausa: "Sair do jogo? O que fizeste não fica guardado.", com "Ficar", já selecionada, e "Sair".
 - A opção selecionada leva um marcador além da cor.
 - Não há HUD: fora disto, só o contorno, o cursor e a etiqueta.
 
@@ -194,6 +194,7 @@ Exemplo: "Tinha a certeza de que esta jarra estava partida." tem 49 caracteres, 
 
 | Questão | Onde se decide | Quando |
 | ---- | ---- | ---- |
+| Quanto tempo dura cada pulsação do contorno? | Este GDD | Antes de implementar |
 | O alcance de 48 px parece natural? | Teste com jogadores | No teste do MVP |
 | Percebe-se que é preciso examinar antes de mudar? | Teste com jogadores | No teste do MVP |
 | Um objeto apanhado no passado desaparece só dessa época ou de todas? | Decidido neste GDD: de todas | Decidido a 2026-12-27 |

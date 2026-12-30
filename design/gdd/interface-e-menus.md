@@ -2,7 +2,7 @@
 
 > **Estado**: Desenhado\
 > **Criado**: 2026-12-27\
-> **Atualizado**: 2026-12-28\
+> **Atualizado**: 2026-12-30\
 > **Pilares**: 4 (Pequeno e completo)
 
 ## Resumo
@@ -22,7 +22,7 @@ A interface e os menus são o sistema que dá a mesma cara a tudo o que abre por
 Estilo comum das folhas:
 
 1. Tudo o que abre por cima da casa é uma folha de papel com a paleta da interface, igual em todas as épocas, desenhada por cima do flash. Abre e fecha em 0,15 a 0,2 s, sem saltos. A duração vem do ficheiro de dados. Se estiver fora do intervalo, usa-se o limite mais próximo e fica um aviso registado. O estilo (paleta, letra, marcador e duração) fica num tema partilhado, um recurso de dados que a interface define e os outros sistemas leem. Ler o tema não cria uma dependência da interface.
-2. O texto usa uma só letra em pixel art, em dois tamanhos (título e texto), com pelo menos 8 px na resolução base.
+2. O texto usa uma só letra em pixel art, a Pixel Operator a 16 px, com os títulos a negrito. As maiúsculas têm 9 px de altura na resolução base.
 3. Numa folha com opções há sempre uma só seleção, com um marcador ao lado além da cor. As setas e o rato movem o mesmo marcador, e o Enter ou o clique confirmam. Ao abrir, fica selecionada a opção que não altera nada. Enquanto a folha abre, os cliques e o Enter nas opções são ignorados, e o segundo clique de um duplo clique nunca confirma uma opção.
 4. Enquanto uma folha está aberta, as teclas e os cliques que ela usa não chegam à casa.
 
@@ -105,7 +105,7 @@ Menu de pausa:
 
 - Pausa: o ano em cima, "Continuar" e "Sair" por baixo. Funciona com o rato, com as setas, o Enter e o Esc.
 - Não há HUD nem botão de pausa no ecrã.
-- O desenho faz-se no Figma.
+- O desenho está no Figma.
 
 ## Referências cruzadas
 
@@ -124,7 +124,7 @@ Menu de pausa:
 
 1. Dado o jogo em 1962 e no presente, quando se abre a pausa, então a folha usa a mesma paleta nas duas épocas. Se for aberta durante o flash, no presente, fica por cima dele. Teste: captura de ecrã em `production/qa/evidence/`.
 2. Dado a duração no ficheiro de dados, quando a folha abre e fecha, então dura o valor definido. Um valor de 0 ou 1 s passa a 0,15 ou 0,2 s e fica um aviso registado. Teste: automático.
-3. Dado a janela a 1280x720, quando a pausa abre, então o ano usa o tamanho de título, as opções o de texto, e o texto tem pelo menos 16 px de altura. Teste: captura de ecrã em `production/qa/evidence/`.
+3. Dado a janela a 1280x720, quando a pausa abre, então o ano aparece escrito à mão, as opções usam a letra do jogo e as maiúsculas têm 18 px de altura. Teste: captura de ecrã em `production/qa/evidence/`.
 4. Dado a pausa aberta, quando o rato passa em "Sair" e depois se carrega numa seta, então há sempre um só marcador e é o último movimento que decide onde está. Teste: integração, com captura de ecrã em `production/qa/evidence/`.
 5. Dado nenhuma folha aberta, quando se carrega em Esc, então a pausa abre com "Continuar" selecionado, mesmo com uma frase no ecrã. Teste: integração.
 6. Dado o inventário aberto, uma confirmação aberta, uma viagem a decorrer ou uma partida nova antes do aviso de reinício concluído, quando se carrega em Esc, então a pausa não abre, nem depois. Teste: integração.
@@ -145,6 +145,6 @@ Menu de pausa:
 | Questão | Onde se decide | Quando |
 | ---- | ---- | ---- |
 | Como é que o jogador fica a saber do Esc? | Decidido no GDD da introdução: na folha de andar, no início | Decidido a 2026-12-27 |
-| Como é o desenho da pausa e do estilo das folhas? | Figma | Antes de implementar |
+| Como é o desenho da pausa e do estilo das folhas? | Decidido no Figma, com as regras no guia de arte, secção 7 | Decidido a 2026-12-29 |
 | Que opções tem o menu principal? | Este GDD | No vertical slice |
 | A pausa precisa de "Recomeçar" para os testes? | Teste com jogadores | No teste do MVP |

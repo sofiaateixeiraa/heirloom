@@ -2,7 +2,7 @@
 
 > **Estado**: Desenhado\
 > **Criado**: 2026-12-27\
-> **Atualizado**: 2026-12-29\
+> **Atualizado**: 2026-12-30\
 > **Pilares**: 1 (Cada mudança deixa marca) e 2 (A casa conta a história)
 
 ## Resumo
@@ -139,7 +139,7 @@ Nenhum sistema depende da introdução.
 
 - Uma folha de cada vez, sem botões e sem seleção.
 - Os cliques atravessam-na.
-- O texto tem pelo menos 8 px na resolução base.
+- O texto usa a letra do jogo a 16 px na resolução base.
 
 ## Referências cruzadas
 
@@ -169,7 +169,7 @@ Os critérios usam os tempos de partida.
 12. Dado o ficheiro de dados, quando se leem os textos, então nenhum fala da jarra, do que mudou ou da causa. Teste: revisão dos textos.
 13. Dado um texto em falta, então essa folha conta como feita, as seguintes aparecem e fica um erro registado. Dado um tempo de 0 ou de 999 s na folha do rato, então usa 3 ou 15 s e fica um aviso registado. Dado a mudança não ativa, então a folha de mudar não aparece. Teste: automático.
 14. Dado o teste do MVP descrito no critério 18 do feedback de consequências, então anota-se para cada pessoa que folhas viu e se fez sem dica cada uma das cinco ações: andar, examinar, apanhar a fotografia, viajar e voltar. Passa se pelo menos 80% das pessoas, arredondado para cima, fazem as cinco. Mudar a jarra é uma escolha e não conta. A ligação da mudança ao que a pessoa fez mede-se no critério 18 do feedback. Teste: com jogadores.
-15. Dado uma folha visível no presente e em 1962, então está em baixo ao centro, igual nas duas épocas, com texto de pelo menos 8 px. Abre e fecha na duração das folhas da interface. Fica por baixo da pausa e da confirmação, à vista com o inventário aberto, e por baixo da etiqueta da Inês. Teste: captura de ecrã em `production/qa/evidence/` e automático para a duração.
+15. Dado uma folha visível no presente e em 1962, então está em baixo ao centro, igual nas duas épocas, com o texto na letra do jogo a 16 px. Abre e fecha na duração das folhas da interface. Fica por baixo da pausa e da confirmação, à vista com o inventário aberto, e por baixo da etiqueta da Inês. Teste: captura de ecrã em `production/qa/evidence/` e automático para a duração.
 16. Dado um regresso com a mudança por decidir, quando passam 5 s no presente sem a fotografia ser usada, então aparece a folha da fotografia, que sai no aviso de partida. Teste: integração.
 
 ## Questões em aberto
