@@ -15,3 +15,9 @@ versões editadas para o jogo, uma para cada época.
 
 Os dois packs originais da CraftPix também não estão no repositório. Estão
 incluídos só os ícones escolhidos para o jogo, com as cores da interface.
+
+## Letra
+
+| Letra | Autor | Licença | Para que serve |
+| ---- | ---- | ---- | ---- |
+| [Pixel Operator](https://www.dafont.com/pixel-operator.font) | Jayvee Enaguas | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Todos os textos do jogo, normal e negrito |
