@@ -6,7 +6,7 @@
 > **Estimate**: M\
 > **Manifest Version**: 2026-12-30\
 > **Criado**: 2026-12-28\
-> **Last Updated**: 2026-12-30\
+> **Last Updated**: 2026-12-31\
 > **Type**: Logic
 
 ## Context
@@ -69,8 +69,14 @@ Lista prevista, a corrigir no fim com os ficheiros alterados:
 
 ## QA Test Cases
 
-N/A. Não há casos de teste escritos à parte. A história testa-se pelos critérios
-de aceitação acima.
+Cerca de 6 testes.
+
+- Numa partida nova a época é presente, as quatro mudanças estão por decidir, não há visitas nem exames e os dois marcos estão por atingir
+- Pedir 1962 guarda 1962 e emite um `EpocaMudou`
+- Pedir 1994 e voltar ao presente também é aceite
+- Um valor que não existe devolve `false`, não muda a época e não emite sinal
+- Partida nova com a época em 1962 volta ao presente e emite um só `PartidaNova`
+- A partida nova não emite `EpocaMudou`
 
 ## Test Evidence
 
