@@ -7,13 +7,13 @@
 
 ## Resumo
 
-A interface define o estilo comum das folhas de papel e o menu de pausa. No MVP, a pausa mostra o ano e deixa continuar ou sair. Sem este sistema, cada ecrã teria o seu aspeto e a sua forma de escolher, e não haveria maneira de parar o jogo.
+A interface define o estilo comum das folhas de papel e o menu de pausa. A pausa mostra o ano, deixa continuar ou sair e é feita depois do teste do MVP. Sem este sistema, cada ecrã teria o seu aspeto e a sua forma de escolher, e não haveria maneira de parar o jogo.
 
 Camada: Presentation. Prioridade: MVP. Depende de: interação, inventário, movimento, viagem no tempo, estado do mundo, feedback de consequências.
 
 ## Visão geral
 
-A interface e os menus são o sistema que dá a mesma cara a tudo o que abre por cima da casa: folhas de papel, a mesma letra, a mesma forma de mostrar o que está selecionado, com o rato ou com o teclado. O jogador quase não vê a interface enquanto anda, porque não há nada fixo no ecrã. Quando precisa de parar, carrega em Esc e abre a pausa, que mostra o ano em que a Inês está e deixa continuar ou sair do jogo. A sensação que se procura é a de pousar um papel sobre a mesa: a casa continua lá por baixo e volta-se a ela sem esforço. Por dentro, o sistema define o estilo comum que os outros ecrãs usam e, enquanto a pausa está aberta, bloqueia o andar, a interação e o inventário. No MVP há só esse estilo e a pausa. O menu principal, a caixa de diálogo e o ecrã das percentagens chegam depois, e cada ecrã que tem um sistema próprio, como o inventário ou o caderno, continua a ser desse sistema.
+A interface e os menus são o sistema que dá a mesma cara a tudo o que abre por cima da casa: folhas de papel, a mesma letra, a mesma forma de mostrar o que está selecionado, com o rato ou com o teclado. O jogador quase não vê a interface enquanto anda, porque não há nada fixo no ecrã. Quando precisa de parar, carrega em Esc e abre a pausa, que mostra o ano em que a Inês está e deixa continuar ou sair do jogo. A sensação que se procura é a de pousar um papel sobre a mesa: a casa continua lá por baixo e volta-se a ela sem esforço. Por dentro, o sistema define o estilo comum que os outros ecrãs usam e, enquanto a pausa está aberta, bloqueia o andar, a interação e o inventário. No MVP há só esse estilo. A pausa é feita logo a seguir ao teste com jogadores e, até lá, o jogo fecha-se pela janela. O menu principal, a caixa de diálogo e o ecrã das percentagens chegam depois, e cada ecrã que tem um sistema próprio, como o inventário ou o caderno, continua a ser desse sistema.
 
 ## Desenho detalhado
 
@@ -26,7 +26,7 @@ Estilo comum das folhas:
 3. Numa folha com opções há sempre uma só seleção, com um marcador ao lado além da cor. As setas e o rato movem o mesmo marcador, e o Enter ou o clique confirmam. Ao abrir, fica selecionada a opção que não altera nada. Enquanto a folha abre, os cliques e o Enter nas opções são ignorados, e o segundo clique de um duplo clique nunca confirma uma opção.
 4. Enquanto uma folha está aberta, as teclas e os cliques que ela usa não chegam à casa.
 
-Menu de pausa:
+Menu de pausa, feito depois do teste do MVP:
 
 5. O Esc abre a pausa quando nenhum outro sistema o usa. Com o inventário ou uma confirmação abertos, fecha só essa folha, e durante uma viagem ou um reinício não faz nada. A pausa pode abrir com uma frase no ecrã e durante a cena parada, o flash ou o ano.
 6. Com a pausa aberta, o tempo do jogo para, incluindo o das frases e o do feedback. Deixa de correr quando a folha começa a abrir e só volta a correr quando ela acaba de fechar.
@@ -122,6 +122,8 @@ Menu de pausa:
 
 ## Critérios de aceitação
 
+No teste do MVP só se confirmam o critério 2 e, no 17, o fecho da janela sem a pausa. A paleta e a letra dos critérios 1 e 3 veem-se no inventário e na janela de confirmação. Os restantes, e as partes dos critérios dos outros GDD que falam da pausa, confirmam-se quando ela for feita.
+
 1. Dado o jogo em 1962 e no presente, quando se abre a pausa, então a folha usa a mesma paleta nas duas épocas. Se for aberta durante o flash, no presente, fica por cima dele. Teste: captura de ecrã em `production/qa/evidence/`.
 2. Dado a duração no ficheiro de dados, quando a folha abre e fecha, então dura o valor definido. Um valor de 0 ou 1 s passa a 0,15 ou 0,2 s e fica um aviso registado. Teste: automático.
 3. Dado a janela a 1280x720, quando a pausa abre, então o ano aparece escrito à mão, as opções usam a letra do jogo e as maiúsculas têm 18 px de altura. Teste: captura de ecrã em `production/qa/evidence/`.
@@ -147,4 +149,4 @@ Menu de pausa:
 | Como é que o jogador fica a saber do Esc? | Decidido no GDD da introdução: na folha de andar, no início | Decidido a 2026-12-27 |
 | Como é o desenho da pausa e do estilo das folhas? | Decidido no Figma, com as regras no guia de arte, secção 7 | Decidido a 2026-12-29 |
 | Que opções tem o menu principal? | Este GDD | No vertical slice |
-| A pausa precisa de "Recomeçar" para os testes? | Teste com jogadores | No teste do MVP |
+| A pausa precisa de "Recomeçar" para os testes? No teste do MVP recomeça-se fechando e abrindo o jogo | Este GDD | Quando a pausa for feita |

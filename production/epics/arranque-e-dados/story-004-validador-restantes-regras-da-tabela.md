@@ -6,7 +6,7 @@
 > **Estimate**: M\
 > **Manifest Version**: 2026-12-30\
 > **Criado**: 2026-12-28\
-> **Last Updated**: 2026-12-30\
+> **Last Updated**: 2026-12-31\
 > **Type**: Logic
 
 ## Context
@@ -63,8 +63,16 @@ Lista prevista, a corrigir no fim com os ficheiros alterados:
 
 ## QA Test Cases
 
-N/A. Não há casos de teste escritos à parte. A história testa-se pelos critérios
-de aceitação acima.
+Cerca de 14 testes. Cada caso inválido dá um erro.
+
+- Mudança 0 e 5 recusadas, 1 e 4 aceites
+- Época -1 e 3 recusadas
+- Nome vazio e nome `null`
+- Duas linhas iguais para o mesmo objeto e época
+- Linha `null`, lista de linhas vazia e lista de mudanças ativas vazia, sem exceção
+- Mudança ativa sem linha no passado
+- Mudança ativa com duas linhas no passado, incluindo uma em 1994 e outra em 1962
+- Mudança ativa sem linhas no presente, em que fica um erro registado e a tabela é aceite
 
 ## Test Evidence
 

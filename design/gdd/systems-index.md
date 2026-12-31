@@ -65,14 +65,15 @@ ensina os comandos e a viagem no tempo nos primeiros minutos.
 A interface e os menus incluem o menu principal, a pausa com o ano da época, a
 caixa de texto e o ecrã das percentagens, e todos funcionam com o rato e com o
 teclado. Os ecrãs do inventário e do caderno são dos próprios sistemas, e a
-interface só define o estilo comum das folhas. No MVP ficam só esse estilo e a
-pausa. O desenho do ecrã do inventário está no Figma. O diálogo trata das
-conversas com escolhas que dependem das flags. O caderno de pistas regista as
-pistas, mostra as ligações entre épocas e avisa num canto quando uma pista nova
-fica guardada. As definições e a acessibilidade juntam o volume, a escala da
-janela, o texto maior e a opção para desligar o flash. Os reforços sem cor, como
-ícones, marcadores e contornos, não são uma definição e estão sempre ativos. Os
-finais tratam da última escolha e dos 2 ou 3 finais.
+interface só define o estilo comum das folhas. No MVP fica só esse estilo, e a
+pausa é feita logo a seguir ao teste com jogadores. O desenho do ecrã do
+inventário está no Figma. O diálogo trata das conversas com escolhas que
+dependem das flags. O caderno de pistas regista as pistas, mostra as ligações
+entre épocas e avisa num canto quando uma pista nova fica guardada. As
+definições e a acessibilidade juntam o volume, a escala da janela, o texto maior
+e a opção para desligar o flash. Os reforços sem cor, como ícones, marcadores e
+contornos, não são uma definição e estão sempre ativos. Os finais tratam da
+última escolha e dos 2 ou 3 finais.
 
 A gravação guarda e carrega a partida. O ID anónimo do jogador fica num ficheiro
 à parte, a cargo do cliente da API. A base de dados é em SQL Server e guarda a
@@ -92,7 +93,7 @@ capítulos e um final, descritos em `design/narrative/historia.md`.
 | Nível | O que inclui | Prazo |
 | ---- | ---- | ---- |
 | MVP | 1 divisão em 2 épocas, 1 mudança e a introdução aos comandos | 4 de fevereiro |
-| Vertical Slice | 2 divisões em 3 épocas, 2 mudanças, o caderno e os primeiros diálogos | 11 de fevereiro |
+| Vertical Slice | 2 divisões em 3 épocas, 2 mudanças, o menu de pausa, o caderno e os primeiros diálogos | 11 de fevereiro |
 | Alpha | 3 divisões em 3 épocas, 3 mudanças, 2 finais e o ecrã das percentagens, com arte provisória | 18 de fevereiro |
 | Full Vision | Arte final, som e polimento, com a 4.ª divisão e a 4.ª mudança se sobrar tempo | Fim de fevereiro |
 
@@ -159,9 +160,9 @@ fotografia.
 O esforço é só para escrever o GDD: S é uma sessão de trabalho, M são 2 ou 3 e L
 são 4 ou mais.
 
-Somados, os 9 GDD do MVP dão 17 a 22 sessões, e o MVP está marcado para o fim de
-dezembro. Por isso estes GDD ficam curtos, só com as 5 secções obrigatórias e só
-com o que o MVP usa, e cada um é completado quando o sistema for implementado.
+Somados, os 9 GDD do MVP davam 17 a 22 sessões, e o MVP estava marcado para o
+fim de dezembro. Por isso estes GDD ficaram curtos, e cada um é completado
+quando o sistema for implementado.
 
 ## Sistemas com mais risco
 
@@ -189,5 +190,5 @@ com o que o MVP usa, e cada um é completado quando o sistema for implementado.
 
 - [x] Escrever o GDD do estado do mundo
 - [x] Escrever o GDD da viagem no tempo
-- [ ] Escrever e rever os restantes GDD do MVP
+- [x] Escrever e rever os restantes GDD do MVP
 - [x] Definir a arquitetura quando os GDD do MVP estiverem prontos

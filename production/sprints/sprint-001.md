@@ -2,7 +2,7 @@
 
 > **Estado**: Planeado\
 > **Criado**: 2026-12-29\
-> **Atualizado**: 2026-12-29\
+> **Atualizado**: 2026-12-31\
 > **Motor**: Godot 4.7.2
 
 ## Objetivo
@@ -15,7 +15,7 @@ request.
 
 | Necessário para mostrar o objetivo | Situação |
 | ---- | ---- |
-| Projeto C#, gdUnit4, pasta `tests/` e CI | Faz-se na issue #18, antes do sprint |
+| Projeto C#, gdUnit4, pasta `tests/` e CI | Feito na issue #18 |
 | `Jogo.tscn` como cena principal | Faz-se na história 1-1 |
 | `assets/data/tabela_de_consequencias.tres` | Faz-se na história 1-5 |
 | `EstadoDoMundo` com partida nova | Faz-se na história 2-1 |
@@ -39,7 +39,7 @@ Os números 1-x são do épico `arranque-e-dados` e os 2-x são do épico
 
 Fazem-se por esta ordem e somam 6 dias. A
 [issue #18](https://github.com/sofiaateixeiraa/heirloom/issues/18), dos testes e
-do CI, é da pré-produção e tem de estar feita antes do sprint.
+do CI, é da pré-produção e já está feita.
 
 | ID | Tarefa | Responsável | Dias | Depende de | Critérios de aceitação |
 | ---- | ---- | ---- | ---- | ---- | ---- |
@@ -52,11 +52,11 @@ do CI, é da pré-produção e tem de estar feita antes do sprint.
 
 ### Desejáveis
 
-Fazem-se por esta ordem, somam 2 dias e completam os 8 dias disponíveis.
+Fazem-se por esta ordem e somam 1,5 dias. Com as obrigatórias são 7,5 dos 8 dias
+disponíveis.
 
 | ID | Tarefa | Responsável | Dias | Depende de | Critérios de aceitação |
 | ---- | ---- | ---- | ---- | ---- | ---- |
-| 1-7 | [Mensagem de erro dos dados](../epics/arranque-e-dados/story-007-mensagem-de-erro-dos-dados.md) | Sofia | 0,5 | 1-6 | A mensagem aparece na camada 8 só quando os dados são recusados, com captura guardada |
 | 1-2 | [Mapa das teclas](../epics/arranque-e-dados/story-002-mapa-das-teclas.md) | Sofia | 0,5 | 1-1 | Teclas de andar pela posição física, as outras pela tecla, e nenhuma ação do jogo é uma `ui_*` |
 | 2-2 | [Mudanças ativas e fixar mudou](../epics/estado-do-mundo/story-002-mudancas-ativas-e-fixar-mudou.md) | Sofia | 0,5 | 2-1 | Os critérios da história têm testes a passar |
 | 2-4 | [Marcos de progresso](../epics/estado-do-mundo/story-004-marcos-de-progresso.md) | Sofia | 0,5 | 2-1 | Os critérios da história têm testes a passar |
@@ -67,6 +67,10 @@ Se sobrar margem, a história seguinte é a 2-3,
 [Visitas, exames e regresso ao presente](../epics/estado-do-mundo/story-003-visitas-exames-e-regresso.md).
 Vale 1 dia e depende da 2-2.
 
+A 1-7, da [mensagem de erro dos
+dados](../epics/arranque-e-dados/story-007-mensagem-de-erro-dos-dados.md), saiu
+deste sprint a 30 de dezembro e fica para depois do teste do MVP.
+
 ## Transitado do sprint anterior
 
 Nada. Este é o primeiro sprint.
@@ -75,9 +79,9 @@ Nada. Este é o primeiro sprint.
 
 | Risco | Probabilidade | Impacto | Mitigação |
 | ---- | ---- | ---- | ---- |
-| O calendário é apertado. Os prazos foram revistos a 29 de dezembro, com o MVP a 4 de fevereiro, e entre o MVP e o Alpha há só duas semanas | Alta | Alto, porque a entrega é no fim de fevereiro | Começar as histórias antes de dia 8, se a pré-produção acabar mais cedo. No fim do sprint, confirmar os prazos e o âmbito. O Alpha já foi reduzido a 3 divisões, 3 mudanças e 2 finais |
-| O gdUnit4 ou o CI com o Godot .NET não funcionarem à primeira | Média | Alto, porque bloqueia a 1-3 e as seguintes | Fazer a #18 antes do sprint e usar a margem, se for preciso |
-| O comando previsto para correr os testes não servir para C# | Média | Médio | Confirmar na #18 e corrigir o comando |
+| O calendário é apertado. Os prazos foram revistos a 29 de dezembro, com o MVP a 4 de fevereiro, e entre o MVP e o Alpha há só duas semanas | Alta | Alto, porque a entrega é no fim de fevereiro | Começar as histórias antes de dia 8, se a pré-produção acabar mais cedo. No fim do sprint, confirmar os prazos e o âmbito. O menu de pausa e a mensagem de erro dos dados passaram para depois do teste do MVP. O Alpha já foi reduzido a 3 divisões, 3 mudanças e 2 finais |
+| O gdUnit4 ou o CI com o Godot .NET não funcionarem à primeira | Resolvido | Alto, porque bloqueava a 1-3 e as seguintes | Feito na #18. O teste de exemplo passa no computador local e no CI |
+| O comando previsto para correr os testes não servir para C# | Resolvido | Médio | Feito na #18. Os testes correm com `dotnet test` |
 | As obrigatórias dependem quase todas umas das outras, e um atraso empurra o resto | Média | Alto | Cumprir a ordem da tabela e adiar primeiro as desejáveis |
 
 ## Dependências externas
@@ -87,14 +91,16 @@ Nada. Este é o primeiro sprint.
 
 ## Plano de testes
 
-Ainda não existe. Faz-se antes de começar a implementação e fica em
-`production/qa/`.
+Está em
+[qa-plan-sprint-001-2026-12-31.md](../qa/qa-plan-sprint-001-2026-12-31.md).
+Diz de que testes automáticos e de que verificações manuais precisa cada
+história.
 
 ## Critérios de fecho
 
 - [ ] Todas as tarefas obrigatórias estão feitas
 - [ ] Todas as tarefas feitas cumprem os critérios de aceitação
-- [ ] O plano de testes existe em `production/qa/`
+- [x] O plano de testes existe em `production/qa/`
 - [ ] As histórias de lógica e de integração têm testes a passar
 - [ ] As histórias visuais e de interface têm capturas em `production/qa/evidence/`
 - [ ] A verificação rápida do jogo passou

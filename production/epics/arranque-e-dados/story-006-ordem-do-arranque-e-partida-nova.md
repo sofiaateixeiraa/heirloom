@@ -6,7 +6,7 @@
 > **Estimate**: M\
 > **Manifest Version**: 2026-12-30\
 > **Criado**: 2026-12-28\
-> **Last Updated**: 2026-12-30\
+> **Last Updated**: 2026-12-31\
 > **Type**: Integration
 
 ## Context
@@ -67,8 +67,17 @@ Lista prevista, a corrigir no fim com os ficheiros alterados:
 
 ## QA Test Cases
 
-N/A. Não há casos de teste escritos à parte. A história testa-se pelos critérios
-de aceitação acima.
+Cerca de 4 testes.
+
+- Os dados carregam primeiro, cada sistema recebe um só `Iniciar` e a `NovaPartida` é a última chamada
+- Quem está à escuta antes de a cena entrar na árvore recebe um só `PartidaNova`
+- Com o `Carregar` a devolver `false`, nenhum `Iniciar` é chamado
+- Com o `Carregar` a devolver `false`, o `PartidaNova` não sai
+
+Verificação manual:
+
+- [ ] Não há autoloads, `Instance` estática nem chamadas para mudar de cena
+- [ ] O jogo abre `Jogo.tscn` sem erros nem avisos na consola
 
 ## Test Evidence
 

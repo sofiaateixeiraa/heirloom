@@ -6,7 +6,7 @@
 > **Estimate**: M\
 > **Manifest Version**: 2026-12-30\
 > **Criado**: 2026-12-28\
-> **Last Updated**: 2026-12-30\
+> **Last Updated**: 2026-12-31\
 > **Type**: Visual/Feel
 
 ## Context
@@ -81,8 +81,14 @@ Lista prevista, a corrigir no fim com os ficheiros alterados:
 
 ## QA Test Cases
 
-N/A. Não há casos de teste escritos à parte. A história testa-se pelos critérios
-de aceitação acima.
+Verificação manual.
+
+- [ ] Captura a 1280x720 em que cada pixel da imagem de teste ocupa 2x2
+- [ ] Captura a 1920x1080 em que cada pixel ocupa 3x3
+- [ ] Por baixo da divisão de teste de 352 px há uma faixa de 8 px em `#3a2c35`, que são 16 px na captura 2x e 24 px na 3x
+- [ ] Um nó mais acima fica atrás de um nó mais abaixo, com um dentro da divisão aberta e o outro fora
+- [ ] `CamadasDeDesenho` tem as constantes de 0 a 8 iguais à tabela do ADR-0004
+- [ ] A imagem e os nós de teste não estão em `Jogo.tscn`
 
 ## Test Evidence
 

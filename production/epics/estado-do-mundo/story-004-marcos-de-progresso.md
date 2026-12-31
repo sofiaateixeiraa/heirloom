@@ -6,7 +6,7 @@
 > **Estimate**: S\
 > **Manifest Version**: 2026-12-30\
 > **Criado**: 2026-12-28\
-> **Last Updated**: 2026-12-30\
+> **Last Updated**: 2026-12-31\
 > **Type**: Integration
 
 ## Context
@@ -59,8 +59,13 @@ Lista prevista, a corrigir no fim com os ficheiros alterados:
 
 ## QA Test Cases
 
-N/A. Não há casos de teste escritos à parte. A história testa-se pelos critérios
-de aceitação acima.
+Cerca de 5 testes, com um sistema simples no lugar da viagem.
+
+- Cada marco passa a atingido uma só vez e emite um `MarcoAtingido`
+- Atingir outra vez é recusado, sem sinal
+- `TemMarco` do primeiro regresso é falso antes e verdadeiro depois
+- Um marco que não existe é recusado
+- Uma partida nova repõe os dois marcos
 
 ## Test Evidence
 

@@ -24,14 +24,14 @@ A introdução é o sistema que acompanha os primeiros minutos da partida e ensi
 
 | # | Folha | Texto | Pode aparecer quando | Fica feita quando |
 | ---- | ---- | ---- | ---- | ---- |
-| 1 | Andar | "WASD ou setas para andar. Esc para a pausa." | Começa a partida | A folha sai, depois de a Inês começar a andar |
+| 1 | Andar | "WASD ou setas para andar." Com a pausa feita, junta-se "Esc para a pausa." | Começa a partida | A folha sai, depois de a Inês começar a andar |
 | 2 | Rato | "Aproxima-te e clica. A lupa examina, a mão apanha." | A folha 1 está feita | Primeiro aviso de examinado ou apanhado |
 | 3 | Fotografia | "I abre o inventário. Clica na fotografia para a usar." | Aviso de apanhado da fotografia da sala | Aviso de partida |
 | 4 | Mudar | "Há coisas que podes mudar. Examina e clica outra vez." | A Inês está em 1962 e a mudança está por decidir | Aviso de mudado |
 | 5 | Voltar | "A mesma fotografia leva-te de volta." | A Inês está em 1962 | Regresso com a mudança fixa |
 
 3. Cada folha só aparece se, passado o seu tempo de espera, o jogador ainda não tiver feito a ação. Se a fizer antes, a folha fica feita e nunca se vê.
-4. A folha 1 é a exceção: aparece logo no início e fica um tempo mínimo, mesmo que a Inês já esteja a andar, para o Esc ser visto. Só fica feita quando sai, no instante `fim_andar`.
+4. A folha 1 é a exceção: aparece logo no início e fica um tempo mínimo, mesmo que a Inês já esteja a andar, para haver tempo de a ler e de ver o Esc quando ele lá estiver. Só fica feita quando sai, no instante `fim_andar`.
 5. A folha 5 tem dois tempos: um curto depois da mudança e um longo se o jogador ainda não mudou nada. O tempo longo só conta enquanto não houver mudança. Quando o jogador faz a mudança, a folha 5, se estiver visível, sai e volta depois do tempo curto.
 6. A folha não bloqueia nada e não se clica. Os cliques passam para a casa.
 7. Se há mais do que uma folha pronta, aparece a primeira da tabela. A folha visível sai quando fica feita ou quando deixa de fazer sentido (por exemplo a 4 depois do regresso). A exceção é o tempo longo da folha 5: a 5 substitui a 4, que volta ao estado "Por mostrar" e não aparece mais nessa visita. Depois de um regresso com a mudança por decidir, a folha 3 volta a "À espera" na chegada ao presente e aparece se, passado o seu tempo de espera, a fotografia ainda não tiver sido usada.
@@ -155,7 +155,7 @@ Nenhum sistema depende da introdução.
 
 Os critérios usam os tempos de partida.
 
-1. Dado uma partida nova, quando passa 1 s depois do aviso de reinício concluído, então aparece a folha de andar, com o texto das teclas e do Esc. Teste: automático e captura de ecrã em `production/qa/evidence/`.
+1. Dado uma partida nova, quando passa 1 s depois do aviso de reinício concluído, então aparece a folha de andar, com o texto das teclas e, com a pausa feita, do Esc. Teste: automático e captura de ecrã em `production/qa/evidence/`.
 2. Dado uma partida nova, quando a Inês começa a andar aos 0,5 s, então a folha aparece a 1 s e sai aos 6 s. Quando só começa a andar aos 9 s, a folha sai aos 9 s. Teste: automático.
 3. Dado a folha de andar feita, quando passam 5 s sem o jogador examinar nem apanhar nada, então aparece a folha do rato. Quando o jogador examina um objeto aos 4 s, a folha nunca aparece. Teste: automático e captura de ecrã.
 4. Dado a fotografia apanhada, quando passam 5 s sem o jogador a usar, então aparece a folha da fotografia, que continua se ele abrir e fechar o inventário sem a usar. Sai no aviso de partida. Teste: integração e captura de ecrã.

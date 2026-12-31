@@ -6,7 +6,7 @@
 > **Estimate**: M\
 > **Manifest Version**: 2026-12-30\
 > **Criado**: 2026-12-28\
-> **Last Updated**: 2026-12-30\
+> **Last Updated**: 2026-12-31\
 > **Type**: Logic
 
 ## Context
@@ -69,8 +69,13 @@ Lista prevista, a corrigir no fim com os ficheiros alterados:
 
 ## QA Test Cases
 
-N/A. Não há casos de teste escritos à parte. A história testa-se pelos critérios
-de aceitação acima.
+Cerca de 5 testes.
+
+- Um objeto com linhas de duas mudanças é recusado e o erro tem o nome do objeto
+- Um objeto com várias linhas da mesma mudança é aceite
+- Uma tabela e uma linha sem valores são assinaladas
+- Dois problemas diferentes dão dois erros, cada um com ficheiro, elemento, campo e valor
+- Os recursos recebidos ficam iguais depois de validar
 
 ## Test Evidence
 
