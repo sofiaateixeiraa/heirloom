@@ -15,6 +15,9 @@ Quando um ficheiro essencial é recusado, a partida não começa. O jogador prec
 de saber porquê em vez de ver uma janela vazia, e os detalhes ficam na consola
 para quem está a desenvolver.
 
+Esta história faz-se depois do teste do MVP, para o jogo chegar mais cedo aos
+jogadores. Até lá, os erros veem-se só na consola.
+
 - GDD: `design/gdd/divisoes-e-variantes-por-epoca.md` (caso limite: se os dados apontam para um ficheiro de desenho que já não existe, os dados são recusados e a partida não começa). O texto da mensagem vem do ADR-0003 e do épico
 - Requirement: não há um requisito próprio no `architecture.md`. O épico pede a mensagem a partir do ADR-0003
 - ADR Governing Implementation: ADR-0003: Formato dos ficheiros de dados e validação ao carregar

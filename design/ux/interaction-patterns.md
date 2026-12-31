@@ -168,7 +168,7 @@ Uma folha com os objetos que a Inês apanhou.
 | Acessibilidade | Para todos os tempos e mostra o ano em número |
 | Implementação | Camada 5, com o modo `Always`. Só a interface escreve em `SceneTree.Paused` |
 
-Parar o jogo para ver o ano, continuar ou sair.
+Parar o jogo para ver o ano, continuar ou sair. É feita depois do teste do MVP.
 
 - O Esc abre a pausa quando nenhum outro ecrã o usa. Com o inventário ou uma confirmação abertos, fecha só essa folha, e durante uma viagem ou um reinício não faz nada.
 - O tempo do jogo para, incluindo o das frases e o do feedback.

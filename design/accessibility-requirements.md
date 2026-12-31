@@ -65,11 +65,11 @@ Para andar é preciso manter a tecla carregada e para mexer nas coisas da casa �
 
 | Requisito | Regra | Quando | Estado |
 | ---- | ---- | ---- | ---- |
-| Pausa | O Esc para o jogo e os tempos, exceto durante uma viagem ou um reinício, que duram pouco | MVP | Previsto |
+| Pausa | O Esc para o jogo e os tempos, exceto durante uma viagem ou um reinício, que duram pouco | Depois do teste do MVP | Previsto |
 | Texto ao ritmo do jogador | As frases ficam até o jogador se afastar ou clicar, e os diálogos esperam por ele | MVP e vertical slice | Previsto |
 | Escolhas sem tempo | Nenhuma escolha tem contagem, e as confirmações abrem na opção que não altera nada | MVP | Previsto |
 | Ajudas | Cada folha de ajuda aparece quando é precisa e não bloqueia o jogo | MVP | Previsto |
-| Onde estou | O ano aparece à chegada e no menu de pausa | MVP | Previsto |
+| Onde estou | O ano aparece à chegada e, depois do teste do MVP, também no menu de pausa | MVP | Previsto |
 
 ## Auditiva
 

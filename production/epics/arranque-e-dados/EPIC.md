@@ -5,7 +5,7 @@
 > **Architecture Module**: Jogo e Dados de jogo\
 > **Status**: Ready\
 > **Criado**: 2026-12-28\
-> **Atualizado**: 2026-12-29\
+> **Atualizado**: 2026-12-30\
 > **Stories**: 7 stories
 
 ## Visão geral
@@ -19,6 +19,10 @@ deixa começar.
 Com a cena fazem-se também as constantes das camadas de desenho, a `Casa`, o
 mapa das teclas e as definições da janela, como pede o ADR-0004. Quem trata cada
 tecla e a pausa ficam para os épicos dos sistemas que as usam.
+
+A mensagem de erro é a exceção à ordem de construção do ADR-0003 e só se faz
+depois do teste do MVP. Até lá, com dados recusados o jogo não começa e os erros
+aparecem na consola.
 
 Não tem GDD porque não é uma mecânica. Faz-se em conjunto com o épico do estado
 do mundo, como pede a ordem de construção do ADR-0002 e do ADR-0003.

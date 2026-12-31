@@ -2,7 +2,7 @@
 
 > **Estado**: Desenhado\
 > **Criado**: 2026-12-21\
-> **Atualizado**: 2026-12-28\
+> **Atualizado**: 2026-12-30\
 > **Pilares**: 1 (Cada mudança deixa marca) e 3 (Curiosidade que vira culpa)
 
 ## Resumo
@@ -120,7 +120,7 @@ Dependem dele, os 14 sistemas do índice:
 | Interação | MVP | Dura | Escreve o mudou e o exame. Lê se um objeto está alterado, de que mudança depende, o valor dela, se está ativa e o aviso de partida nova |
 | Feedback de consequências | MVP | Dura | Lê o valor de cada mudança, os avisos, a tabela de consequências e a época de cada mudança |
 | Inventário | MVP | Dura | O aviso de partida nova, para ficar vazio |
-| Interface e menus | MVP | Dura | Lê a época, para mostrar o ano na pausa, e o aviso de partida nova, para a fechar. A partir do vertical slice, pede a partida nova no menu principal |
+| Interface e menus | MVP | Dura | Depois do teste do MVP, lê a época, para mostrar o ano na pausa, e o aviso de partida nova, para a fechar. A partir do vertical slice, pede a partida nova no menu principal |
 | Introdução | MVP | Dura | Lê a época, o valor da mudança, se está ativa e o aviso de partida nova |
 | Diálogo | Vertical Slice | Dura | Lê o valor de cada mudança para escolher as falas |
 | Caderno de pistas | Vertical Slice | Suave | Lê as mudanças para ligar as pistas. Funciona sem elas, com menos ligações |

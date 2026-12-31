@@ -2,7 +2,7 @@
 
 > **Estado**: Rascunho\
 > **Criado**: 2026-12-08\
-> **Atualizado**: 2026-12-29
+> **Atualizado**: 2026-12-30
 
 Sobre o título: um *heirloom* é um objeto de família que passa de geração em
 geração. Aqui são as fotografias da avó, e com elas passa também a culpa.
@@ -304,13 +304,15 @@ O que fica para depois do MVP:
 - Caderno de pistas, diálogos com escolhas e finais.
 - API e estatísticas de escolhas.
 - Arte final e som.
+- Menu de pausa e mensagem de erro dos dados, logo a seguir ao teste com
+  jogadores. Até lá, o jogo fecha-se pela janela.
 
 ### Níveis de âmbito (se faltar tempo)
 
 | Nível | Conteúdo | Funcionalidades | Prazo |
 | ---- | ---- | ---- | ---- |
 | MVP | 1 divisão em 2 épocas | Viagem e 1 mudança | 4 de fevereiro |
-| Vertical Slice | 2 divisões em 3 épocas | 2 mudanças, o caderno de pistas e os primeiros diálogos | 11 de fevereiro |
+| Vertical Slice | 2 divisões em 3 épocas | 2 mudanças, o menu de pausa, o caderno de pistas e os primeiros diálogos | 11 de fevereiro |
 | Alpha | 3 divisões em 3 épocas, arte provisória | 3 mudanças, 2 finais, ecrã de percentagens (a API é feita em paralelo, até ao Alpha) | 18 de fevereiro |
 | Full Vision | Arte final, som e polimento | Tudo acabado e polido, com a 4.ª divisão e a 4.ª mudança se sobrar tempo | Fim de fevereiro |
 
