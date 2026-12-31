@@ -10,7 +10,7 @@ Projeto final de curso, desenvolvido individualmente.
 
 ## Estado
 
-Em desenvolvimento, na fase de pré-produção.
+Em desenvolvimento, na fase de produção.
 
 ## Tecnologia
 
