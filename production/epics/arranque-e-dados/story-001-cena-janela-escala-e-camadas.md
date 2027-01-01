@@ -1,7 +1,7 @@
 # Story 001: Cena Jogo.tscn, janela, escala e camadas
 
 > **Epic**: Arranque do jogo e dados de jogo\
-> **Status**: Ready\
+> **Status**: Complete\
 > **Layer**: Foundation\
 > **Estimate**: M\
 > **Manifest Version**: 2027-01-01\
@@ -33,10 +33,10 @@ Valem as regras de implementação do ADR-0002 e do ADR-0004.
 
 Vêm do ADR-0004, só com a parte desta história:
 
-- [ ] Com uma imagem de teste, uma captura a 1280x720 mostra cada pixel com 2x2, e a 1920x1080 com 3x3
-- [ ] Por baixo de uma divisão de teste com 352 px de altura, encostada ao topo, há uma faixa de 8 px em `#3a2c35`
-- [ ] Na `Casa`, um nó que está mais acima no ecrã fica atrás de outro que está mais abaixo, mesmo com um deles dentro do nó da divisão aberta e o outro fora
-- [ ] `CamadasDeDesenho` tem uma constante para cada camada de 0 a 8, com os números da tabela "Ordem de desenho" do ADR-0004
+- [x] Com uma imagem de teste, uma captura a 1280x720 mostra cada pixel com 2x2, e a 1920x1080 com 3x3
+- [x] Por baixo de uma divisão de teste com 352 px de altura, encostada ao topo, há uma faixa de 8 px em `#3a2c35`
+- [x] Na `Casa`, um nó que está mais acima no ecrã fica atrás de outro que está mais abaixo, mesmo com um deles dentro do nó da divisão aberta e o outro fora
+- [x] `CamadasDeDesenho` tem uma constante para cada camada de 0 a 8, com os números da tabela "Ordem de desenho" do ADR-0004
 
 ## Implementation Notes
 
@@ -71,32 +71,46 @@ Do ADR-0004 e do ADR-0002:
 
 ## Files
 
-Lista prevista, a corrigir no fim com os ficheiros alterados:
-
 - `project.godot`
 - `src/Jogo/Jogo.tscn`
 - `src/Jogo/Jogo.cs`
+- `src/Jogo/Jogo.cs.uid`
 - `src/Jogo/CamadasDeDesenho.cs`
+- `src/Jogo/CamadasDeDesenho.cs.uid`
 - `tests/integration/jogo/CenaDeEscala.tscn`
+- `tests/integration/jogo/CenaDeEscala.cs`
+- `tests/integration/jogo/CenaDeEscala.cs.uid`
 
 ## QA Test Cases
 
 Verificação manual.
 
-- [ ] Captura a 1280x720 em que cada pixel da imagem de teste ocupa 2x2
-- [ ] Captura a 1920x1080 em que cada pixel ocupa 3x3
-- [ ] Por baixo da divisão de teste de 352 px há uma faixa de 8 px em `#3a2c35`, que são 16 px na captura 2x e 24 px na 3x
-- [ ] Um nó mais acima fica atrás de um nó mais abaixo, com um dentro da divisão aberta e o outro fora
-- [ ] `CamadasDeDesenho` tem as constantes de 0 a 8 iguais à tabela do ADR-0004
-- [ ] A imagem e os nós de teste não estão em `Jogo.tscn`
+- [x] Captura a 1280x720 em que cada pixel da imagem de teste ocupa 2x2
+- [x] Captura a 1920x1080 em que cada pixel ocupa 3x3
+- [x] Por baixo da divisão de teste de 352 px há uma faixa de 8 px em `#3a2c35`, que são 16 px na captura 2x e 24 px na 3x
+- [x] Um nó mais acima fica atrás de um nó mais abaixo, com um dentro da divisão aberta e o outro fora
+- [x] `CamadasDeDesenho` tem as constantes de 0 a 8 iguais à tabela do ADR-0004
+- [x] A imagem e os nós de teste não estão em `Jogo.tscn`
 
 ## Test Evidence
 
 - Story Type: Visual/Feel
 - Required evidence: capturas a 1280x720 e a 1920x1080 e a minha aprovação em `production/qa/evidence/story-001-cena-janela-escala-e-camadas-evidence.md`
-- Status: [ ] Por criar
+- Status: [x] Criada e aprovada a 2027-01-01
 
 ## Dependencies
 
 - Depends on: issue #18, que cria o projeto C# e os testes
 - Unlocks: `production/epics/arranque-e-dados/story-002-mapa-das-teclas.md`, `production/epics/arranque-e-dados/story-003-validador-objeto-com-duas-mudancas.md` e `production/epics/arranque-e-dados/story-006-ordem-do-arranque-e-partida-nova.md`
+
+## Completion Notes
+
+- Completed: 2027-01-01
+- Criteria: 4/4 passaram, nenhum adiado
+- Deviations: nenhum
+- Test Evidence: `production/qa/evidence/story-001-cena-janela-escala-e-camadas-evidence.md` e as capturas na pasta com o mesmo nome
+- Reviewed by: sem revisão de código independente
+
+## Calls beyond the design
+
+- Nenhuma decisão fora do que estava planeado

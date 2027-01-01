@@ -5,7 +5,7 @@
 > **Architecture Module**: Jogo e Dados de jogo\
 > **Status**: Ready\
 > **Criado**: 2026-12-28\
-> **Atualizado**: 2026-12-30\
+> **Atualizado**: 2027-01-01\
 > **Stories**: 7 stories
 
 ## Visão geral
@@ -53,7 +53,7 @@ lê.
 
 | # | Story | Type | Status | ADR |
 | ---- | ---- | ---- | ---- | ---- |
-| 001 | [Cena Jogo.tscn, janela, escala e camadas](story-001-cena-janela-escala-e-camadas.md) | Visual/Feel | Ready | ADR-0004 |
+| 001 | [Cena Jogo.tscn, janela, escala e camadas](story-001-cena-janela-escala-e-camadas.md) | Visual/Feel | Complete | ADR-0004 |
 | 002 | [Mapa das teclas](story-002-mapa-das-teclas.md) | Config/Data | Ready | ADR-0004 |
 | 003 | [Validador recusa um objeto com duas mudanças](story-003-validador-objeto-com-duas-mudancas.md) | Logic | Ready | ADR-0003 |
 | 004 | [Restantes regras da tabela de consequências](story-004-validador-restantes-regras-da-tabela.md) | Logic | Ready | ADR-0003 |
