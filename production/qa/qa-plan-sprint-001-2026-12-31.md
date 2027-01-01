@@ -20,7 +20,7 @@ Nove histórias de dois épicos, `arranque-e-dados` (1-x) e `estado-do-mundo`
 | 1-5 | DadosDeJogo e tabela real | Integration | Obrigatória | `tests/integration/dados/dados_tabela_real_test.cs` | Consola e pesquisa no código |
 | 2-1 | Estado inicial e partida nova | Logic | Obrigatória | `tests/unit/mundo/mundo_estado_inicial_test.cs` | Nenhuma |
 | 1-6 | Ordem do arranque | Integration | Obrigatória | `tests/integration/jogo/jogo_arranque_test.cs` | Arranque e pesquisa no código |
-| 1-2 | Mapa das teclas | Config/Data | Desejável | Nenhum obrigatório | Verificação rápida |
+| 1-2 | Mapa das teclas | Integration | Desejável | `tests/integration/jogo/jogo_mapa_das_teclas_test.cs` | Nenhuma |
 | 2-2 | Mudanças ativas e fixar mudou | Logic | Desejável | `tests/unit/mundo/mundo_fixar_mudou_test.cs` | Nenhuma |
 | 2-4 | Marcos de progresso | Integration | Desejável | `tests/integration/mundo/mundo_marcos_test.cs` | Nenhuma |
 
@@ -88,6 +88,16 @@ Cerca de 4 testes.
 - Com o `Carregar` a devolver `false`, nenhum `Iniciar` é chamado
 - Com o `Carregar` a devolver `false`, o `PartidaNova` não sai
 
+### 1-2: Mapa das teclas
+
+Cerca de 5 testes, que leem o mapa de entrada do projeto.
+
+- Cada ação de andar tem a tecla do WASD e a seta da mesma direção, com `PhysicalKeycode`
+- I, Tab, Enter e Esc usam `Keycode`
+- As folhas têm ações próprias para as setas, o Enter e o Esc
+- Cada nome em `Acoes` existe no mapa de entrada, e nenhum é uma `ui_*`
+- As ações aceitam qualquer dispositivo
+
 ### 2-2: Mudanças ativas e fixar mudou
 
 Cerca de 7 testes, com os dados entregues por `Usar`.
@@ -123,16 +133,6 @@ Prova em `production/qa/evidence/`, com as capturas e o ficheiro
 - [ ] Um nó mais acima fica atrás de um nó mais abaixo, com um dentro da divisão aberta e o outro fora
 - [ ] `CamadasDeDesenho` tem as constantes de 0 a 8 iguais à tabela do ADR-0004
 - [ ] A imagem e os nós de teste não estão em `Jogo.tscn`
-
-### 1-2: Mapa das teclas
-
-Registo em `production/qa/smoke-[data].md`.
-
-- [ ] Cada ação de andar tem a tecla do WASD e a seta da mesma direção, com `PhysicalKeycode`
-- [ ] I, Tab, Enter e Esc usam `Keycode`
-- [ ] As folhas têm ações próprias para as setas, o Enter e o Esc
-- [ ] Nenhuma ação do jogo é uma `ui_*`
-- [ ] As ações aceitam qualquer dispositivo
 
 ### 1-5 e 1-6: Consola e pesquisas
 
