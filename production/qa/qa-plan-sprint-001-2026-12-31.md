@@ -69,12 +69,13 @@ Os testes de ficheiro em falta ou errado não podem alterar a tabela real.
 
 ### 2-1: Estado inicial, época e partida nova
 
-Cerca de 6 testes.
+Cerca de 7 testes.
 
 - Numa partida nova a época é presente, as quatro mudanças estão por decidir, não há visitas nem exames e os dois marcos estão por atingir
 - Pedir 1962 guarda 1962 e emite um `EpocaMudou`
 - Pedir 1994 e voltar ao presente também é aceite
 - Um valor que não existe devolve `false`, não muda a época e não emite sinal
+- Pedir a época atual devolve `false` e não emite sinal
 - Partida nova com a época em 1962 volta ao presente e emite um só `PartidaNova`
 - A partida nova não emite `EpocaMudou`
 
@@ -159,7 +160,6 @@ Este sprint não precisa de nenhum.
 
 - Na 1-6, é preciso decidir como os testes observam a ordem das chamadas e simulam uma recusa sem mexer no ficheiro real
 - Na 1-5, confirmar o texto na consola por um teste pode não ser simples, por isso fica na verificação manual
-- Na 2-1, nem a história nem o GDD dizem se pedir a época atual emite aviso
 - As histórias 1-x não têm GDD próprio, por isso os casos limite vêm dos critérios e do ADR-0003
 
 ## Definição de concluído

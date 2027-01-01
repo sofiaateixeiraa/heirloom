@@ -2,7 +2,7 @@
 
 > **Estado**: Desenhado\
 > **Criado**: 2026-12-21\
-> **Atualizado**: 2026-12-30\
+> **Atualizado**: 2027-01-01\
 > **Pilares**: 1 (Cada mudança deixa marca) e 3 (Curiosidade que vira culpa)
 
 ## Resumo
@@ -103,6 +103,7 @@ A escolha final (a 5 do catálogo) fica no GDD dos finais e não aqui.
 - Se alguém pede a versão de um objeto que não está na tabela: devolve a versão original e regista um erro, para a falha se ver nos testes.
 - Se a tabela tem um objeto que depende de mais do que uma mudança: a tabela é recusada ao carregar e o erro diz qual é o objeto. Sem isto, as 16 combinações deixavam de estar garantidas.
 - Se alguém pede uma época ou um valor que não existe: é recusado e o estado fica como estava.
+- Se alguém pede a época em que a Inês já está: é recusado, o estado fica como estava e não há aviso. É a mesma regra das mudanças fixas e dos marcos já atingidos.
 - Se a ligação cai ou o jogador sai quando uma mudança se fixa: o estado guarda-a na mesma. O envio à API é tratado pelas estatísticas, como diz o ADR-0001.
 - Se começa uma partida nova: o estado volta ao inicial, sem nada da anterior, e quem estiver interessado é avisado uma vez.
 - Se uma cópia guardada (Alpha) tem um valor que não existe, por exemplo uma mudança com valor 3: a restauração falha por inteiro e o estado atual não muda. Os valores guardam-se como números inteiros, porque o JSON do Godot devolve inteiros como decimais.
