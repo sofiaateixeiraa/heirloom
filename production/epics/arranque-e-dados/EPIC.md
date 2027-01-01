@@ -54,7 +54,7 @@ lê.
 | # | Story | Type | Status | ADR |
 | ---- | ---- | ---- | ---- | ---- |
 | 001 | [Cena Jogo.tscn, janela, escala e camadas](story-001-cena-janela-escala-e-camadas.md) | Visual/Feel | Complete | ADR-0004 |
-| 002 | [Mapa das teclas](story-002-mapa-das-teclas.md) | Config/Data | Ready | ADR-0004 |
+| 002 | [Mapa das teclas](story-002-mapa-das-teclas.md) | Integration | Complete | ADR-0004 |
 | 003 | [Validador recusa um objeto com duas mudanças](story-003-validador-objeto-com-duas-mudancas.md) | Logic | Complete | ADR-0003 |
 | 004 | [Restantes regras da tabela de consequências](story-004-validador-restantes-regras-da-tabela.md) | Logic | Complete | ADR-0003 |
 | 005 | [DadosDeJogo e tabela de consequências real](story-005-dados-de-jogo-e-tabela-real.md) | Integration | Complete | ADR-0003 |
