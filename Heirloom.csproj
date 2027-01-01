@@ -6,12 +6,12 @@
     <AssemblyName>Heirloom</AssemblyName>
   </PropertyGroup>
 
-  <!-- Os protótipos têm o seu próprio projeto e não entram no jogo -->
+  <!-- os protótipos têm o seu próprio projeto e não entram no jogo -->
   <ItemGroup>
     <Compile Remove="prototypes/**" />
   </ItemGroup>
 
-  <!-- Os testes e o gdUnit4 só entram na configuração Debug, nunca no jogo exportado -->
+  <!-- os testes e o gdUnit4 só entram na configuração Debug, nunca no jogo exportado -->
   <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
   </PropertyGroup>
@@ -28,7 +28,7 @@
 
   <ItemGroup Condition=" '$(Configuration)' != 'Debug' ">
     <Compile Remove="tests/**" />
-    <!-- Pasta que o adaptador do gdUnit4 gera ao correr os testes -->
+    <!-- pasta que o adaptador do gdUnit4 gera ao correr os testes -->
     <Compile Remove="gdunit4_testadapter_v5/**" />
   </ItemGroup>
 </Project>

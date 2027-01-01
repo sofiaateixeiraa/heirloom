@@ -1,5 +1,5 @@
--- Cria a base de dados do Heirloom e as suas tabelas
--- O diagrama está em docs/architecture/modelo-dados.png
+-- cria a base de dados do Heirloom e as suas tabelas
+-- o diagrama está em docs/architecture/modelo-dados.png
 
 CREATE DATABASE Heirloom;
 GO
@@ -7,7 +7,7 @@ GO
 USE Heirloom;
 GO
 
--- Catálogo preenchido com o script dados_iniciais.sql
+-- catálogo preenchido com o script dados_iniciais.sql
 
 CREATE TABLE Capitulo (
     IdCapitulo INT          NOT NULL,
@@ -33,9 +33,9 @@ CREATE TABLE Opcao (
         REFERENCES Escolha (IdEscolha)
 );
 
--- Dados recolhidos, o jogo envia-os através da API
+-- dados recolhidos, o jogo envia-os através da API
 
--- O identificador é aleatório e não há mais nada que identifique a pessoa (RGPD)
+-- o identificador é aleatório e não há mais nada que identifique a pessoa (RGPD)
 CREATE TABLE Jogador (
     IdJogador   UNIQUEIDENTIFIER NOT NULL,
     DataCriacao DATETIME2        NOT NULL
@@ -43,7 +43,7 @@ CREATE TABLE Jogador (
     CONSTRAINT PK_Jogador PRIMARY KEY (IdJogador)
 );
 
--- Ao apagar um jogador apagam-se também as suas partidas e respostas
+-- ao apagar um jogador apagam-se também as suas partidas e respostas
 CREATE TABLE Partida (
     IdPartida  UNIQUEIDENTIFIER NOT NULL,
     IdJogador  UNIQUEIDENTIFIER NOT NULL,
@@ -56,8 +56,8 @@ CREATE TABLE Partida (
     CONSTRAINT CK_Partida_Datas CHECK (DataFim >= DataInicio)
 );
 
--- A chave primária só deixa responder uma vez a cada escolha em cada partida
--- A chave estrangeira para Opcao garante que a opção pertence a essa escolha
+-- a chave primária só deixa responder uma vez a cada escolha em cada partida
+-- a chave estrangeira para Opcao garante que a opção pertence a essa escolha
 CREATE TABLE Resposta (
     IdPartida    UNIQUEIDENTIFIER NOT NULL,
     IdEscolha    INT              NOT NULL,
@@ -71,7 +71,7 @@ CREATE TABLE Resposta (
         REFERENCES Opcao (IdEscolha, NumOpcao)
 );
 
--- Índices para a consulta das percentagens
+-- índices para a consulta das percentagens
 CREATE INDEX IX_Partida_IdJogador ON Partida (IdJogador);
 CREATE INDEX IX_Resposta_Escolha_Opcao ON Resposta (IdEscolha, NumOpcao);
 GO

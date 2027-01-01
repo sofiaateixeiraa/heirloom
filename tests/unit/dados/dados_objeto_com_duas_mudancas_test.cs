@@ -4,10 +4,7 @@ using static GdUnit4.Assertions;
 
 namespace Heirloom.Tests.Unit.Dados;
 
-/// <summary>
-/// Testes da story 003: as classes da tabela de consequências e a regra de que
-/// cada objeto depende de uma só mudança (TR-mundo-002).
-/// </summary>
+/// <summary>testes das classes da tabela e da regra de uma só mudança por objeto</summary>
 [TestSuite]
 public class DadosObjetoComDuasMudancasTest
 {
@@ -17,16 +14,16 @@ public class DadosObjetoComDuasMudancasTest
     [RequireGodotRuntime]
     public void Validar_ObjetoComDuasMudancas_RecusaEDizONome()
     {
-        // Preparar
+        // preparar
         TabelaDeConsequencias tabela = CriarTabela(
             new LinhaDeConsequencia("jarra", 1, Epoca.Presente, "sala"),
             new LinhaDeConsequencia("jarra", 2, Epoca.Ano1994, "sala"),
             new LinhaDeConsequencia("livro", 1, Epoca.Ano1994, "sala"));
 
-        // Executar
+        // executar
         ResultadoDaValidacao resultado = ValidadorDeDados.Validar(tabela, Ficheiro);
 
-        // Verificar
+        // verificar
         AssertBool(resultado.Aceite).IsFalse();
         AssertInt(resultado.Linhas.Count).IsEqual(0);
         AssertInt(resultado.MudancasAtivas.Count).IsEqual(0);
@@ -40,18 +37,18 @@ public class DadosObjetoComDuasMudancasTest
     [RequireGodotRuntime]
     public void Validar_VariasLinhasDaMesmaMudanca_AceitaECopiaOsDados()
     {
-        // Preparar
+        // preparar
         var jarraNoPresente = new LinhaDeConsequencia("jarra", 1, Epoca.Presente, "sala");
         var jarraEm1994 = new LinhaDeConsequencia("jarra", 1, Epoca.Ano1994, "sala");
         var carta = new LinhaDeConsequencia("carta", 2, Epoca.Ano1962, "quarto");
         TabelaDeConsequencias tabela = CriarTabela(jarraNoPresente, jarraEm1994, carta);
 
-        // Executar
+        // executar
         ResultadoDaValidacao resultado = ValidadorDeDados.Validar(tabela, Ficheiro);
         tabela.Linhas.Clear();
         tabela.MudancasAtivas.Clear();
 
-        // Verificar
+        // verificar
         AssertBool(resultado.Aceite).IsTrue();
         AssertInt(resultado.Erros.Count).IsEqual(0);
         AssertInt(resultado.Avisos.Count).IsEqual(0);
@@ -67,13 +64,13 @@ public class DadosObjetoComDuasMudancasTest
     [RequireGodotRuntime]
     public void Validar_TabelaSemValores_AssinalaAsDuasListas()
     {
-        // Preparar
+        // preparar
         var tabela = new TabelaDeConsequencias();
 
-        // Executar
+        // executar
         ResultadoDaValidacao resultado = ValidadorDeDados.Validar(tabela, Ficheiro);
 
-        // Verificar
+        // verificar
         AssertBool(resultado.Aceite).IsFalse();
         AssertInt(resultado.Erros.Count).IsEqual(2);
         AssertString(resultado.Erros[0]).Contains("elemento tabela, campo MudancasAtivas, valor (vazio)");
@@ -84,15 +81,15 @@ public class DadosObjetoComDuasMudancasTest
     [RequireGodotRuntime]
     public void Validar_LinhaSemValores_AssinalaOsQuatroCampos()
     {
-        // Preparar
+        // preparar
         TabelaDeConsequencias tabela = CriarTabela(
             new LinhaDeConsequencia(),
             new LinhaDeConsequencia("livro", 1, Epoca.Ano1994, "sala"));
 
-        // Executar
+        // executar
         ResultadoDaValidacao resultado = ValidadorDeDados.Validar(tabela, Ficheiro);
 
-        // Verificar
+        // verificar
         AssertBool(resultado.Aceite).IsFalse();
         AssertInt(resultado.Erros.Count).IsEqual(4);
         AssertString(resultado.Erros[0]).Contains("elemento linha 0, campo Objeto, valor (vazio)");
@@ -105,16 +102,16 @@ public class DadosObjetoComDuasMudancasTest
     [RequireGodotRuntime]
     public void Validar_LinhaNulaENomesVazios_AssinalaSemExcecao()
     {
-        // Preparar
+        // preparar
         TabelaDeConsequencias tabela = CriarTabela(
             null,
             new LinhaDeConsequencia("", 1, Epoca.Presente, ""),
             new LinhaDeConsequencia("livro", 1, Epoca.Ano1994, "sala"));
 
-        // Executar
+        // executar
         ResultadoDaValidacao resultado = ValidadorDeDados.Validar(tabela, Ficheiro);
 
-        // Verificar
+        // verificar
         AssertInt(resultado.Erros.Count).IsEqual(3);
         AssertString(resultado.Erros[0]).Contains("elemento linha 0, campo Linhas, valor (nulo)");
         AssertString(resultado.Erros[1]).Contains("elemento linha 1, campo Objeto, valor (vazio)");
@@ -125,17 +122,17 @@ public class DadosObjetoComDuasMudancasTest
     [RequireGodotRuntime]
     public void Validar_DoisProblemasDiferentes_RegistaOsDoisErros()
     {
-        // Preparar
+        // preparar
         TabelaDeConsequencias tabela = CriarTabela(
             new LinhaDeConsequencia("jarra", 1, Epoca.Presente, "sala"),
             new LinhaDeConsequencia("jarra", 2, Epoca.Ano1994, "sala"),
             new LinhaDeConsequencia("carta", 2, Epoca.Presente, null),
             new LinhaDeConsequencia("livro", 1, Epoca.Ano1994, "sala"));
 
-        // Executar
+        // executar
         ResultadoDaValidacao resultado = ValidadorDeDados.Validar(tabela, Ficheiro);
 
-        // Verificar
+        // verificar
         AssertInt(resultado.Erros.Count).IsEqual(2);
         AssertString(resultado.Erros[0])
             .Contains("Ficheiro tabela_de_teste.tres, elemento linha 2, campo Divisao, valor (vazio)");
@@ -147,15 +144,15 @@ public class DadosObjetoComDuasMudancasTest
     [RequireGodotRuntime]
     public void Validar_TabelaComProblemas_NaoAlteraOsRecursos()
     {
-        // Preparar
+        // preparar
         var jarra = new LinhaDeConsequencia("jarra", 1, Epoca.Presente, "sala");
         var porPreencher = new LinhaDeConsequencia();
         TabelaDeConsequencias tabela = CriarTabela(jarra, null, porPreencher);
 
-        // Executar
+        // executar
         ValidadorDeDados.Validar(tabela, Ficheiro);
 
-        // Verificar
+        // verificar
         AssertInt(tabela.MudancasAtivas.Count).IsEqual(1);
         AssertInt(tabela.MudancasAtivas[0]).IsEqual(1);
         AssertInt(tabela.Linhas.Count).IsEqual(3);

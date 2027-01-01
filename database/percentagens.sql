@@ -1,5 +1,5 @@
--- Percentagem de jogadores que escolheu cada opção de uma escolha.
--- Se alguém jogar várias vezes, só conta a primeira partida em que respondeu a essa escolha.
+-- percentagem de jogadores que escolheu cada opção de uma escolha
+-- se alguém jogar várias vezes, só conta a primeira partida em que respondeu a essa escolha
 
 USE Heirloom;
 GO

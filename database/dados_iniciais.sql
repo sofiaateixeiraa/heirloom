@@ -1,5 +1,5 @@
--- Preenche o catálogo com os capítulos, as escolhas e as opções da história.
--- Corre-se uma vez, depois de criar_tabelas.sql
+-- preenche o catálogo com os capítulos, as escolhas e as opções da história
+-- corre-se uma vez, depois de criar_tabelas.sql
 
 USE Heirloom;
 GO
