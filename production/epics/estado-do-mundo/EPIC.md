@@ -40,7 +40,7 @@ TR-mundo-005 só é preciso no Alpha.
 
 | # | Story | Type | Status | ADR |
 | ---- | ---- | ---- | ---- | ---- |
-| 001 | [Estado inicial, época e partida nova](story-001-estado-inicial-epoca-e-partida-nova.md) | Logic | Ready | ADR-0002 |
+| 001 | [Estado inicial, época e partida nova](story-001-estado-inicial-epoca-e-partida-nova.md) | Logic | Complete | ADR-0002 |
 | 002 | [Mudanças ativas e fixar mudou](story-002-mudancas-ativas-e-fixar-mudou.md) | Logic | Ready | ADR-0003 |
 | 003 | [Visitas, exames e regresso ao presente](story-003-visitas-exames-e-regresso.md) | Logic | Ready | ADR-0002 |
 | 004 | [Marcos de progresso](story-004-marcos-de-progresso.md) | Integration | Ready | ADR-0002 |
