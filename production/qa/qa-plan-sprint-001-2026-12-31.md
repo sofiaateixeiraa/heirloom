@@ -158,7 +158,6 @@ Este sprint não precisa de nenhum.
 
 ## Pontos a resolver
 
-- Na 1-6, é preciso decidir como os testes observam a ordem das chamadas e simulam uma recusa sem mexer no ficheiro real
 - Na 1-5, confirmar o texto na consola por um teste pode não ser simples, por isso fica na verificação manual
 - As histórias 1-x não têm GDD próprio, por isso os casos limite vêm dos critérios e do ADR-0003
 

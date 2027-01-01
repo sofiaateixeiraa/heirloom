@@ -29,7 +29,7 @@ public partial class EstadoDoMundo : Node
 
     /// <summary>recebe os dados de jogo já carregados, só é chamado uma vez, no arranque</summary>
     /// <param name="dados">dados aceites pelo validador</param>
-    public void Iniciar(DadosDeJogo dados)
+    public virtual void Iniciar(DadosDeJogo dados)
     {
         _dados = dados;
     }
@@ -66,7 +66,7 @@ public partial class EstadoDoMundo : Node
     }
 
     /// <summary>repõe o estado inicial e dá um só aviso de reinício</summary>
-    public void NovaPartida()
+    public virtual void NovaPartida()
     {
         // os valores são repostos sem os avisos de cada um
         Epoca = Epoca.Presente;
