@@ -2,7 +2,7 @@
 
 > **Estado**: Aceite\
 > **Criado**: 2026-12-28\
-> **Atualizado**: 2026-12-28\
+> **Atualizado**: 2027-01-01\
 > **Arquitetura**: `docs/architecture/architecture.md`
 
 ## Resumo
@@ -130,7 +130,7 @@ Abrir o jogo segue o mesmo caminho, a partir do passo 9 do arranque.
 | `Iniciar(...)` em cada sistema | Recebe as referências e liga os sinais. É chamado uma só vez, pelo Jogo ou por um teste |
 | `EstadoDoMundo.NovaPartida()` | Repõe o estado inicial e emite um só `PartidaNova` |
 | `Divisoes.PodeCarregar(divisao)` | `true` se a divisão existe e não há nenhum carregamento pendente nem a decorrer |
-| `Divisoes.Carregar(divisao, epoca)` | Devolve `false` e não muda nada se o pedido é recusado. Se é aceite, `DivisaoPronta` sai antes de a chamada acabar |
+| `Divisoes.Carregar(divisao, epoca)` | Devolve `false` e não muda nada se o pedido é recusado. Se é aceite, `DivisaoPronta` sai antes de a chamada acabar. Se a época pedida for diferente da do estado do mundo, carrega a do estado do mundo e regista um erro |
 | `DivisaoPronta(divisao, epoca, reinicio)` | Sai uma só vez por carregamento, com a época, as versões e as colisões já no sítio. `reinicio` é `true` só no carregamento pedido por uma partida nova |
 | `ViagemNoTempo.ReinicioConcluido` | Sai uma só vez por reinício, depois de a sala estar pronta e de os bloqueios da viagem saírem |
 

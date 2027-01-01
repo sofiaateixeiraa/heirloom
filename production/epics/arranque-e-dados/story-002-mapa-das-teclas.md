@@ -4,9 +4,9 @@
 > **Status**: Ready\
 > **Layer**: Foundation\
 > **Estimate**: S\
-> **Manifest Version**: 2026-12-30\
+> **Manifest Version**: 2027-01-01\
 > **Criado**: 2026-12-28\
-> **Last Updated**: 2026-12-31\
+> **Last Updated**: 2027-01-01\
 > **Type**: Config/Data
 
 ## Context

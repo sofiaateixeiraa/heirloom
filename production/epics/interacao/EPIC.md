@@ -5,7 +5,7 @@
 > **Architecture Module**: Interação\
 > **Status**: Ready\
 > **Criado**: 2026-12-28\
-> **Atualizado**: 2026-12-29\
+> **Atualizado**: 2027-01-01\
 > **Stories**: Not yet created
 
 ## Visão geral
@@ -28,10 +28,10 @@ sistemas do que aconteceu.
 
 | TR-ID | Requirement | ADR Coverage |
 | ---- | ---- | ---- |
-| TR-interacao-001 | Alcance até à área do objeto, o objeto da frente ganha, contorno amarelo e cursor por ação | ADR-0004 e ADR-0005 |
+| TR-interacao-001 | Alcance até à área do objeto, o objeto da frente ganha, contorno amarelo e cursor por ação | ADR-0004 e ADR-0005, parcial (resto no `interacao.md`) |
 | TR-interacao-002 | Janela de confirmação partilhada, que consome as suas teclas e funciona com o jogo parado | ADR-0004 |
-| TR-interacao-003 | Etiqueta da frase com tempo mínimo calculado | Sem ADR (só no `architecture.md`) |
-| TR-interacao-004 | Avisos de examinado, apanhado e mudado sem conhecer quem ouve | Sem ADR (só no `architecture.md`) |
+| TR-interacao-003 | Etiqueta da frase com tempo mínimo calculado | ADR-0003 e ADR-0004, parcial (resto no `interacao.md`) |
+| TR-interacao-004 | Avisos de examinado, apanhado e mudado sem conhecer quem ouve | ADR-0002 |
 
 ## Critérios de fecho
 

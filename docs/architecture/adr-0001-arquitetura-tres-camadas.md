@@ -2,7 +2,7 @@
 
 > **Estado**: Aceite\
 > **Criado**: 2026-12-20\
-> **Atualizado**: 2026-12-29\
+> **Atualizado**: 2027-01-01\
 > **Conceito**: `design/gdd/game-concept.md`
 
 ## Resumo
@@ -215,7 +215,7 @@ escolhas, por isso os requisitos vêm do conceito e do índice de sistemas.
 - CPU: o jogo só cria e lê JSON pequeno, sem impacto na imagem se os pedidos forem assíncronos.
 - Memória: sem impacto relevante.
 - Tempo de carregamento: sem impacto, porque o jogo não espera pela API para começar nem para mudar de cena.
-- Rede: cerca de 12 pedidos pequenos por partida, que são criar a partida, 5 respostas, 5 pedidos de percentagens e fechar a partida. Depois de jogar sem ligação, os pedidos guardados seguem juntos.
+- Rede: cerca de 12 pedidos pequenos por partida, que são criar a partida, 5 respostas, 5 pedidos de percentagens e fechar a partida, com as quatro mudanças. Depois de jogar sem ligação, os pedidos guardados seguem juntos.
 
 ## Ordem de construção
 
@@ -226,8 +226,8 @@ A API é feita em paralelo com o jogo, até ao Alpha, como diz o conceito.
 ## Como confirmar que funciona
 
 - Com a API desligada, uma partida inteira corre sem erros e o ecrã mostra "estatísticas indisponíveis".
-- Com a API ligada, jogar o jogo todo grava as 5 respostas e as percentagens batem com as de `database/percentagens.sql`.
-- Jogar uma partida inteira com a API desligada, ligá-la e abrir o jogo outra vez grava as 5 respostas, pela ordem certa e sem repetidos.
+- Com a API ligada, jogar o jogo todo grava todas as respostas (4 no Alpha, 5 com a quarta mudança) e as percentagens batem com as de `database/percentagens.sql`.
+- Jogar uma partida inteira com a API desligada, ligá-la e abrir o jogo outra vez grava todas as respostas (4 no Alpha, 5 com a quarta mudança), pela ordem certa e sem repetidos.
 - Fechar o jogo logo a seguir a uma escolha, com a API desligada, não perde essa escolha.
 - Com a API a responder devagar, o jogo continua a responder aos comandos enquanto espera.
 - Enviar a mesma escolha duas vezes na mesma partida devolve 409 e não muda as percentagens.

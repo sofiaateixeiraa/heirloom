@@ -5,7 +5,7 @@
 > **Architecture Module**: Estado do mundo\
 > **Status**: Ready\
 > **Criado**: 2026-12-28\
-> **Atualizado**: 2026-12-29\
+> **Atualizado**: 2027-01-01\
 > **Stories**: 7 stories
 
 ## Visão geral
@@ -29,7 +29,7 @@ concordarem sobre o que mudou.
 | TR-ID | Requirement | ADR Coverage |
 | ---- | ---- | ---- |
 | TR-mundo-001 | Época, 4 mudanças com 3 valores, visitas, exames e marcos, que sobrevivem à troca de divisão | ADR-0002 |
-| TR-mundo-003 | Um aviso por cada valor alterado, um só aviso de reinício e nenhum aviso num pedido recusado | Sem ADR (só nas fronteiras do `architecture.md`) |
+| TR-mundo-003 | Um aviso por cada valor alterado, um só aviso de reinício e nenhum aviso num pedido recusado | ADR-0002, parcial (resto no `architecture.md`) |
 | TR-mundo-005 | Cópia e restauração atómicas do estado, com inteiros validados (Alpha) | Sem ADR (ADR-0006 por escrever) |
 | TR-mundo-006 | O número de cada mudança é o `IdEscolha` do catálogo da base de dados | ADR-0001 e ADR-0003 |
 

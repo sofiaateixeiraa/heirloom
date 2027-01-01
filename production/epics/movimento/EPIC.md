@@ -5,7 +5,7 @@
 > **Architecture Module**: Movimento\
 > **Status**: Ready\
 > **Criado**: 2026-12-28\
-> **Atualizado**: 2026-12-28\
+> **Atualizado**: 2027-01-01\
 > **Stories**: Not yet created
 
 ## Visão geral
@@ -28,9 +28,9 @@ sítio certo e de a parar quando outro sistema o pede.
 | TR-ID | Requirement | ADR Coverage |
 | ---- | ---- | ---- |
 | TR-movimento-001 | 8 direções pela posição física das teclas, velocidade dos dados e passo de 1/60 s | ADR-0004 |
-| TR-movimento-002 | Colisão só nos pés (16x8 px), deslizar e ordenar por Y | Sem ADR (só no `architecture.md`) |
+| TR-movimento-002 | Colisão só nos pés (16x8 px), deslizar e ordenar por Y | ADR-0002 e ADR-0004, parcial (resto no `movimento.md` e no `architecture.md`) |
 | TR-movimento-003 | Bloqueios com nome, tecla mantida volta a andar e perda de foco para a Inês | ADR-0004 |
-| TR-movimento-004 | Responder se um sítio está livre e colocar a Inês | Sem ADR (só no `architecture.md`) |
+| TR-movimento-004 | Responder se um sítio está livre e colocar a Inês | ADR-0002 e ADR-0005, parcial (resto no `architecture.md`) |
 | TR-movimento-005 | Passar uma porta com destino, e uma porta sem destino fica fechada sem erro | ADR-0005 |
 
 ## Critérios de fecho

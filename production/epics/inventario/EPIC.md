@@ -5,7 +5,7 @@
 > **Architecture Module**: Inventário\
 > **Status**: Ready\
 > **Criado**: 2026-12-28\
-> **Atualizado**: 2026-12-28\
+> **Atualizado**: 2027-01-01\
 > **Stories**: Not yet created
 
 ## Visão geral
@@ -27,9 +27,9 @@ inventário. No MVP há um só objeto, a fotografia da sala em 1962.
 | TR-ID | Requirement | ADR Coverage |
 | ---- | ---- | ---- |
 | TR-inventario-001 | Lista ordenada e dados dos objetos num ficheiro | ADR-0003 |
-| TR-inventario-002 | Bloqueios com nome, contados uma vez por nome | Sem ADR (só no `architecture.md`) |
+| TR-inventario-002 | Bloqueios com nome, contados uma vez por nome | ADR-0004 |
 | TR-inventario-003 | I e Tab tratadas antes da navegação de foco do Godot | ADR-0004 |
-| TR-inventario-004 | O aviso de uso só sai depois de a folha fechar e é cancelado por um bloqueio ou um reinício | Sem ADR (só no `architecture.md`) |
+| TR-inventario-004 | O aviso de uso só sai depois de a folha fechar e é cancelado por um bloqueio ou um reinício | ADR-0004, parcial (resto no `inventario.md`) |
 
 A classe `ConjuntoDeBloqueios`, partilhada com o movimento e a interação, é
 criada neste épico.
