@@ -1,7 +1,7 @@
 # Story 004: Restantes regras da tabela de consequências
 
 > **Epic**: Arranque do jogo e dados de jogo\
-> **Status**: Ready\
+> **Status**: Complete\
 > **Layer**: Foundation\
 > **Estimate**: M\
 > **Manifest Version**: 2027-01-01\
@@ -32,10 +32,10 @@ Valem as regras de implementação do ADR-0003.
 
 Vêm do ADR-0003, só com a parte desta história:
 
-- [ ] A tabela é recusada, com um erro para cada caso, se tiver uma mudança fora de 1 a 4, uma época que não existe, um nome vazio ou duas linhas iguais para o mesmo objeto e época
-- [ ] Uma tabela com uma linha vazia, ou com uma das listas obrigatórias vazia, é recusada com um erro e sem exceção
-- [ ] A tabela é recusada se uma mudança ativa não tiver exatamente uma linha no passado, tanto com nenhuma como com duas
-- [ ] Se uma mudança ativa não tiver linhas no presente, fica um erro registado e a tabela é aceite
+- [x] A tabela é recusada, com um erro para cada caso, se tiver uma mudança fora de 1 a 4, uma época que não existe, um nome vazio ou duas linhas iguais para o mesmo objeto e época
+- [x] Uma tabela com uma linha vazia, ou com uma das listas obrigatórias vazia, é recusada com um erro e sem exceção
+- [x] A tabela é recusada se uma mudança ativa não tiver exatamente uma linha no passado, tanto com nenhuma como com duas
+- [x] Se uma mudança ativa não tiver linhas no presente, fica um erro registado e a tabela é aceite
 
 ## Implementation Notes
 
@@ -55,11 +55,11 @@ Do ADR-0003:
 
 ## Files
 
-Lista prevista, a corrigir no fim com os ficheiros alterados:
-
 - `src/Dados/ValidadorDeDados.cs`
 - `src/Dados/ResultadoDaValidacao.cs`
 - `tests/unit/dados/dados_regras_da_tabela_test.cs`
+- `tests/unit/dados/dados_regras_da_tabela_test.cs.uid`
+- `tests/unit/dados/dados_objeto_com_duas_mudancas_test.cs`
 
 ## QA Test Cases
 
@@ -78,9 +78,28 @@ Cerca de 14 testes. Cada caso inválido dá um erro.
 
 - Story Type: Logic
 - Required evidence: `tests/unit/dados/dados_regras_da_tabela_test.cs`, que tem de existir e passar
-- Status: [ ] Por criar
+- Status: [x] Criado a 2027-01-01, com os 31 testes do projeto a passar
 
 ## Dependencies
 
 - Depends on: `production/epics/arranque-e-dados/story-003-validador-objeto-com-duas-mudancas.md`
 - Unlocks: `production/epics/arranque-e-dados/story-005-dados-de-jogo-e-tabela-real.md`
+
+## Completion Notes
+
+- Completed: 2027-01-01
+- Criteria: 4/4 passaram, nenhum adiado
+- Deviations: o resultado tem também a lista `ErrosSemRecusa`, que não estava no contrato do ADR-0003. O ADR foi atualizado. Fica por confirmar na story 005 se um `.tres` com um recurso de outra classe em `Linhas` faz o `Validar` lançar `InvalidCastException`
+- Test Evidence: `tests/unit/dados/dados_regras_da_tabela_test.cs`, com os 31 testes do projeto a passar
+- Reviewed by: `/code-review`, sem correções obrigatórias. Depois da revisão, a contagem das linhas passou para um método próprio, uma mudança fora dos limites deixou de dar dois erros e juntaram-se os testes em falta
+
+## Calls beyond the design
+
+Mantidas a 2027-01-01, todas em `src/Dados/ValidadorDeDados.cs`:
+
+- O limite de 1 a 4 vale também para a lista `MudancasAtivas`
+- Uma mudança repetida em `MudancasAtivas` é aceite
+- Duas linhas são iguais se tiverem o mesmo objeto e época, mesmo com mudança ou divisão diferente, com um erro por par
+- Uma mudança -1 numa linha só dá o erro de estar por preencher
+- Uma lista de linhas vazia ou uma mudança fora dos limites não dão também erros de passado ou presente
+- Os textos das mensagens de erro

@@ -132,6 +132,11 @@ cada um diz o ficheiro, o elemento, o campo e o valor. Quando a partida não
 começa, o jogador vê uma mensagem simples, "Não foi possível abrir os dados do
 jogo.", e fecha a janela. Os detalhes ficam só na consola.
 
+Nem todos os erros recusam os dados. Uma mudança ativa sem linhas no presente,
+por exemplo, é um erro e a tabela é aceite na mesma. Por isso, o resultado tem
+duas listas de erros: `Erros`, com os que recusam os dados, e `ErrosSemRecusa`,
+com os que só ficam registados. As duas são escritas na consola como erros.
+
 ### Contratos
 
 ```csharp
@@ -153,8 +158,8 @@ public partial class Destino : Resource
 | Contrato | O que garante |
 | ---- | ---- |
 | `DadosDeJogo.Carregar()` | É chamado uma só vez, pelo Jogo. Devolve `false` se um ficheiro essencial foi recusado |
-| `DadosDeJogo.Usar(resultado)` | Guarda os dados aceites, escreve os erros e os avisos na consola e devolve `false` se um ficheiro essencial foi recusado. Não lê ficheiros. Os dados aceites ficam disponíveis mesmo quando devolve `false`, para um teste poder dar só os que o sistema usa |
-| `ValidadorDeDados.Validar(recursos)` | Não lê ficheiros, não escreve na consola e não altera o que recebe. Devolve os dados aceites, os erros e os avisos |
+| `DadosDeJogo.Usar(resultado)` | Guarda os dados aceites, escreve na consola os `Erros`, os `ErrosSemRecusa` e os avisos e devolve `false` se um ficheiro essencial foi recusado. Não lê ficheiros. Os dados aceites ficam disponíveis mesmo quando devolve `false`, para um teste poder dar só os que o sistema usa |
+| `ValidadorDeDados.Validar(recursos)` | Não lê ficheiros, não escreve na consola e não altera o que recebe. Devolve os dados aceites, os `Erros`, que recusam os dados, os `ErrosSemRecusa`, que não os recusam, e os avisos |
 | Dados expostos pelo `DadosDeJogo` | Já validados, só para leitura e iguais durante toda a execução. As listas são `IReadOnlyList` |
 
 ### Regras de implementação

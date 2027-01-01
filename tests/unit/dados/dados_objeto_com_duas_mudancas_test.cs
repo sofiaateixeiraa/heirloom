@@ -20,7 +20,8 @@ public class DadosObjetoComDuasMudancasTest
         // Preparar
         TabelaDeConsequencias tabela = CriarTabela(
             new LinhaDeConsequencia("jarra", 1, Epoca.Presente, "sala"),
-            new LinhaDeConsequencia("jarra", 2, Epoca.Ano1994, "sala"));
+            new LinhaDeConsequencia("jarra", 2, Epoca.Ano1994, "sala"),
+            new LinhaDeConsequencia("livro", 1, Epoca.Ano1994, "sala"));
 
         // Executar
         ResultadoDaValidacao resultado = ValidadorDeDados.Validar(tabela, Ficheiro);
@@ -84,7 +85,9 @@ public class DadosObjetoComDuasMudancasTest
     public void Validar_LinhaSemValores_AssinalaOsQuatroCampos()
     {
         // Preparar
-        TabelaDeConsequencias tabela = CriarTabela(new LinhaDeConsequencia());
+        TabelaDeConsequencias tabela = CriarTabela(
+            new LinhaDeConsequencia(),
+            new LinhaDeConsequencia("livro", 1, Epoca.Ano1994, "sala"));
 
         // Executar
         ResultadoDaValidacao resultado = ValidadorDeDados.Validar(tabela, Ficheiro);
@@ -105,7 +108,8 @@ public class DadosObjetoComDuasMudancasTest
         // Preparar
         TabelaDeConsequencias tabela = CriarTabela(
             null,
-            new LinhaDeConsequencia("", 1, Epoca.Presente, ""));
+            new LinhaDeConsequencia("", 1, Epoca.Presente, ""),
+            new LinhaDeConsequencia("livro", 1, Epoca.Ano1994, "sala"));
 
         // Executar
         ResultadoDaValidacao resultado = ValidadorDeDados.Validar(tabela, Ficheiro);
@@ -125,7 +129,8 @@ public class DadosObjetoComDuasMudancasTest
         TabelaDeConsequencias tabela = CriarTabela(
             new LinhaDeConsequencia("jarra", 1, Epoca.Presente, "sala"),
             new LinhaDeConsequencia("jarra", 2, Epoca.Ano1994, "sala"),
-            new LinhaDeConsequencia("carta", 2, Epoca.Presente, null));
+            new LinhaDeConsequencia("carta", 2, Epoca.Presente, null),
+            new LinhaDeConsequencia("livro", 1, Epoca.Ano1994, "sala"));
 
         // Executar
         ResultadoDaValidacao resultado = ValidadorDeDados.Validar(tabela, Ficheiro);
