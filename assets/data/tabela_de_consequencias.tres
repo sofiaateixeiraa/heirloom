@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="TabelaDeConsequencias" format=3]
+
+[ext_resource type="Script" path="res://src/Dados/LinhaDeConsequencia.cs" id="1_3s2yb"]
+[ext_resource type="Script" path="res://src/Dados/TabelaDeConsequencias.cs" id="2_8hhth"]
+
+[sub_resource type="Resource" id="Resource_i42ss"]
+script = ExtResource("1_3s2yb")
+Objeto = &"jarra"
+Mudanca = 1
+Epoca = 0
+Divisao = &"sala"
+
+[sub_resource type="Resource" id="Resource_aceb4"]
+script = ExtResource("1_3s2yb")
+Objeto = &"fotografia_da_teresa_e_do_rui"
+Mudanca = 1
+Epoca = 0
+Divisao = &"sala"
+
+[sub_resource type="Resource" id="Resource_pd0hu"]
+script = ExtResource("1_3s2yb")
+Objeto = &"jarra"
+Mudanca = 1
+Epoca = 2
+Divisao = &"sala"
+
+[resource]
+script = ExtResource("2_8hhth")
+MudancasAtivas = Array[int]([1])
+Linhas = Array[ExtResource("1_3s2yb")]([SubResource("Resource_i42ss"), SubResource("Resource_aceb4"), SubResource("Resource_pd0hu")])
