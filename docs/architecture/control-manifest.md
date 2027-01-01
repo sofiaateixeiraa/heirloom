@@ -1,8 +1,8 @@
 # Control Manifest
 
 > **Engine**: Godot 4.7.2 (C#, .NET 8)\
-> **Last Updated**: 2026-12-30\
-> **Manifest Version**: 2026-12-30\
+> **Last Updated**: 2027-01-01\
+> **Manifest Version**: 2027-01-01\
 > **ADRs Covered**: ADR-0001, ADR-0002, ADR-0003, ADR-0004, ADR-0005\
 > **Status**: Active
 
@@ -41,6 +41,7 @@ Aplica-se a: estado do mundo, Jogo e arranque, dados de jogo, cliente da API.
 - O acesso aos dados deve ficar atrás de interfaces na API, para a lógica se poder testar sem a base de dados. (ADR-0001)
 - No jogo, só o `Carregar` deve chamar `Usar`. Fora dele, só os testes, e uma só vez por cada `DadosDeJogo`. (ADR-0003)
 - A mensagem de erro deve ser um nó simples de `Jogo.tscn`, sem usar o `estilo.tres`, que também pode ter falhado. (ADR-0003)
+- A mensagem de erro faz-se depois do teste do MVP. Até lá, com dados recusados, a partida não começa e os erros só aparecem na consola. (ADR-0003)
 - Cada campo obrigatório deve ter um valor por omissão inválido. Um valor de partida do GDD nunca deve ficar escrito na classe, só no ficheiro. (ADR-0003)
 - As propriedades devem ter `private set`, e os dados nunca devem ser alterados depois de validados. (ADR-0003)
 - As listas devem ser copiadas para coleções do .NET e expostas como `IReadOnlyList`. Um `Godot.Collections.Array` exposto deixa acrescentar elementos. (ADR-0003)
@@ -116,6 +117,7 @@ Aplica-se a: divisões e variantes, movimento, interação, inventário.
 - As colisões da planta devem ficar em `StaticBody2D`, nunca na camada de física de um `TileMapLayer`. (ADR-0002)
 - O carregamento do reinício deve usar uma ligação única a `SceneTree.ProcessFrame`, nunca `CallDeferred`, que ainda corre no mesmo frame. Se chegar outro reinício antes disso, o carregamento pendente continua a ser um só. (ADR-0002)
 - Há um carregamento a decorrer desde `PartidaNova` até ao `DivisaoPronta` desse reinício, e durante a própria chamada a `Carregar`. O estado deve passar a pronto antes de o aviso sair. (ADR-0002)
+- `Divisoes.Carregar` deve usar a época do estado do mundo. Se a época pedida for diferente, deve carregar a do estado do mundo e registar um erro. (ADR-0002)
 - Quem chama `Carregar` deve já estar à espera de `DivisaoPronta`, porque o aviso sai durante a chamada. (ADR-0002)
 - A confirmação e o inventário devem tratar as teclas em `_Input` e marcá-las com `SetInputAsHandled`. A pausa e a interação devem usar só `_UnhandledInput`. (ADR-0004)
 - O inventário deve marcar o I e o Tab como tratados mesmo quando está bloqueado e não abre. (ADR-0004)
@@ -169,6 +171,7 @@ Aplica-se a: divisões e variantes, movimento, interação, inventário.
 - As divisões nunca devem perguntar a versão de um objeto sem `Marcado`. (ADR-0005)
 - As divisões só devem mexer no `Material` dos objetos quando a interação chama `DefinirContorno`. O shader e o momento em que aparece são da interação, que nunca recebe o `Sprite2D`. (ADR-0005)
 - Nenhum dado deve descrever colisões. A cena deve ter uma forma com o nome de cada `Movel`. (ADR-0005)
+- A Inês nunca deve usar o `MotionMode` `Floating`, porque a acelera ao deslizar nas paredes, de 85 para 118 px/s. Fica o valor por omissão do `CharacterBody2D`, `Grounded`. (`architecture.md`)
 
 ### Performance Guardrails
 

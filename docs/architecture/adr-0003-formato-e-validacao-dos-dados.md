@@ -2,7 +2,7 @@
 
 > **Estado**: Aceite\
 > **Criado**: 2026-12-28\
-> **Atualizado**: 2026-12-28\
+> **Atualizado**: 2027-01-01\
 > **Arquitetura**: `docs/architecture/architecture.md`
 
 ## Resumo
@@ -93,7 +93,7 @@ DadosDeJogo.Carregar() ----> ValidadorDeDados.Validar(recursos)
 | `interacao.tres` | Sim | Por objeto e época: ação, frases e pergunta da confirmação. Tem também as frases gerais, como "Tenho de chegar mais perto.", e os textos das confirmações do regresso e da saída. Sem ele não seria possível apanhar a fotografia nem começar a viagem | Interação, viagem no tempo e interface |
 | `valores.tres` | Não | Velocidade, alcance, tempos da etiqueta, fades e tempos do feedback | Movimento, interação, viagem no tempo e feedback |
 | `epocas.tres` | Não | Por época: ano, cor e ícone | Feedback e interface |
-| `introducao.tres` | Não | As folhas de ajuda, por ordem, com o texto e os tempos | Introdução |
+| `introducao.tres` | Não | As folhas de ajuda, por ordem, com o texto, os ícones e os tempos | Introdução |
 | `estilo.tres` | Não | O tema do Godot, a cor do papel, o marcador e a duração das folhas | Interface, inventário, interação, introdução e viagem no tempo |
 
 A tabela de consequências só é lida pelo estado do mundo. Os outros sistemas
@@ -250,10 +250,12 @@ mudanças e ficam no enum `ValorMudanca`, como na regra 3 do
 
 ## Ordem de construção
 
-Não há código para migrar. Primeiro fazem-se o `DadosDeJogo`, o validador, a
-tabela de consequências e a mensagem de erro, juntamente com o estado do mundo.
-Cada um dos outros ficheiros entra com o sistema que o lê. Enquanto um sistema
-não existe, o ficheiro dele ainda não é pedido.
+Não há código para migrar. Primeiro fazem-se o `DadosDeJogo`, o validador e a
+tabela de consequências, juntamente com o estado do mundo. A mensagem de erro
+faz-se depois do teste do MVP. Até lá, com dados recusados, a partida não começa
+e os erros só aparecem na consola. Cada um dos outros ficheiros entra com o
+sistema que o lê. Enquanto um sistema não existe, o ficheiro dele ainda não é
+pedido.
 
 ## Como confirmar que funciona
 
@@ -264,7 +266,7 @@ não existe, o ficheiro dele ainda não é pedido.
 - Um fade de 0 ou de 5 s passa a 0,2 ou 1,0 s, com um aviso, e o recurso lido não muda.
 - Uma classe de dados criada sem valores é sempre assinalada pelo validador.
 - Com dois erros em ficheiros diferentes, ficam os dois registados.
-- Sem um dos ficheiros essenciais, aparece a mensagem, nenhum `Iniciar` é chamado e `PartidaNova` não sai.
+- Sem um dos ficheiros essenciais, nenhum `Iniciar` é chamado e `PartidaNova` não sai. Depois do teste do MVP, aparece também a mensagem.
 - Com a lista de objetos do `interacao.tres` vazia, a partida não começa.
 - Sem o `epocas.tres`, o jogo abre, não mostra o ano e fica um erro registado.
 - As mudanças da tabela existem como `IdEscolha` em `database/dados_iniciais.sql`, com as opções 1 e 2.

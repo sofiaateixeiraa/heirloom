@@ -2,7 +2,7 @@
 
 > **Estado**: Aceite\
 > **Criado**: 2026-12-28\
-> **Atualizado**: 2026-12-28
+> **Atualizado**: 2027-01-01
 
 ## Resumo
 
@@ -198,7 +198,8 @@ nada, só ouve os avisos deles.
 Godot abre Jogo.tscn (os filhos fazem _Ready sem dependências)
 Jogo._Ready:
   1. Dados.Carregar()            valida tudo e, se um ficheiro essencial é recusado,
-                                 mostra a mensagem de erro e para aqui (ADR-0003)
+                                 mostra a mensagem de erro e para aqui (ADR-0003).
+                                 Até ao teste do MVP, o erro fica só na consola
   2. Estado.Iniciar(dados)
   3. Inventario.Iniciar(estado, dados)
   4. Divisoes.Iniciar(estado, inventario, dados)
@@ -289,9 +290,9 @@ parte, como diz o ADR-0001.
 ## Fronteiras entre módulos
 
 Os contratos ficam em C#, com nomes em português, como nos GDD. O `project.yaml`
-tem `signals: on_event_name`, que é uma convenção de GDScript. Em C#, o Godot
-obriga a que o delegate de um sinal acabe em `EventHandler`, por isso o sinal é
-`MudancaFixadaEventHandler` e quem o recebe tem um método `OnMudancaFixada`.
+tem `signals: PascalCase`, a convenção do C#. O Godot obriga a que o delegate de
+um sinal acabe em `EventHandler`, por isso o sinal é `MudancaFixadaEventHandler`
+e quem o recebe tem um método `OnMudancaFixada`.
 
 ```csharp
 // Tipos partilhados (Foundation)
@@ -428,6 +429,8 @@ public interface IClienteApi                        // Alpha, ADR-0001
 - Um pedido recusado devolve `false`, não muda nada e não emite sinal.
 - Cada valor que muda dá um só sinal. A partida nova dá só `PartidaNova`.
 - `DivisaoPronta` só sai com a divisão completa e nunca sai de um carregamento interrompido.
+- `Divisoes.Carregar` usa a época do estado do mundo. Se a época pedida for diferente, carrega a do estado do mundo e regista um erro.
+- A Inês desliza nas paredes com o `MotionMode` por omissão, `Grounded`. O `Floating` nunca deve ser usado, porque a acelera ao deslizar, de 85 para 118 px/s (visto no 4.7.2).
 - `Chegada` sai com o ecrã visível e antes de a viagem libertar os bloqueios.
 
 `Node`, `StringName`, `Vector2`, `Rect2`, `Theme`, `[Signal]` com enums e
