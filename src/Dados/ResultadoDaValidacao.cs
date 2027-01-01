@@ -3,9 +3,10 @@ using System.Collections.Generic;
 namespace Heirloom;
 
 /// <summary>
-/// O que o <see cref="ValidadorDeDados"/> devolve: os dados aceites, os erros e
-/// os avisos. Não muda depois de criado, mas as linhas são recursos do Godot e
-/// só devem ser usadas na thread principal.
+/// O que o <see cref="ValidadorDeDados"/> devolve: os dados aceites, os erros
+/// que os recusam, os que não os recusam e os avisos. Não muda depois de
+/// criado, mas as linhas são recursos do Godot e só devem ser usadas na
+/// thread principal.
 /// </summary>
 /// <example>
 /// <code>
@@ -45,13 +46,27 @@ public sealed class ResultadoDaValidacao
     /// </example>
     public IReadOnlyList<LinhaDeConsequencia> Linhas { get; }
 
-    /// <summary>Todos os erros encontrados, cada um com ficheiro, elemento, campo e valor.</summary>
+    /// <summary>Erros que recusam os dados, cada um com ficheiro, elemento, campo e valor.</summary>
     /// <example>
     /// <code>
     /// int total = resultado.Erros.Count;
     /// </code>
     /// </example>
     public IReadOnlyList<string> Erros { get; }
+
+    /// <summary>
+    /// Erros que ficam registados mas não recusam os dados, no mesmo formato de
+    /// <see cref="Erros"/>. O carregamento regista-os e continua.
+    /// </summary>
+    /// <example>
+    /// <code>
+    /// foreach (string erro in resultado.ErrosSemRecusa)
+    /// {
+    ///     GD.PushError(erro);
+    /// }
+    /// </code>
+    /// </example>
+    public IReadOnlyList<string> ErrosSemRecusa { get; }
 
     /// <summary>Problemas que não recusam os dados. Nenhuma regra atual os produz.</summary>
     /// <example>
@@ -68,11 +83,13 @@ public sealed class ResultadoDaValidacao
         IReadOnlyList<int> mudancasAtivas,
         IReadOnlyList<LinhaDeConsequencia> linhas,
         IReadOnlyList<string> erros,
+        IReadOnlyList<string> errosSemRecusa,
         IReadOnlyList<string> avisos)
     {
         MudancasAtivas = mudancasAtivas;
         Linhas = linhas;
         Erros = erros;
+        ErrosSemRecusa = errosSemRecusa;
         Avisos = avisos;
     }
 }

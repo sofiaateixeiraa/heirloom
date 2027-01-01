@@ -43,6 +43,7 @@ Do ADR-0003:
 
 - O `Carregar` é chamado uma só vez, pelo Jogo, e acaba a chamar o `Usar`. Fora dele, só os testes chamam o `Usar`, uma vez por cada `DadosDeJogo`.
 - Os dados aceites ficam disponíveis mesmo quando o `Usar` devolve `false`.
+- O `Usar` escreve na consola as duas listas de erros do resultado, `Erros` e `ErrosSemRecusa`, e os avisos. Só os `Erros` o fazem devolver `false`.
 - A leitura usa `ResourceLoader.Load(caminho) as Tipo` e testa `null`. A forma genérica lança uma exceção quando o tipo é outro.
 - O caminho é uma constante. O código não usa `FileAccess` nem percorre a pasta, e nenhuma cena aponta para o ficheiro.
 - O `.tres` edita-se no inspetor, depois de compilar o projeto.
