@@ -57,7 +57,7 @@ lê.
 | 002 | [Mapa das teclas](story-002-mapa-das-teclas.md) | Config/Data | Ready | ADR-0004 |
 | 003 | [Validador recusa um objeto com duas mudanças](story-003-validador-objeto-com-duas-mudancas.md) | Logic | Complete | ADR-0003 |
 | 004 | [Restantes regras da tabela de consequências](story-004-validador-restantes-regras-da-tabela.md) | Logic | Complete | ADR-0003 |
-| 005 | [DadosDeJogo e tabela de consequências real](story-005-dados-de-jogo-e-tabela-real.md) | Integration | Ready | ADR-0003 |
+| 005 | [DadosDeJogo e tabela de consequências real](story-005-dados-de-jogo-e-tabela-real.md) | Integration | Complete | ADR-0003 |
 | 006 | [Ordem do arranque e partida nova](story-006-ordem-do-arranque-e-partida-nova.md) | Integration | Ready | ADR-0002 |
 | 007 | [Mensagem de erro dos dados](story-007-mensagem-de-erro-dos-dados.md) | UI | Ready | ADR-0003 |
 

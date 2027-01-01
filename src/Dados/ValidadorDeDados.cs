@@ -3,42 +3,19 @@ using System.Collections.Generic;
 
 namespace Heirloom;
 
-/// <summary>
-/// Confirma em código as regras dos dados de jogo, porque o Godot lê um
-/// <c>.tres</c> errado sem avisar. Não lê ficheiros, não escreve na consola,
-/// não altera os recursos recebidos e nunca para no primeiro problema. Não
-/// guarda estado, mas lê recursos do Godot e por isso só deve ser chamado na
-/// thread principal.
-/// </summary>
-/// <example>
-/// <code>
-/// ResultadoDaValidacao resultado = ValidadorDeDados.Validar(tabela, "tabela_de_consequencias.tres");
-/// </code>
-/// </example>
+/// <summary>confirma os dados de jogo, porque o Godot lê um ficheiro errado sem avisar</summary>
 public static class ValidadorDeDados
 {
-    // Limites do número de uma mudança, do design/gdd/estado-do-mundo.md
+    // limites do número de uma mudança, do design/gdd/estado-do-mundo.md
     private const int PrimeiraMudanca = 1;
     private const int UltimaMudanca = 4;
 
     /// <summary>
-    /// Valida a tabela de consequências. É recusada se tiver listas vazias,
-    /// linhas <c>null</c>, campos por preencher, uma mudança fora de 1 a 4, uma
-    /// época que não existe, um objeto que dependa de duas mudanças, duas
-    /// linhas do mesmo objeto na mesma época ou uma mudança ativa sem
-    /// exatamente uma linha no passado. Uma mudança ativa sem linhas no
-    /// presente não a recusa e fica em
-    /// <see cref="ResultadoDaValidacao.ErrosSemRecusa"/>.
+    /// confirma todas as regras da tabela e junta os erros, sem parar no
+    /// primeiro
     /// </summary>
-    /// <param name="tabela">Tabela já lida. Não pode ser <c>null</c>.</param>
-    /// <param name="ficheiro">Nome do ficheiro de onde veio, para os erros.</param>
-    /// <example>
-    /// <code>
-    /// var tabela = new TabelaDeConsequencias();
-    /// ResultadoDaValidacao resultado = ValidadorDeDados.Validar(tabela, "tabela_de_consequencias.tres");
-    /// // resultado.Aceite é false, porque as duas listas estão vazias
-    /// </code>
-    /// </example>
+    /// <param name="tabela">tabela já lida, não pode ser <c>null</c></param>
+    /// <param name="ficheiro">nome do ficheiro, para aparecer nos erros</param>
     public static ResultadoDaValidacao Validar(TabelaDeConsequencias tabela, string ficheiro)
     {
         var erros = new List<string>();
@@ -139,7 +116,7 @@ public static class ValidadorDeDados
         {
             string objeto = linha?.Objeto;
 
-            // Sem objeto ou com uma mudança fora dos limites, a linha já tem o seu erro
+            // sem objeto ou com uma mudança fora dos limites, a linha já tem o seu erro
             if (string.IsNullOrEmpty(objeto) || !MudancaDentroDosLimites(linha.Mudanca))
             {
                 continue;
@@ -179,7 +156,7 @@ public static class ValidadorDeDados
         {
             string objeto = linha?.Objeto;
 
-            // Sem objeto ou com uma época que não existe, a linha já tem o seu erro
+            // sem objeto ou com uma época que não existe, a linha já tem o seu erro
             if (string.IsNullOrEmpty(objeto) || !Enum.IsDefined(linha.Epoca))
             {
                 continue;
@@ -209,7 +186,7 @@ public static class ValidadorDeDados
         List<string> erros,
         List<string> errosSemRecusa)
     {
-        // Sem linhas, a lista vazia já tem o seu erro
+        // sem linhas, a lista vazia já tem o seu erro
         if (tabela.Linhas.Count == 0)
         {
             return;
@@ -217,7 +194,7 @@ public static class ValidadorDeDados
 
         foreach (int mudanca in new SortedSet<int>(tabela.MudancasAtivas))
         {
-            // Fora dos limites, a mudança já tem o seu erro
+            // fora dos limites, a mudança já tem o seu erro
             if (MudancaDentroDosLimites(mudanca))
             {
                 ValidarLinhasDaMudanca(tabela, mudanca, ficheiro, erros, errosSemRecusa);

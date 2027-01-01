@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TabelaDeConsequencias" format=3]
+
+[ext_resource type="Script" path="res://src/Dados/LinhaDeConsequencia.cs" id="1_7nxog"]
+[ext_resource type="Script" path="res://src/Dados/TabelaDeConsequencias.cs" id="2_yp111"]
+
+[sub_resource type="Gradient" id="Resource_mo2h5"]
+
+[resource]
+script = ExtResource("2_yp111")
+MudancasAtivas = Array[int]([1])
+Linhas = Array[ExtResource("1_7nxog")]([SubResource("Resource_mo2h5")])

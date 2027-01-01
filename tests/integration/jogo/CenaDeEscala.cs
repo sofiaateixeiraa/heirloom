@@ -3,26 +3,15 @@ using Godot;
 
 namespace Heirloom.Tests.Integration.Jogo;
 
-/// <summary>
-/// Cena de verificação manual da escala, da faixa de 8 px e da ordenação por Y.
-/// Sem argumentos só mostra a cena. Com <c>--captura</c> grava o que a janela
-/// mostra no ecrã, já ampliado, e fecha. Só pode ser usada na thread principal.
-/// </summary>
-/// <example>
-/// <code>
-/// godot --path . res://tests/integration/jogo/CenaDeEscala.tscn -- --captura C:/pasta/captura.png
-/// godot --path . res://tests/integration/jogo/CenaDeEscala.tscn -- --captura C:/pasta/captura.png --ecra-inteiro
-/// </code>
-/// </example>
+/// <summary>cena para confirmar à mão a escala, a faixa de 8 px e a ordenação por Y</summary>
 public partial class CenaDeEscala : Node
 {
     private const int LadoDaImagem = 64;
 
-    // Tempo para a janela mudar de tamanho e ser desenhada antes da captura
+    // tempo para a janela mudar de tamanho e ser desenhada antes da captura
     private const double EsperaEmSegundos = 1.0;
 
-    /// <summary>Cria a imagem de teste e, se for pedida, faz a captura.</summary>
-    /// <example><code>AddChild(cenaDeEscala); // o Godot chama o _Ready</code></example>
+    /// <summary>cria a imagem de teste e, se for pedida, faz a captura</summary>
     public override async void _Ready()
     {
         GetNode<Sprite2D>("Jogo/Casa/DivisaoAberta/DivisaoDeTeste/ImagemDeTeste").Texture = CriarXadrez();

@@ -4,10 +4,7 @@ using static GdUnit4.Assertions;
 
 namespace Heirloom.Tests.Unit.Exemplo;
 
-/// <summary>
-/// Teste de exemplo. Confirma que os testes correm dentro do Godot e com o
-/// projeto do jogo.
-/// </summary>
+/// <summary>teste de exemplo, confirma que os testes correm dentro do Godot</summary>
 [TestSuite]
 public class ExemploProjetoTest
 {
@@ -15,13 +12,13 @@ public class ExemploProjetoTest
     [RequireGodotRuntime]
     public void LerNomeDoProjeto_DevolveHeirloom()
     {
-        // Preparar
+        // preparar
         const string definicao = "application/config/name";
 
-        // Executar
+        // executar
         string nome = ProjectSettings.GetSetting(definicao).AsString();
 
-        // Verificar
+        // verificar
         AssertString(nome).IsEqual("Heirloom");
     }
 }

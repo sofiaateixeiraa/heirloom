@@ -2,7 +2,7 @@
 
 > **Estado**: Planeado\
 > **Criado**: 2026-12-31\
-> **Atualizado**: 2026-12-31\
+> **Atualizado**: 2027-01-01\
 > **Sprint**: `production/sprints/sprint-001.md`
 
 ## Âmbito
@@ -57,11 +57,12 @@ Cerca de 14 testes. Cada caso inválido dá um erro.
 
 ### 1-5: DadosDeJogo e tabela real
 
-Cerca de 4 testes.
+Cerca de 5 testes.
 
 - A tabela do MVP carrega sem erros nem avisos e o `Carregar` devolve `true`
 - Ficheiro em falta devolve `false` sem exceção
 - Ficheiro com a classe errada devolve `false` sem exceção
+- Uma tabela de teste com um recurso de outra classe em `Linhas` devolve `false` sem exceção
 - Cada mudança da tabela existe em `database/dados_iniciais.sql` como `IdEscolha`, com as opções 1 e 2 iguais às de `ValorMudanca`
 
 Os testes de ficheiro em falta ou errado não podem alterar a tabela real.

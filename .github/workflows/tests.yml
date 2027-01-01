@@ -23,7 +23,7 @@ jobs:
       - name: Obter o código
         uses: actions/checkout@v7
 
-      # O SDK 10 compila o projeto e os testes correm no runtime do .NET 8
+      # o SDK 10 compila o projeto e os testes correm no runtime do .NET 8
       - name: Instalar o .NET
         uses: actions/setup-dotnet@v6
         with:

@@ -5,8 +5,8 @@ using static GdUnit4.Assertions;
 namespace Heirloom.Tests.Unit.Dados;
 
 /// <summary>
-/// Testes da story 004: as restantes regras da tabela de consequências
-/// (TR-mundo-002). Cada caso parte de uma tabela válida e muda uma só coisa.
+/// testes das outras regras da tabela, cada caso muda uma só coisa numa tabela
+/// válida
 /// </summary>
 [TestSuite]
 public class DadosRegrasDaTabelaTest
@@ -18,14 +18,14 @@ public class DadosRegrasDaTabelaTest
     [RequireGodotRuntime]
     public void Validar_LinhaComMudancaForaDosLimites_RecusaComUmErro(int mudanca)
     {
-        // Preparar
+        // preparar
         TabelaDeConsequencias tabela = CriarTabelaValidaCom(
             new LinhaDeConsequencia("carta", mudanca, Epoca.Presente, "quarto"));
 
-        // Executar
+        // executar
         ResultadoDaValidacao resultado = ValidadorDeDados.Validar(tabela, Ficheiro);
 
-        // Verificar
+        // verificar
         AssertUnicoErro(resultado, $"elemento linha 2, campo Mudanca, valor {mudanca}: ");
     }
 
@@ -34,14 +34,14 @@ public class DadosRegrasDaTabelaTest
     [RequireGodotRuntime]
     public void Validar_MudancaAtivaForaDosLimites_RecusaComUmErro(int mudanca)
     {
-        // Preparar
+        // preparar
         TabelaDeConsequencias tabela = CriarTabelaValidaCom();
         tabela.MudancasAtivas.Add(mudanca);
 
-        // Executar
+        // executar
         ResultadoDaValidacao resultado = ValidadorDeDados.Validar(tabela, Ficheiro);
 
-        // Verificar
+        // verificar
         AssertUnicoErro(resultado, $"elemento tabela, campo MudancasAtivas, valor {mudanca}: ");
     }
 
@@ -49,7 +49,7 @@ public class DadosRegrasDaTabelaTest
     [RequireGodotRuntime]
     public void Validar_MudancasNosLimites_Aceita()
     {
-        // Preparar
+        // preparar
         TabelaDeConsequencias tabela = CriarTabela(
             new Array<int> { 1, 4 },
             new LinhaDeConsequencia("jarra", 1, Epoca.Presente, "sala"),
@@ -57,10 +57,10 @@ public class DadosRegrasDaTabelaTest
             new LinhaDeConsequencia("carta", 4, Epoca.Presente, "quarto"),
             new LinhaDeConsequencia("carta", 4, Epoca.Ano1962, "quarto"));
 
-        // Executar
+        // executar
         ResultadoDaValidacao resultado = ValidadorDeDados.Validar(tabela, Ficheiro);
 
-        // Verificar
+        // verificar
         AssertBool(resultado.Aceite).IsTrue();
         AssertInt(resultado.Erros.Count).IsEqual(0);
         AssertInt(resultado.ErrosSemRecusa.Count).IsEqual(0);
@@ -71,14 +71,14 @@ public class DadosRegrasDaTabelaTest
     [RequireGodotRuntime]
     public void Validar_EpocaQueNaoExiste_RecusaComUmErro(int epoca)
     {
-        // Preparar
+        // preparar
         TabelaDeConsequencias tabela = CriarTabelaValidaCom(
             new LinhaDeConsequencia("carta", 1, (Epoca)epoca, "quarto"));
 
-        // Executar
+        // executar
         ResultadoDaValidacao resultado = ValidadorDeDados.Validar(tabela, Ficheiro);
 
-        // Verificar
+        // verificar
         AssertUnicoErro(resultado, $"elemento linha 2, campo Epoca, valor {epoca}: ");
     }
 
@@ -86,14 +86,14 @@ public class DadosRegrasDaTabelaTest
     [RequireGodotRuntime]
     public void Validar_NomeVazio_RecusaComUmErro()
     {
-        // Preparar
+        // preparar
         TabelaDeConsequencias tabela = CriarTabelaValidaCom(
             new LinhaDeConsequencia("", 1, Epoca.Presente, "quarto"));
 
-        // Executar
+        // executar
         ResultadoDaValidacao resultado = ValidadorDeDados.Validar(tabela, Ficheiro);
 
-        // Verificar
+        // verificar
         AssertUnicoErro(resultado, "elemento linha 2, campo Objeto, valor (vazio): ");
     }
 
@@ -101,14 +101,14 @@ public class DadosRegrasDaTabelaTest
     [RequireGodotRuntime]
     public void Validar_NomeNulo_RecusaComUmErro()
     {
-        // Preparar
+        // preparar
         TabelaDeConsequencias tabela = CriarTabelaValidaCom(
             new LinhaDeConsequencia(null, 1, Epoca.Presente, "quarto"));
 
-        // Executar
+        // executar
         ResultadoDaValidacao resultado = ValidadorDeDados.Validar(tabela, Ficheiro);
 
-        // Verificar
+        // verificar
         AssertUnicoErro(resultado, "elemento linha 2, campo Objeto, valor (vazio): ");
     }
 
@@ -116,14 +116,14 @@ public class DadosRegrasDaTabelaTest
     [RequireGodotRuntime]
     public void Validar_DuasLinhasDoMesmoObjetoNaMesmaEpoca_RecusaComUmErro()
     {
-        // Preparar
+        // preparar
         TabelaDeConsequencias tabela = CriarTabelaValidaCom(
             new LinhaDeConsequencia("jarra", 1, Epoca.Presente, "quarto"));
 
-        // Executar
+        // executar
         ResultadoDaValidacao resultado = ValidadorDeDados.Validar(tabela, Ficheiro);
 
-        // Verificar
+        // verificar
         AssertUnicoErro(resultado, "elemento jarra, campo Epoca, valor Presente: ");
     }
 
@@ -131,13 +131,13 @@ public class DadosRegrasDaTabelaTest
     [RequireGodotRuntime]
     public void Validar_LinhaNula_RecusaComUmErroSemExcecao()
     {
-        // Preparar
+        // preparar
         TabelaDeConsequencias tabela = CriarTabelaValidaCom(new LinhaDeConsequencia[] { null });
 
-        // Executar
+        // executar
         ResultadoDaValidacao resultado = ValidadorDeDados.Validar(tabela, Ficheiro);
 
-        // Verificar
+        // verificar
         AssertUnicoErro(resultado, "elemento linha 2, campo Linhas, valor (nulo): ");
     }
 
@@ -145,13 +145,13 @@ public class DadosRegrasDaTabelaTest
     [RequireGodotRuntime]
     public void Validar_ListaDeLinhasVazia_RecusaComUmErroSemExcecao()
     {
-        // Preparar
+        // preparar
         TabelaDeConsequencias tabela = CriarTabela(new Array<int> { 1 });
 
-        // Executar
+        // executar
         ResultadoDaValidacao resultado = ValidadorDeDados.Validar(tabela, Ficheiro);
 
-        // Verificar
+        // verificar
         AssertUnicoErro(resultado, "elemento tabela, campo Linhas, valor (vazio): ");
     }
 
@@ -159,14 +159,14 @@ public class DadosRegrasDaTabelaTest
     [RequireGodotRuntime]
     public void Validar_ListaDeMudancasAtivasVazia_RecusaComUmErroSemExcecao()
     {
-        // Preparar
+        // preparar
         TabelaDeConsequencias tabela = CriarTabelaValidaCom();
         tabela.MudancasAtivas.Clear();
 
-        // Executar
+        // executar
         ResultadoDaValidacao resultado = ValidadorDeDados.Validar(tabela, Ficheiro);
 
-        // Verificar
+        // verificar
         AssertUnicoErro(resultado, "elemento tabela, campo MudancasAtivas, valor (vazio): ");
     }
 
@@ -174,15 +174,15 @@ public class DadosRegrasDaTabelaTest
     [RequireGodotRuntime]
     public void Validar_MudancaAtivaSemLinhaNoPassado_RecusaComUmErro()
     {
-        // Preparar
+        // preparar
         TabelaDeConsequencias tabela = CriarTabela(
             new Array<int> { 1 },
             new LinhaDeConsequencia("jarra", 1, Epoca.Presente, "sala"));
 
-        // Executar
+        // executar
         ResultadoDaValidacao resultado = ValidadorDeDados.Validar(tabela, Ficheiro);
 
-        // Verificar
+        // verificar
         AssertUnicoErro(resultado, "elemento mudança 1, campo Linhas, valor 0 no passado: ");
     }
 
@@ -191,14 +191,14 @@ public class DadosRegrasDaTabelaTest
     [RequireGodotRuntime]
     public void Validar_MudancaAtivaComDuasLinhasNoPassado_RecusaComUmErro(Epoca segundaEpoca)
     {
-        // Preparar: a tabela válida já tem a jarra em 1994
+        // preparar: a tabela válida já tem a jarra em 1994
         TabelaDeConsequencias tabela = CriarTabelaValidaCom(
             new LinhaDeConsequencia("carta", 1, segundaEpoca, "quarto"));
 
-        // Executar
+        // executar
         ResultadoDaValidacao resultado = ValidadorDeDados.Validar(tabela, Ficheiro);
 
-        // Verificar
+        // verificar
         AssertUnicoErro(resultado, "elemento mudança 1, campo Linhas, valor 2 no passado: ");
     }
 
@@ -206,16 +206,16 @@ public class DadosRegrasDaTabelaTest
     [RequireGodotRuntime]
     public void Validar_LinhaErradaEMudancaSemPassado_RegistaOsDoisErros()
     {
-        // Preparar: a época que não existe não conta como passado
+        // preparar: a época que não existe não conta como passado
         TabelaDeConsequencias tabela = CriarTabela(
             new Array<int> { 1 },
             new LinhaDeConsequencia("jarra", 1, Epoca.Presente, "sala"),
             new LinhaDeConsequencia("jarra", 1, (Epoca)3, "sala"));
 
-        // Executar
+        // executar
         ResultadoDaValidacao resultado = ValidadorDeDados.Validar(tabela, Ficheiro);
 
-        // Verificar
+        // verificar
         AssertBool(resultado.Aceite).IsFalse();
         AssertInt(resultado.Erros.Count).IsEqual(2);
         AssertString(resultado.Erros[0]).Contains("elemento linha 1, campo Epoca, valor 3: ");
@@ -226,15 +226,15 @@ public class DadosRegrasDaTabelaTest
     [RequireGodotRuntime]
     public void Validar_MudancaAtivaSemLinhasNoPresente_AceitaERegistaUmErro()
     {
-        // Preparar
+        // preparar
         TabelaDeConsequencias tabela = CriarTabela(
             new Array<int> { 1 },
             new LinhaDeConsequencia("jarra", 1, Epoca.Ano1994, "sala"));
 
-        // Executar
+        // executar
         ResultadoDaValidacao resultado = ValidadorDeDados.Validar(tabela, Ficheiro);
 
-        // Verificar
+        // verificar
         AssertBool(resultado.Aceite).IsTrue();
         AssertInt(resultado.Erros.Count).IsEqual(0);
         AssertInt(resultado.Linhas.Count).IsEqual(1);
@@ -248,14 +248,14 @@ public class DadosRegrasDaTabelaTest
     [RequireGodotRuntime]
     public void Validar_MudancaInativaSemPassado_Aceita()
     {
-        // Preparar: a mudança 2 tem linhas mas não está ativa
+        // preparar: a mudança 2 tem linhas mas não está ativa
         TabelaDeConsequencias tabela = CriarTabelaValidaCom(
             new LinhaDeConsequencia("carta", 2, Epoca.Presente, "quarto"));
 
-        // Executar
+        // executar
         ResultadoDaValidacao resultado = ValidadorDeDados.Validar(tabela, Ficheiro);
 
-        // Verificar
+        // verificar
         AssertBool(resultado.Aceite).IsTrue();
         AssertInt(resultado.ErrosSemRecusa.Count).IsEqual(0);
     }
@@ -264,14 +264,14 @@ public class DadosRegrasDaTabelaTest
     [RequireGodotRuntime]
     public void Validar_MudancaInativaSemPresente_AceitaSemErros()
     {
-        // Preparar: a mudança 2 só tem passado mas não está ativa
+        // preparar: a mudança 2 só tem passado mas não está ativa
         TabelaDeConsequencias tabela = CriarTabelaValidaCom(
             new LinhaDeConsequencia("carta", 2, Epoca.Ano1962, "quarto"));
 
-        // Executar
+        // executar
         ResultadoDaValidacao resultado = ValidadorDeDados.Validar(tabela, Ficheiro);
 
-        // Verificar
+        // verificar
         AssertBool(resultado.Aceite).IsTrue();
         AssertInt(resultado.ErrosSemRecusa.Count).IsEqual(0);
     }
@@ -280,14 +280,14 @@ public class DadosRegrasDaTabelaTest
     [RequireGodotRuntime]
     public void Validar_MudancaAtivaSemNenhumaLinha_RecusaERegistaOsDoisTiposDeErro()
     {
-        // Preparar: a mudança 2 está ativa mas não tem linhas
+        // preparar: a mudança 2 está ativa mas não tem linhas
         TabelaDeConsequencias tabela = CriarTabelaValidaCom();
         tabela.MudancasAtivas.Add(2);
 
-        // Executar
+        // executar
         ResultadoDaValidacao resultado = ValidadorDeDados.Validar(tabela, Ficheiro);
 
-        // Verificar
+        // verificar
         AssertUnicoErro(resultado, "elemento mudança 2, campo Linhas, valor 0 no passado: ");
         AssertInt(resultado.Linhas.Count).IsEqual(0);
         AssertInt(resultado.ErrosSemRecusa.Count).IsEqual(1);
@@ -300,14 +300,14 @@ public class DadosRegrasDaTabelaTest
     [RequireGodotRuntime]
     public void Validar_ObjetoRepetidoComMudancaForaDosLimites_RecusaComUmErro(int mudanca)
     {
-        // Preparar: a jarra já depende da mudança 1 na tabela válida
+        // preparar: a jarra já depende da mudança 1 na tabela válida
         TabelaDeConsequencias tabela = CriarTabelaValidaCom(
             new LinhaDeConsequencia("jarra", mudanca, Epoca.Ano1962, "sala"));
 
-        // Executar
+        // executar
         ResultadoDaValidacao resultado = ValidadorDeDados.Validar(tabela, Ficheiro);
 
-        // Verificar
+        // verificar
         AssertUnicoErro(resultado, $"elemento linha 2, campo Mudanca, valor {mudanca}: ");
     }
 
