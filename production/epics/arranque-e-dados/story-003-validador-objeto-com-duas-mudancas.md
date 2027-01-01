@@ -1,7 +1,7 @@
 # Story 003: Validador recusa um objeto com duas mudanças
 
 > **Epic**: Arranque do jogo e dados de jogo\
-> **Status**: Ready\
+> **Status**: Complete\
 > **Layer**: Foundation\
 > **Estimate**: M\
 > **Manifest Version**: 2027-01-01\
@@ -33,10 +33,10 @@ Valem as regras de implementação do ADR-0003.
 
 Vêm do ADR-0003, só com a parte desta história:
 
-- [ ] Uma tabela em que um objeto depende de duas mudanças é recusada, e o erro diz o nome do objeto
-- [ ] Uma tabela e uma linha criadas sem valores são sempre assinaladas pelo validador
-- [ ] Com dois problemas diferentes na mesma tabela, ficam os dois erros registados, e cada um diz o ficheiro, o elemento, o campo e o valor
-- [ ] Depois de validar, os recursos recebidos têm os mesmos valores que tinham antes
+- [x] Uma tabela em que um objeto depende de duas mudanças é recusada, e o erro diz o nome do objeto
+- [x] Uma tabela e uma linha criadas sem valores são sempre assinaladas pelo validador
+- [x] Com dois problemas diferentes na mesma tabela, ficam os dois erros registados, e cada um diz o ficheiro, o elemento, o campo e o valor
+- [x] Depois de validar, os recursos recebidos têm os mesmos valores que tinham antes
 
 ## Implementation Notes
 
@@ -58,14 +58,18 @@ Do ADR-0003:
 
 ## Files
 
-Lista prevista, a corrigir no fim com os ficheiros alterados:
-
 - `src/Dados/Epoca.cs`
+- `src/Dados/Epoca.cs.uid`
 - `src/Dados/TabelaDeConsequencias.cs`
+- `src/Dados/TabelaDeConsequencias.cs.uid`
 - `src/Dados/LinhaDeConsequencia.cs`
+- `src/Dados/LinhaDeConsequencia.cs.uid`
 - `src/Dados/ValidadorDeDados.cs`
+- `src/Dados/ValidadorDeDados.cs.uid`
 - `src/Dados/ResultadoDaValidacao.cs`
+- `src/Dados/ResultadoDaValidacao.cs.uid`
 - `tests/unit/dados/dados_objeto_com_duas_mudancas_test.cs`
+- `tests/unit/dados/dados_objeto_com_duas_mudancas_test.cs.uid`
 
 ## QA Test Cases
 
@@ -81,9 +85,26 @@ Cerca de 5 testes.
 
 - Story Type: Logic
 - Required evidence: `tests/unit/dados/dados_objeto_com_duas_mudancas_test.cs`, que tem de existir e passar
-- Status: [ ] Por criar
+- Status: [x] Criado a 2027-01-01, com 7 testes a passar
 
 ## Dependencies
 
 - Depends on: `production/epics/arranque-e-dados/story-001-cena-janela-escala-e-camadas.md`. Precisa também da issue #18, que cria a pasta `tests/` e instala o gdUnit4
 - Unlocks: `production/epics/arranque-e-dados/story-004-validador-restantes-regras-da-tabela.md`
+
+## Completion Notes
+
+- Completed: 2027-01-01
+- Criteria: 4/4 passaram, nenhum adiado
+- Deviations: nenhum. Gravar e voltar a ler um `.tres` com uma linha em `Presente` foi confirmado numa cópia do projeto. Falta só ver as classes no inspetor do Godot
+- Test Evidence: `tests/unit/dados/dados_objeto_com_duas_mudancas_test.cs`, com 7 testes a passar
+- Reviewed by: `/code-review`, sem correções obrigatórias. O método `Validar` foi dividido e o teste da cópia reforçado, como a revisão sugeriu
+
+## Calls beyond the design
+
+Mantidas a 2027-01-01, todas em `src/Dados/ValidadorDeDados.cs`:
+
+- Os erros têm o texto "Ficheiro X, elemento Y, campo Z, valor W: problema". As linhas contam-se a partir de 0, e cada objeto dá um só erro com todas as mudanças
+- Qualquer erro recusa a tabela inteira, e uma tabela recusada devolve listas vazias
+- Os nomes dos objetos distinguem maiúsculas de minúsculas. As linhas sem objeto ou sem mudança ficam fora da regra de uma só mudança, e um -1 nas mudanças ativas ainda não é assinalado
+- O `ValidadorDeDados` é `static`, com `Validar(tabela, ficheiro)`. Não trata uma tabela `null`, copia a lista de linhas mas não cada linha, e devolve uma lista de avisos ainda vazia
