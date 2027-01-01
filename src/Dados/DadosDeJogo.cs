@@ -17,7 +17,7 @@ public partial class DadosDeJogo : Node
 
     /// <summary>lê e confirma os ficheiros de dados, só é chamado uma vez, no arranque</summary>
     /// <returns><c>false</c> se um ficheiro essencial foi recusado</returns>
-    public bool Carregar() => CarregarDe(CaminhoDaTabela);
+    public virtual bool Carregar() => CarregarDe(CaminhoDaTabela);
 
     // recebe o caminho por causa dos testes, no jogo só o Carregar o usa
     internal bool CarregarDe(string caminhoDaTabela)
